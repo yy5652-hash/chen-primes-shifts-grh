@@ -1,0 +1,11 @@
+H(w) increases on a grid in [1-1.5/780, 1]: True
+majorant V(n) >= W(n-h): 14949 points; {'xi': '1.00758049', 'A0': '2.01', 'V': '1.00001244', 'Om': '2.01249224', 'width': '0.0201016785', 'top': '2.02000625', 'low': '0.494987437'} log(N/low) = 1.41126
+O 2.9631078422101 H(1) 1.5257482294517 H'(1) 5.133891537 mu 0.0049875595401429
+d1 0.0003063007956624311 d2 0.0444858332731 sum NA*NB 0.65702207961674 limit of K 0.0619970931319
+B_0, B_1, B_0+2F(1): 3.886960307 3.889447889 3.896910643
+log X = 780 independent K = 0.021092147433  certificate: 0.0210921474330  difference: -1.1e-14
+log X = 800 independent K = 0.0347599704041  certificate: 0.0347599704041  difference: 3.1e-14
+log X = 1000 independent K = 0.0614961279708  certificate: 0.0614961279708  difference: 2.35e-14
+log X = 2000 independent K = 0.0619970931309  certificate: 0.0619970931309  difference: -4.35e-14
+min over 13<=p<10^8 of u0/(Wp(p) log p): 0.9999906234512851 at p = 36917099 (needs > 0.99978)
+INDEPENDENT CHECK PASSED (NUMERICAL)

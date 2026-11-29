@@ -1,0 +1,1856 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array,booktabs}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Chen primes in short intervals and for every even shift, under GRH},pdfauthor={Yi Yu}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\cT}{\mathcal T}           % transform of the centred tent
+\newcommand{\cQ}{\mathcal Q}           % the same transform on the critical line
+\newcommand{\cV}{\mathcal V}           % product of 1-1/(p-1) over odd primes
+\newcommand{\cD}{\mathcal D}           % a set of deleted primes
+\newcommand{\cH}{\mathcal H}           % density of the triple measure
+\newcommand{\cI}{\mathcal I}           % delay integrals
+\newcommand{\cP}{\mathcal P_2}         % primes and products of two primes
+\newcommand{\ff}{\mathfrak f}          % conductor
+\newcommand{\fS}{\mathfrak S}          % products over the odd primes dividing the shift
+\newcommand{\fa}{\mathfrak a}          % amplitude of the majorant
+\newcommand{\Lam}{\mathsf L}           % final coordinate in the comparison
+\newcommand{\sll}{\mathsf s}           % the function 1+h/v
+\newcommand{\Wp}{W_h^{+}}              % majorant of W(n-h)
+\newcommand{\vr}{\varrho}              % zero of an L-function
+\newcommand{\gE}{\gamma_{\mathrm E}}   % Euler's constant
+\newcommand{\qp}{q_G^{+}}
+\newcommand{\nA}{\mathsf A}
+\newcommand{\nB}{\mathsf B}
+\newcommand{\EO}{E_{\mathrm{ord}}}
+\newcommand{\EP}{E_{\mathrm{main}}}
+\newcommand{\ER}{E_{\mathrm{meas}}}
+\newcommand{\ES}{E_{\mathrm{char}}}
+\newcommand{\EL}{E_{\mathrm{el}}}
+\DeclareMathOperator{\li}{li}
+\DeclareMathOperator{\Tri}{Tri}
+\DeclareMathOperator{\shc}{shc}
+\newcommand{\NP}{\mathrm{NP}}
+\newcommand{\Cent}{\mathrm{Cent}}
+\newcommand{\sumstar}{\sideset{}{^*}\sum}
+\emergencystretch=1.5em
+\allowdisplaybreaks
+
+\title[Chen primes in short intervals and for every even shift]{Chen primes in short intervals and for every even shift, under GRH}
+\author{Yi Yu}
+\address{New York University, New York, NY, USA}
+\subjclass[2020]{Primary 11N05; Secondary 11N36, 11N13, 11P32, 11Y11}
+\keywords{Chen primes, Chen's theorem, short intervals, linear sieve, generalized Riemann hypothesis, sums of distinct primes, primality certificates, interval arithmetic}
+
+\begin{document}
+
+\begin{abstract}
+All our theorems assume the generalized Riemann hypothesis (GRH) for Dirichlet $L$-functions. Let $\cP$ be the set of primes and products of two primes, which may be equal. We prove that for every real $X$ with $\log X\ge780$ and every nonzero even integer $h$ with $-X/2\le h\le X$, there are at least
+\[
+ \frac3{40000}\prod_{\substack{p\mid h\\p>2}}\frac{p-1}{p-2}\cdot\frac X{(\log X)^2}
+\]
+primes $p$ with $X/1.01<p<X$ such that $p+h$ is a prime or a product of two distinct primes and every prime factor of $p+h$ is larger than $p^{1/10}$. It follows that for every even integer $h$ there is a prime $p\le\max(e^{780},h,-2h)$ with $p+h\in\cP$. Together with a chain of $77{,}386$ twin prime pairs, with both primes of every pair proved prime, the theorem shows that for every integer $n\ge5584$ the interval $(n,1.01n]$ contains a prime $p$ with $p+2\in\cP$ and a prime $p$ with $p-2\in\cP$. For both shifts, $n=5583$ fails. We also prove, for every even $h$ with $0<|h|\le100$, that $(n,2n]$ contains a prime $p$ with $p+h\in\cP$ for every integer $n\ge|h|$, except for $h=-2$, $n=2$. We deduce results on sums of distinct primes of these kinds. The proof extends that of our earlier paper on Chen primes in $(n,2n]$, and we give it in full. The constants and the conditions of the sieve are certified with outward-rounded ball arithmetic and exact rational arithmetic. The finite parts are checked in exact integer and rational arithmetic.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Main results}
+
+\begin{definition}
+Let $\cP$ be the set of all integers $n>1$ that are primes or products of two primes. The two primes may be equal. A \emph{Chen prime} is a prime $p$ with $p+2\in\cP$.
+\end{definition}
+
+Throughout, \emph{GRH} is the following statement: for every modulus $q\ge1$ and every primitive Dirichlet character $\chi$ modulo $q$, each zero of $L(s,\chi)$ with $0<\Re s<1$ satisfies $\Re s=\tfrac12$. The case $q=1$ is the Riemann hypothesis (RH) for $\zeta$. All our results are conditional on GRH. No proof of GRH is used here, and this paper proves nothing about GRH.
+
+For a nonzero integer $h$ put
+\begin{equation}\label{eq:Sh}
+ \fS(h)=\prod_{\substack{p\mid h\\p>2}}\frac{p-1}{p-2}\ge1 .
+\end{equation}
+
+\begin{theorem}\label{thm:window}
+Assume GRH. Let $X$ be a real number with $\log X\ge780$, and let $h$ be a nonzero even integer with $-X/2\le h\le X$. Then there are at least
+\[
+ \frac3{40000}\,\fS(h)\,\frac X{(\log X)^2}
+\]
+primes $p$ with $X/1.01<p<X$ such that $p+h$ is a prime or a product of two distinct primes, and every prime factor of $p+h$ is larger than $p^{1/10}$ and larger than $(p+h)^{1/10}$.
+\end{theorem}
+
+\begin{theorem}\label{thm:shift}
+Assume GRH.
+\begin{enumerate}
+\item[(i)] For every even integer $h$ there is a prime $p$ with
+\[
+ p\le\max(e^{780},\,h,\,-2h)\qquad\text{and}\qquad p+h\in\cP .
+\]
+\item[(ii)] For every nonzero even integer $h$ and every integer $n\ge\max(|h|,e^{780}/2)$, there is a prime $p$ with $n<p\le2n$ and $p+h\in\cP$.
+\end{enumerate}
+\end{theorem}
+
+So every even integer $m>0$ is a difference $P-p$ and also a difference $p'-P'$, where $p,p'$ are primes, $P,P'\in\cP$, $p\le\max(e^{780},m)$ and $p'\le\max(e^{780},2m)$. No finite computation is used in Theorem~\ref{thm:shift}, except for the certificates behind Theorem~\ref{thm:window}. For $h=0$, part (i) is trivial, with $p=2$.
+
+\begin{theorem}\label{thm:short}
+Assume GRH. Let $\mathsf r$ be one of the ratios in Table~\ref{tab:ratios}, and let $h$ be $2$ or $-2$. Then for every integer $n$ larger than the entry of the table there is a prime $p$ with $n<p\le\mathsf rn$ and $p+h\in\cP$. If the entry is positive, then no such prime exists for this value of $n$. In particular, for every integer $n\ge5584$ the interval $(n,1.01n]$ contains a prime $p$ with $p+2\in\cP$ and a prime $p$ with $p-2\in\cP$; for both shifts, $n=5583$ fails. All this remains true, with the same exceptional $n$, if we also require that every prime factor of $p+h$ is larger than $p^{1/10}$.
+\end{theorem}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Ratio $\mathsf r$ & $2$ & $3/2$ & $6/5$ & $11/10$ & $21/20$ & $51/50$ & $101/100$\\
+\midrule
+$h=2$: last $n$ that fails & $0$ & $7$ & $24$ & $115$ & $360$ & $2481$ & $5583$\\
+$h=-2$: last $n$ that fails & $2$ & $7$ & $44$ & $119$ & $463$ & $1893$ & $5583$\\
+\midrule
+$h=2$: number of $n$ that fail & $0$ & $3$ & $13$ & $42$ & $108$ & $394$ & $969$\\
+$h=-2$: number of $n$ that fail & $2$ & $4$ & $16$ & $42$ & $113$ & $435$ & $1167$\\
+\bottomrule
+\end{tabular}
+\caption{For Theorem~\ref{thm:short}: the integers $n\ge1$ for which $(n,\mathsf rn]$ contains no prime $p$ with $p+h\in\cP$. The entry $0$ means that no $n\ge1$ fails. Section~\ref{sec:shortproof} lists all these $n$ for $\mathsf r\ge11/10$, and the ancillary file \texttt{out/exceptions\_A.json} lists them for every $\mathsf r$.}
+\label{tab:ratios}
+\end{table}
+
+\begin{corollary}\label{cor:many}
+Assume GRH. For every integer $n\ge954$, the interval $(n,2n]$ contains at least $69$ Chen primes, and $(953,1906]$ contains exactly $68$. For every integer $n\ge892$, $(n,2n]$ contains at least $69$ primes $p$ with $p-2\in\cP$, and $(891,1782]$ contains exactly $68$.
+\end{corollary}
+
+For large $n$, Theorem~\ref{thm:window} gives many more such primes.
+
+\begin{theorem}\label{thm:double}
+Assume GRH. Let $h$ be an even integer with $0<|h|\le100$. For every integer $n\ge|h|$ there is a prime $p$ with $n<p\le2n$ and $p+h\in\cP$, except for $h=-2$ and $n=2$. Among these $100$ values of $h$, the statement holds for every integer $n\ge1$ exactly when $h\in\{2,4,8,12,32,36,44,80,84\}$.
+\end{theorem}
+
+For each of these $100$ shifts, the ancillary file \texttt{out/exceptions\_C.json} lists every $n\ge1$ for which $(n,2n]$ contains no such prime.
+
+\begin{theorem}\label{thm:sums}
+Assume GRH.
+\begin{enumerate}
+\item[(i)] A positive integer is a sum of one or more distinct primes $p$ with $p-2\in\cP$ if and only if it is not one of
+\[
+ 1,\ 2,\ 3,\ 4,\ 6,\ 8,\ 9,\ 10,\ 14,\ 15,\ 21,\ 27 .
+\]
+\item[(ii)] Every positive integer $n$ except $1$, $4$ and $6$ is a sum of at most $\max\big(3,\,2+\frac{\log n}{\log100}\big)$ distinct Chen primes, and of at most $3$ if $n\le280000$.
+\item[(iii)] Every positive integer $n$ not listed in (i) is a sum of at most $\max\big(4,\,3+\frac{\log n}{\log100}\big)$ distinct primes $p$ with $p-2\in\cP$, and of at most $4$ if $n\le280000$.
+\item[(iv)] Let $h$ be even with $0<|h|\le100$. Then only finitely many positive integers are not sums of one or more distinct primes $p$ with $p+h\in\cP$. The ancillary file \texttt{out/exceptions\_C.json} lists all of them.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:window} is the main result, and Theorems~\ref{thm:shift}--\ref{thm:sums} and Corollary~\ref{cor:many} follow from it and finite computations. Sections~\ref{sec:inputs}--\ref{sec:concl} prove Theorem~\ref{thm:window}. Section~\ref{sec:finite} proves Theorem~\ref{thm:shift}, describes the chains of certified primes, and proves Theorem~\ref{thm:short}, Corollary~\ref{cor:many} and Theorem~\ref{thm:double}. Section~\ref{sec:sums} proves Theorem~\ref{thm:sums}.
+
+\begin{remark}[The hypothesis]\label{rem:grh}
+On 20 November 2026, Levent Alp\"oge, with Claude, announced a proof of GRH in the proof assistant Lean~\cite{Alp,Sernau,Community}. Our theorems do not use that proof. We have not audited it, and we make no claim here that it is correct. If it is correct and proves GRH as stated above, combining it with our theorems would remove the hypothesis. We make no unconditional claim.
+\end{remark}
+
+\subsection{Relation to the first paper}\label{sec:first}
+This paper extends our earlier paper~\cite{YuA}, which we call the first paper. We refer to its published version~1.0 and to the numbering of its file \texttt{main.tex}. Its Theorem~1 treats the shift $h=2$ and the intervals $(x,2x)$. It gives a lower bound for the number of primes if $\log x\ge500$, and at least one prime if $\log x\ge476$. Its Theorem~2 says that, under GRH, $(n,2n]$ contains a Chen prime for every integer $n\ge1$. Its Theorem~3 says that, under GRH, a positive integer is a sum of distinct Chen primes if and only if it is not $1$, $4$ or $6$. The results here are related to these theorems as follows.
+\begin{itemize}
+\item Theorem~\ref{thm:short} gives a much shorter interval than Theorem~2 of~\cite{YuA}, but for ratios below $2$ only when $n$ is large enough: $(n,1.01n]$ for $n\ge5584$. Theorem~2 of~\cite{YuA} covers every $n\ge1$, with the ratio $2$. The first column of Table~\ref{tab:ratios} with $h=2$ is the same statement. The argument here proves it again, but this proof is not independent, because it uses the same method. The threshold in~\cite{YuA} is lower ($\log x\ge476$ or $500$ instead of $\log X\ge780$), and its chain has only $725$ entries.
+\item Theorem~\ref{thm:window} has shorter intervals than Theorem~1 of~\cite{YuA}, and it covers every nonzero even shift in its range. It also has the condition on large prime factors. In exchange, its threshold is higher, its constant is smaller, and it takes the sieve exponent $a=\frac1{10}$.
+\item Theorem~\ref{thm:sums}(ii) adds a bound on the number of summands to Theorem~3 of~\cite{YuA}.
+\end{itemize}
+
+\emph{What comes from the first paper.} The method is that of~\cite{YuA}, and large parts of the text below are taken from there, so that the proof is complete here. The following are taken from~\cite{YuA} unchanged, or changed only in the constants: the explicit inputs (Section~\ref{sec:inputs}), Lemmas~\ref{lem:heights}, \ref{lem:massrec}--\ref{lem:onestep}, \ref{lem:cake}, \ref{lem:H}, \ref{lem:bls} and~\ref{lem:richert}, the delay formulas (\ref{eq:delay}), and the count of smooth moduli (Section~\ref{sec:smooth}). Table~\ref{tab:changes} lists the steps that change.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.23\textwidth}>{\raggedright\arraybackslash}p{.70\textwidth}@{}}
+\toprule
+Here & What changes compared with~\cite{YuA}\\
+\midrule
+Section~\ref{sec:weight} & the tent has width $\log1.01$ instead of $\log2$; its Lipschitz bound is not used\\
+Lemmas~\ref{lem:explicit}--\ref{lem:progression} & the formula for the sum over zeros holds for every tent of half-width at most $\log2$; the constants change; the residue class is $-h$\\
+Lemma~\ref{lem:head}, Proposition~\ref{prop:comparison} & any set of deleted primes, all $16$ heads (as in~\cite{Yu}), and any admissible final coordinate\\
+Lemma~\ref{lem:hyp} & other values, and the factors that belong to the primes dividing $h$\\
+Lemma~\ref{lem:chen}, Section~\ref{sec:weighted} & $p+h$ in place of $p+2$; the cutoffs satisfy $zy^3=N$\\
+Lemma~\ref{lem:majorant} & a log-tent in $n$ that majorizes $W(n-h)$. In~\cite{YuA}, $W(n-2)$ was replaced by $W(n)$ at an additive cost\\
+Lemma~\ref{lem:Hmax} & the density of the triple measure is bounded by its value at $1$\\
+Section~\ref{sec:characters} & the majorant takes the place of $W$; the ranges and norms change\\
+Lemma~\ref{lem:tail} & $K(L)$ itself increases; in~\cite{YuA}, $L\,K(L)$ increases\\
+Sections~\ref{sec:finite} and~\ref{sec:sums} & other chains and lists of exceptions, and the bounds on the number of summands\\
+\bottomrule
+\end{tabular}
+\caption{The steps that change. Every constant was recomputed, including those whose formula is the same.}
+\label{tab:changes}
+\end{table}
+
+\subsection{Related work}\label{sec:related}
+
+We distinguish fixed shifts from shifts that may grow with $X$, results for all sufficiently large $x$ from results with an explicit starting point, and additive results for all large integers from results for every integer with exact exceptions. Section~\ref{sec:reading} says which sources were read, by whom, and how much of them.
+
+\emph{Fixed shifts.} Chen~\cite{Chen} proved that there are infinitely many Chen primes. Pairs of a prime $p$ and an integer $p+h\in\cP$ are classical for every fixed nonzero even $h$, beginning with~\cite{Chen}. Kan~\cite{Kan56} also treats a fixed even $h$, but the lower bound there is for $p+h$ with at most $r\ge3$ prime factors, so it does not cover $\cP$. For a quantitative result for the fixed shift $2$, see Cai~\cite{Cai}. In Theorems~\ref{thm:window} and~\ref{thm:shift}, the shift may change with $X$, and the starting point is explicit.
+
+\emph{Short intervals, for large $x$.} Without any hypothesis, the conclusion of Theorem~\ref{thm:short} for $h=2$, without the condition on large prime factors, is already known for all sufficiently large $n$ and every fixed ratio larger than $1$. It follows at once from Wu~\cite[Theorem~5]{Wu}, who treats much shorter intervals. For every $\theta\ge0.971$ and every $x\ge x_0(\theta)$, the number of primes $p$ with $x\le p\le x+x^\theta$ for which $p+2$ has at most two prime factors, counted with multiplicity, is at least
+\[
+ 0.006\cdot\frac{2x^\theta}{(\log x)^2}\prod_{p>2}\Big(1-\frac1{(p-1)^2}\Big).
+\]
+For earlier work on the shift $2$ in short intervals, with the exponent $0.972$, see Cai and Lu~\cite{CL}. Ross~\cite{Ross} treats fixed shifts of both signs in short intervals. For fixed negative shifts, GPT-6 Pro's review regards the conclusions for large $n$ as known in a weaker form. Wu's theorem also gives more than any fixed number of Chen primes in $(n,2n]$ for every large $n$, so Corollary~\ref{cor:many} for $h=2$ and large $n$ follows at once. These results for large $x$ do not give the explicit starting points and the exact lists of exceptions proved here.
+
+Green and Tao~\cite[Theorem~6.1]{GT} state that, for an absolute constant $c>0$ and all large $N$, the interval $(N/2,N]$ contains at least $cN/\log^2N$ Chen primes. For $h=2$ and all sufficiently large $n$, this gives the conclusion of Theorem~\ref{thm:double}.
+
+\emph{Large prime factors.} The condition that the prime factors of $p+2$ are larger than $p^{1/10}$ is also classical. Green and Tao mention the exponent $\frac1{10}$ as Chen's. In their Section~6, the integer $p+2$ is a prime or a product $p_1p_2$ of two primes with $p_1,p_2>p^{3/11}$, which is a stronger condition. They quote this result from unpublished notes of Iwaniec. A footnote says that Iwaniec's result is for $[0,N]$ rather than $(N/2,N]$, and that the proof can be adapted to $(N/2,N]$. It adds that a pigeonhole argument would give many Chen primes in $(N/2,N]$ for many $N$. An unrefereed preprint of Ratliff~\cite{Ratliff} concerns the fixed shift $-2$, for large $x$, and a larger exponent.
+
+\emph{Uniformity.} A bound that is uniform in the modulus of an arithmetic progression, such as Lewulis's theorem for the fixed shift $2$~\cite[Theorem~1.3 and Corollary~1.4]{Lewulis}, is a different statement from a bound that is uniform in the shift. So are explicit results for sums of a prime and an element of $\cP$, such as those of Bordignon, Johnston and Starichkova~\cite{BJS}. None of them gives Theorem~\ref{thm:window} automatically. For these sums and under GRH, Bordignon and Starichkova~\cite{BS,BSj} proved explicit results. Li and Shen~\cite{LS,LSZ}, and later~\cite{Yu}, present proofs that GRH implies Chen's theorem for every even $N\ge4$. A preprint of Bin Chen~\cite{BinChen} concerns primes $p$ for which $p+2$ may have many prime factors. It does not give bounded gaps between Chen primes.
+
+\emph{Sums.} Richert~\cite{Richert50} determined the sums of distinct primes. His exceptions are $1$, $4$ and $6$. We use his completeness criterion~\cite{Richert49}; see also Kl\o ve~\cite[Lemma~2.1 and Theorem~2.1]{Klove}. We include a full proof. For sums of distinct Chen primes and large integers, see~\cite[Section~1.2]{YuA}. That discussion uses~\cite{GT} and a theorem of Folkman~\cite[Theorem~1.2, p.~643]{Folkman}. For another completeness theorem, see Cassels~\cite{Cassels}. Matom\"aki and Shao~\cite[Theorem~1.2]{MS} prove that every sufficiently large integer $N\equiv3\pmod6$ is a sum $p_1+p_2+p_3$ of three primes such that each $p_i+2$ has at most two prime factors. GPT-6 Pro's review (Section~\ref{sec:reviews}) sketched a deduction, from their quantitative proof, that every sufficiently large integer is a sum of at most five distinct Chen primes. We have not checked this deduction, and we do not use it. Grimmelt and Ter\"av\"ainen~\cite{GTe}, in a preprint, study sums of two Chen primes outside an exceptional set. In comparison, Theorem~\ref{thm:sums} is conditional on GRH, and its bounds in (ii) and (iii) grow with $n$. It covers every integer and gives the exceptions exactly.
+In the OEIS, sequence A109611~\cite{OEISa} lists the Chen primes, and A112022~\cite{OEISb} counts the partitions of $n$ into distinct Chen primes.
+
+We did not find the exact statements of Theorems~\ref{thm:window}--\ref{thm:sums} and Corollary~\ref{cor:many} in these sources. The search was not exhaustive, and we make no claim of priority.
+
+\subsection{Sources and credits}\label{sec:credits}
+Most of the steps below come from other work, through~\cite{YuA}. The credits follow those of~\cite[Section~1.4]{YuA}, adapted to this paper. Most of them also appear in the subsection ``Contributions and sources'' of~\cite{Yu}, items (B1)--(B6). That subsection also describes how the materials of Li and Shen were used for the proof in~\cite{Yu}: their documents were studied, and, during an earlier audit of their certificate, parts of its source code were read, and its command list and run logs were used as data. Their documents, code and repositories were not opened again to write the proofs, programs or text of~\cite{YuA} or of the present paper. During the review of~\cite{YuA}, GPT-6 Pro consulted their two documents to check the credits, and some of the page references come from that review. We prove the versions of these steps that we use.
+\begin{itemize}
+\item \emph{Weighted count.} Chen's weighted count with weight $\frac12$ on medium primes, and the switching principle, are used in Halberstam's form~\cite{Halberstam}; see also~\cite{Chen}. The coefficient $\frac14$ for ordered pairs of large primes is in~\cite[p.~3]{LS} and~\cite[\S1.4]{LSB}. The coefficient $\frac16=\frac14\cdot\frac23$ for three large primes is in~\cite[\S1.4]{LSB}.
+\item \emph{Charges.} The extra charge for square divisors is in~\cite[\S1.3, (3)]{LSB}, and the full charge $2N/z$ follows~\cite[(3.1), p.~18]{LS}. The elementary charges follow~\cite[(3.1), (3.11)]{LS}. The charges for the $\frac14$ terms and for proper prime powers follow~\cite[p.~8]{LS}. Here these charges are adapted to $p+h$ and recalculated.
+\item \emph{Sieve functions.} For the functions $F$ and $f$ and their delay equations, see~\cite[Chapters~11--12]{FI}. The formulas (\ref{eq:delay}) with $\cI_0$ and $\cI_1$ follow~\cite[p.~23]{LS}.
+\item \emph{Comparison of the recursion with the linear sieve.} The coordinate $X_p$ and the interval $[X_p,X_p/(1-g_p)]$ are in~\cite[\S3.1, pp.~19--20]{LS}. The idea of a factor slightly below $1$ with a bounded additive allowance (our $k$ and $\beta$) is in~\cite[\S3.1, p.~19]{LS}. The values of $k$, $\beta$ and $u_0$, and the induction without averaging, are from~\cite[(N1), (N2)]{Yu}. Buchstab's iteration and the trivial lower bound $0$ are described in~\cite{ILR}. For combinatorial sieves with an optimized stopping rule, see Brady~\cite{Brady}. Li and Shen also describe their averaged Rosser weight as deterministic~\cite[\S3.1]{LS}. The factorization behind (\ref{eq:Vt}) is also used for~\cite[(3.3), p.~21]{LS}.
+\item \emph{Switched characters.} Dividing a variable into geometric blocks, restricting both columns at a fixed complementary modulus, splitting the conductors into small and large ones, the large-sieve bound and the cost of centering are in~\cite[\S3.2, pp.~22--23]{LS}. A split of the conductors into small and large ones and a large-sieve bound, after each character is written as a principal character times a primitive one, are also in the earlier proof of~\cite[Lemma~9]{BS}. Bordignon and Starichkova describe their lemma as a modification under GRH of a bilinear-form bound from an earlier paper, which they cite. The pairing of $s$ with $qr$, instead of $q$ with $rs$, is from~\cite{Yu}. The Mellin separation under one primitive character is in~\cite[\S2.3, pp.~12--14]{LS} and~\cite[\S\S1.5--1.6]{LSB}.
+\item \emph{Explicit formula.} For the explicit formula for smooth prime windows and its contour shift (cf.\ Lemma~\ref{lem:explicit}), see~\cite[(2.11), p.~13; pp.~12--14]{LS}, \cite[\S1.5, (8)]{LSB} and the lemma on a compact explicit formula in~\cite{Yu}. Lemma~\ref{lem:heights} is also from~\cite{Yu}. Triangular and quadratic smoothing of von Mangoldt sums in this setting is in~\cite[\S1.1]{LSB} and~\cite[pp.~3--4]{LS}.
+\item \emph{Replacement of prime sums.} Successive prime-sum replacement follows the organization of~\cite[Section~2.2, pp.~10--12]{LS}. Here it is implemented through the interval-superlevel-set layer-cake argument proved in Lemma~\ref{lem:cake}; see also~\cite[Section~1.13]{LiebLoss}. The convolution kernel $2\log((X-b)/b)/X$ is classical. It is the kernel denoted by $H(w)$ in~\cite[p.~11, after (2.8)]{LS}.
+\item \emph{Half-line argument.} The endpoint-and-continuation strategy follows~\cite[(3.11), Section~3.3, pp.~23--24]{LS}. In~\cite{YuA}, it was implemented by proving that $L\,K(L)$ increases. Here $K(L)$ itself increases (Lemma~\ref{lem:tail}).
+\item \emph{Smooth numbers.} The recursion for the smooth numbers is of Chebyshev--Hildebrand type (cf.~\cite{Hildebrand}). The version for odd squarefree moduli is from~\cite{Yu}.
+\item \emph{Explicit inputs.} These are due to Lee and Nosal~\cite{LN}, to Ernvall-Hyt\"onen and Paloj\"arvi~\cite{EP} through~\cite[Lemma~3]{BS}, to Bordignon and Starichkova~\cite[Lemma~5]{BS}, and to Iwaniec and Kowalski~\cite[Proposition~5.7 and Theorem~7.13]{IK}. They are the same as in~\cite{YuA} and~\cite{Yu}. Unlike the half-line argument of~\cite{Yu}, this proof does not use the bounds of Schoenfeld and Lee.
+\item \emph{Classical tools.} These are Weil's explicit formula, the Fej\'er kernel and Gauss's integral for the digamma function. The primality test of Section~\ref{sec:bls} is due to Brillhart, Lehmer and Selfridge~\cite{BLS}. The induction in Section~\ref{sec:sums} is Richert's~\cite{Richert49}.
+\item \emph{Deleted primes.} The deletion of primes is from~\cite{Yu}. The comparison with $F$ and $f$ in its section on deterministic sieve weights has $\log X'$ as the final coordinate. It allows any primes that divide the even number $N$ to be missing, and it uses the same values of $k$, $\beta$, $u_0$ and $X_0$ and the same $65$ checks for the $16$ heads. Proposition~\ref{prop:comparison} states this for any set of deleted primes and any admissible final coordinate, and we prove it in the form of~\cite{YuA}.
+\end{itemize}
+
+\subsection{What was read}\label{sec:reading}
+\emph{For the first paper.} The statements in Section~\ref{sec:related} about~\cite{GT}, \cite[Theorem~5]{Wu}, \cite[Theorem~1.2]{MS}, \cite{Richert50}, \cite{Klove}, \cite{Folkman} and the OEIS are taken from~\cite{YuA}. The exceptions are the remark on the exponent $\frac1{10}$ and the consequences for this paper. For~\cite{YuA}, we read the statements of~\cite[Theorem~6.1]{GT} with its footnote, \cite[Theorem~5]{Wu} and~\cite[Theorem~1.2]{MS}, Folkman's Theorem~1.2, and the text of the two OEIS entries. What is said about~\cite{Klove} relies on GPT-6 Pro's review of~\cite{YuA}. GPT-6 Pro read the text of~\cite{Klove}, and it knew Richert's criterion~\cite{Richert49} from there. For~\cite{Richert50} it found only the publisher's data. We did not read these sources again for this paper. For~\cite{YuA}, the statements of the explicit inputs in~\cite{LN} and~\cite{BS} were compared with the arXiv versions (Section~\ref{sec:status}). For the present paper, we checked the description of~\cite{Yu} in Section~\ref{sec:credits} against the text of~\cite{Yu}.
+
+\emph{Read by GPT-6 Pro during its review of this work.} GPT-6 Pro reported that it read the parts listed below. We did not check these readings. For~\cite{Ross}, \cite{Cai}, \cite{Kan56}, \cite{Lewulis}, \cite{BJS}, \cite{GTe}, \cite{Ratliff} and~\cite{BinChen}, our descriptions rely on this report alone. This also applies to the remark on the exponent $\frac1{10}$ in~\cite{GT}, to the exponent in~\cite{CL}, and to what we say about fixed even shifts in~\cite{Chen}.
+\begin{itemize}
+\item \emph{Publications.}
+ \begin{itemize}
+ \item Chen~\cite{Chen}: the theorem statements on pp.~157--158, in a machine-read scan of the English version. They include the one on even shifts (Theorem~II).
+ \item Cai and Lu~\cite{CL}: the first two pages. Wu~\cite{Wu}: the introduction, Theorem~5 and the reduction in Section~10.
+ \item Ross~\cite{Ross}: the theorem statements. The machine-read text was unreliable, so we give no exponent.
+ \item Kan~\cite{Kan56}: the first page and the two theorem statements. For another paper, Kan~\cite{Kan203}, it found only the bibliographic data. That paper was not obtained, which is a limit of this search.
+ \item Cai~\cite{Cai}: the opening theorem (fixed shift $2$). Lewulis~\cite{Lewulis}: Theorem~1.3 and Corollary~1.4. Runbo Li~\cite{RLi}: the definitions and opening theorems of Part~II. According to the report, its result on twin primes has the fixed shift $2$ and no numerical starting point.
+ \item Green and Tao~\cite{GT}: Section~6. Matom\"aki and Shao~\cite{MS}: Theorem~1.2 and its proof in Section~5.
+ \end{itemize}
+\item \emph{Preprints, in the versions cited.}
+ \begin{itemize}
+ \item Grimmelt and Ter\"av\"ainen~\cite{GTe}: the introduction and Theorem~1.1.
+ \item Ratliff~\cite{Ratliff}: the opening pages. Earlier versions contain claims that have since been superseded.
+ \item Bordignon, Johnston and Starichkova~\cite{BJS} and Bordignon and Starichkova~\cite{BS}: the main explicit statements, and the lemmas of~\cite{BS} named in Section~\ref{sec:reviews}. Bin Chen~\cite{BinChen}: the abstract and the opening statements.
+ \item Runbo Li~\cite{RLiIII}: the opening theorem of Part~III. According to the report, its new short-interval result concerns sums in Goldbach's problem.
+ \item Li and Liu~\cite{LiLiu}: the opening statements. According to the report, their result on twin primes has the fixed shift $2$, compares the sizes of the two prime factors, and has no explicit starting point. GPT-6 Pro did not check its proof.
+ \end{itemize}
+\end{itemize}
+
+\subsection{Notation and parameters}\label{sec:notation}
+Let $X>0$ be real and let $h$ be a nonzero even integer with $-X/2\le h\le X$. Put
+\begin{equation}\label{eq:window}
+\begin{gathered}
+ c_0=\tfrac{101}{100},\qquad x=X/c_0,\qquad\lambda=\tfrac12\log c_0,\\
+ c_1=2.03,\qquad N=c_1x,\qquad L=\log N=\log X+\log(2.03/1.01).
+\end{gathered}
+\end{equation}
+So the interval in Theorem~\ref{thm:window} is $(x,c_0x)$, and $e^{2\lambda}=c_0$. In terms of $x$, the condition on $h$ is
+\begin{equation}\label{eq:hrange}
+ -\tfrac{c_0}2x\le h\le c_0x .
+\end{equation}
+\textbf{In Sections~\ref{sec:weight}--\ref{sec:concl} we always assume that $L\ge780$.} This holds when $\log X\ge780$. The letters $p,q,r,s$ denote primes, with the following exceptions: $s$ is also a complex variable in Sections~\ref{sec:weight} and~\ref{sec:zeros}, the argument of $F$ and $f$, and $j/512$ in Section~\ref{sec:smooth}; and $q$ is a modulus in the statement of GRH. A nontrivial zero of an $L$-function is written $\vr=\frac12+i\gamma$. Euler's constant is $\gE$, and the conductor of a character is $\ff$. The parity of $\chi$ is $\kappa\in\{0,1\}$, with $\chi(-1)=(-1)^\kappa$ and $\kappa=0$ for $\zeta$. The digamma function is $\psi=\Gamma'/\Gamma$. We fix the following exact decimals:
+\begin{equation}\label{eq:params}
+\begin{gathered}
+ a=\tfrac1{10},\quad b=\tfrac3{10},\quad c=1-2b=\tfrac4{10},\quad \eta=\tfrac12,\\
+ t_1=0.4798,\quad t_2=0.4785,\quad t_3=0.4719,\quad t_*=t_2+(1-k)a,\\
+ k=0.99978,\quad\beta=1.542,\quad u_0=0.74130,\quad\epsilon=9\cdot10^{-8},\quad Z_*=3.8895.
+\end{gathered}
+\end{equation}
+Here $c$ is an exponent, and $c_0$ and $c_1$ are ratios. Table~\ref{tab:notation} lists the other notation.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{.21\textwidth}p{.73\textwidth}@{}}
+\toprule
+$z$, $y$, $H_i$ & $z=N^a$, $y=N^b$, $H_i=\exp((t_iL-\beta)/k)$ for $i=1,2,3$\\
+$g_p$, $\cV(t)$ & $g_p=1/(p-1)$, $\cV(t)=\prod_{3\le p<t}(1-g_p)$\\
+$\cV_\cD(t)$, $\cV_h(t)$ & the same product over the primes $3\le p<t$ with $p\notin\cD$, or with $p\nmid h$\\
+$\fS(h)$, $\fS_z(h)$ & $\prod(p-1)/(p-2)$ over the odd primes $p\mid h$, and over those with $p<z$\\
+$C_*$, $G$ & $C_*=2e^{-\gE}\prod_{p>2}(1-(p-1)^{-2})$, $G=e^{\gE}$\\
+$e(t)$ & $3te^{-t/2}/(8\pi)$, which decreases for $t\ge2$\\
+$I_p(n)$, $I_d$ & $I_p(n)=1$ if $p\mid n$ and $0$ otherwise, for every integer $n$ (so $I_p(0)=1$); $I_d=\prod_{p\mid d}I_p$ for squarefree $d$\\
+$\E$ & expectation when the $I_p$ are independent with $\E I_p=g_p$ (Section~\ref{sec:sieve})\\
+$T_\lambda$, $\cT_\lambda$, $\cQ_\lambda$ & the centred tent of half-width $\lambda$ and its transforms (Section~\ref{sec:weight})\\
+$W$, $\Phi$ & the weight and its Mellin transform (Section~\ref{sec:weight})\\
+$M=\mu_0x$ & the mass $\int W$ (Section~\ref{sec:weight})\\
+$\Wp$ & the majorant of $W(n-h)$, with constants $\mu_+$, $A_+$, $V_+$, $\Omega_+$, $\lambda_+$ (Section~\ref{sec:majorant})\\
+$\Theta$ & the unit $\fS_z(h)C_*M/L^2$ for all main terms and errors\\
+$Z_0$, $Z_1$ & the constants in the sum over zeros (Section~\ref{sec:zerosum})\\
+$\delta_\chi$ & $1$ if $\chi$ is principal, and $0$ otherwise\\
+$\sum^*_{\chi\bmod\ff}$ & sum over the primitive characters modulo $\ff$\\
+\bottomrule
+\end{tabular}
+\caption{Notation.}
+\label{tab:notation}
+\end{table}
+
+The following facts are certified at $L=780$, or directly if they do not involve $L$. They hold for every $L\ge780$.
+\begin{enumerate}
+\item[(P1)] $0<a<b<c<1-b$, $a>\frac1{12}$, $b>\frac14$ and $3b<1-1.5/780$. Moreover $a+3b=1$ exactly, so
+\begin{equation}\label{eq:cutoff}
+ zy^3=N .
+\end{equation}
+\item[(P2)] $\log H_i>\log10^9$, where the left side increases with $L$; and $\log H_i<L/2$, because $t_i/k<\frac12$.
+\item[(P3)] $4<t_1/a<6$, $1<t_3/b<3$, $4<t_*/a<6$, $1<(t_*-b)/a<3$ and $t_2-b>a$.
+\item[(P4)] $e(aL)<\epsilon$, $1/z<\epsilon$, $\log z>\log10^8$ and $(1+1/(z-2))^{10}<1+\epsilon$. Here $e(aL)$ and $1/z$ decrease with $L$.
+\end{enumerate}
+
+\subsection{The shift}\label{sec:shift}
+The shift $h$ enters the proof in five places.
+
+\emph{The primes $p$ in the interval.} Let $p$ be a prime with $x<p<c_0x$. By (\ref{eq:hrange}), the integer $n=p+h$ satisfies
+\begin{equation}\label{eq:nrange}
+ 1<0.495x<n<2.02x<N .
+\end{equation}
+Indeed, $n>x-\frac{c_0}2x=0.495x$ and $n<2c_0x=2.02x$. The first inequality holds because $x$ is large. The lower bound $n>0.495x$ also holds for every real $v>x$ in place of $p$. So both signs of $h$ give a positive $n$ of size at most $N$. Moreover,
+\begin{equation}\label{eq:coprime}
+ \text{no prime }p>x\text{ divides }h .
+\end{equation}
+Such a $p$ is odd. If it divided the nonzero even integer $h$, then so would $2p$, and $|h|\ge2p>2x>c_0x\ge|h|$, a contradiction. Hence, for a prime $p\in(x,c_0x)$, the integer $p+h$ is odd and coprime to $h$, because $\gcd(p+h,h)=\gcd(p,h)=1$. So no prime $p$ is lost when the primes dividing $h$ are left out of the sieve.
+
+\emph{The residue class.} We sieve only with odd primes that do not divide $h$. So every modulus $d$ satisfies $\gcd(d,2h)=1$, and the class $-h$ modulo $d$ is reduced (Lemma~\ref{lem:progression}).
+
+\emph{The sieve.} Deleting primes from the sieve changes the main terms. Proposition~\ref{prop:comparison} allows any set of deleted primes, and the hypothesis that it needs does not depend on this set. The main terms of both sums contain the product $\fS_z(h)$ of the factors $(p-1)/(p-2)$ over the deleted primes $p<z$. The error terms do not contain $\fS_z(h)$, except for the cost of replacing the prime measures, where it cancels after division by $\Theta$. Since $\fS_z(h)\ge1$, deleting primes does not make the bounds for the errors, divided by $\Theta$, larger. The fewer than ten primes $p\ge z$ that divide $h$ change the product by a factor smaller than $1+\epsilon$ (Lemma~\ref{lem:hyp}).
+
+\emph{The switched weight.} In the switched sum, the variable is $n=p+h=qrs$, but the weight is a function of $p=n-h$. This is not a log-tent in $n$. If $|h|$ is comparable to $x$, then $W(n)$ cannot replace it either, because $n$ and $n-h$ can differ by a constant factor. Lemma~\ref{lem:majorant} majorizes it by a log-tent in $n$ whose mass is at most $1.00759$ times that of $W$. The loss is small because the interval is short, so $\log(n-h)$ is nearly a linear function of $\log n$. Its slope is $(p+h)/p$, between $0.495$ and $2.01$.
+
+\emph{The size of $h$.} The range (\ref{eq:hrange}) is used in (\ref{eq:nrange}), (\ref{eq:coprime}) and Lemma~\ref{lem:majorant}. If $h<0$ and $|h|$ is close to $x$, then $p+h$ is much smaller than $p$ and this slope is close to $0$, and the loss in Lemma~\ref{lem:majorant} is large. For $h>X$ the integers $p+h$ are larger than in (\ref{eq:nrange}), and the cutoffs and error terms would have to be chosen again. We do not treat these ranges here. For odd $h$ and $p>2$, the integer $p+h$ is even, so it can lie in $\cP$ only if it is $2$ or twice a prime. This is a different problem, which we do not treat.
+
+\section{Explicit inputs}\label{sec:inputs}
+
+The cited inputs are theorems from published papers or preprints and from two books. We use them in the ranges stated here. They are the same inputs as in~\cite{YuA}. The cutoffs $z$, $y$ and $H_i$ are larger here than in~\cite{YuA}. No input is needed in a range beyond those stated below.
+
+\begin{lemma}[Lee--Nosal {\cite[Cor.~1.3, (4)--(7)]{LN}}]\label{lem:LN}
+Assume RH. Then
+\begin{align*}
+ \Big|\sum_{p\le t}\frac{\log p}p-\log t-c_{\mathrm{II}}\Big|&\le\frac{3(\log t)^2}{8\pi\sqrt t}&&(t\ge43.1),\\
+ \Big|\sum_{p\le t}\frac1p-\log\log t-c_{\mathrm{I}}\Big|&\le\frac{3\log t}{8\pi\sqrt t}&&(t\ge24.4),\\
+ \Big|e^{\gE}\log t\prod_{p\le t}\Big(1-\frac1p\Big)-1\Big|&\le\frac{3\log t}{8\pi\sqrt t}&&(t\ge23.8),\\
+ \Big|\frac{e^{-\gE}}{\log t}\prod_{p\le t}\Big(1-\frac1p\Big)^{-1}-1\Big|&\le\frac{3\log t}{8\pi\sqrt t}&&(t\ge24.2).
+\end{align*}
+Here $c_{\mathrm{I}}=0.26149\ldots$ and $c_{\mathrm{II}}=-1.33258\ldots$ are constants. Taking limits from below, the same bounds hold for sums and products over $p<t$ when $t$ is larger than the stated endpoint.
+\end{lemma}
+
+So, for $t\ge24.4$, each of the last three bounds is exactly $e(\log t)=3\log t/(8\pi\sqrt t)$. We use these three bounds only for $t\ge z$ and for $t\ge10^8$, and $z>10^8$ by (P4). We use the first bound only for $t\ge44$. The constant in $e$ matters: at $t=10^8$, the comparison (\ref{eq:tailratio}) exceeds $k$ by only about $1.93\cdot10^{-8}$.
+
+\begin{lemma}[{\cite[Lemma~3]{BS}}, from~\cite{EP}]\label{lem:BS3}
+Assume GRH. If $X_2\ge4\cdot10^{18}$, $3\le d\le\sqrt{X_2}$, $t\ge X_2$ and $(\mathsf c,d)=1$, then
+\[
+ \Big|\pi(t;d,\mathsf c)-\frac{\li(t)}{\varphi(d)}\Big|\le q_G(X_2)\sqrt t\log t ,
+\]
+where $q_G$ is the explicit function in~\cite[Lemma~3]{BS}.
+\end{lemma}
+
+The displayed formula for $q_G$ has exactly one negative term, $-237.934/(\sqrt{X_2}\log X_2)$. We drop only this term and use the majorant
+\begin{equation}\label{eq:qplus}
+ \qp(X_2)=q_G(X_2)+\frac{237.934}{\sqrt{X_2}\log X_2}\ge q_G(X_2).
+\end{equation}
+With $T=\log X_2$,
+\begin{equation}\label{eq:qplusformula}
+\begin{aligned}
+ \qp(X_2)={}&0.165+\frac{12.683}T+\frac{254.980}{T^2}+\frac{2607.854}{T^3}+\frac{11605.056}{T^4}\\
+ &+e^{-T/4}\Big(1.314\,T+0.092\log T+60.883+\frac{8.250\log T+939.260}T\Big).
+\end{aligned}
+\end{equation}
+Every summand is a positive multiple of $T^{-i}$ with $0\le i\le4$, or of $e^{-T/4}$ times one of $T$, $\log T$, $1$, $(\log T)/T$ and $1/T$. For $T>5$ all these terms are nonincreasing. We use $X_2=y/2$. The script checks that $\log(y/2)>\log(4\cdot10^{18})$ and $\qp(y/2)<0.64$ at $L=780$, where $\log(y/2)=233.30685\ldots$ and $\qp(y/2)=0.22425\ldots$. So both inequalities hold for all $L\ge780$, and $q_G(y/2)\le\qp(y/2)<0.64$.
+
+\begin{lemma}[{\cite[Lemma~5]{BS}}]\label{lem:BS5}
+For $t\ge10^9$,
+\[
+ \sum_{n\le t}\frac{\mu^2(n)}{\varphi(n)}\le\log t+1.333+\frac{58}{\sqrt t}\le1.1\log t .
+\]
+\end{lemma}
+
+We use this only at $H_3>10^9$. Since $\log H_3<L/2$, it gives
+\begin{equation}\label{eq:055}
+ \sum_{n\le H_3}\frac{\mu^2(n)}{\varphi(n)}\le0.55L .
+\end{equation}
+
+\begin{lemma}[Multiplicative large sieve {\cite[Thm.~7.13]{IK}}]\label{lem:LS}
+For complex $a_n$ and real $X,Q\ge1$,
+\[
+ \sum_{\ff\le Q}\frac \ff{\varphi(\ff)}\sumstar_{\chi\bmod \ff}\Big|\sum_{n\le X}a_n\chi(n)\Big|^2\le(X+Q^2)\sum_{n\le X}|a_n|^2 .
+\]
+\end{lemma}
+
+We also use the following.
+\begin{itemize}
+\item The local formula for $L'/L$ and the bound for the number of zeros in~\cite[Prop.~5.7]{IK}, the functional equation, Stirling's bound for $\psi$, the reflection formula for $\psi$, and Gauss's integral (\ref{eq:gauss}).
+\item Two standard facts about the other zeros. A primitive $L$-function has no zeros on $\Re s=1$. By the functional equation, its zeros outside $0<\Re s<1$ are then the trivial zeros $s=-\kappa-2n$ with $n\ge0$, all simple. For $\zeta$ the trivial zeros are $s=-2n$ with $n\ge1$.
+\item The linear-sieve functions $F$ and $f$ of dimension one~\cite[Chapters~11--12]{FI}. They satisfy $F(s)=2G/s$ for $1\le s\le3$, $f(s)=0$ for $s\le2$, and
+\[
+ (sF(s))'=f(s-1)\quad(s>1),\qquad (sf(s))'=F(s-1)\quad(s>2).
+\]
+The function $F$ decreases and $f$ increases, with $0\le f\le1\le F$. Moreover, $F(s)\ge2G/s$ for $s\ge1$, and $f(s)=2G\log(s-1)/s$ for $2\le s\le4$.
+\end{itemize}
+
+\section{The log-tent weight}\label{sec:weight}
+
+For $\lambda>0$ let $T_\lambda(t)=\max(0,1-|t|/\lambda)$ be the centred tent of half-width $\lambda$. Unless another half-width is stated, $\lambda=\frac12\log c_0$ as in (\ref{eq:window}). Section~\ref{sec:zerosum} and Section~\ref{sec:majorant} also use other half-widths; the formulas (\ref{eq:transform})--(\ref{eq:inversion}) hold for every $\lambda>0$. For $v>0$ put
+\begin{equation}\label{eq:W}
+ W(v)=\Big(\frac vx\Big)^{-1/2}T_\lambda\Big(\log\frac vx-\lambda\Big).
+\end{equation}
+Then $W$ is continuous, vanishes outside $(x,c_0x)$, and satisfies $0\le W\le1$. The exact transform of $T_\lambda$ is
+\begin{equation}\label{eq:transform}
+ \cT_\lambda(s)=\int T_\lambda(t)e^{(s-1/2)t}\,dt=\lambda\Big(\frac{\sinh w}w\Big)^2,\qquad w=\frac{\lambda(s-\frac12)}2 .
+\end{equation}
+To check this, put $\omega=s-\frac12$. The second derivative of $T_\lambda$ is $(\delta_{-\lambda}-2\delta_0+\delta_{\lambda})/\lambda$, where $\delta_t$ is the unit mass at $t$. Integrating by parts twice gives
+\[
+ \cT_\lambda(s)=\frac{2\cosh(\lambda\omega)-2}{\lambda\omega^2}=\lambda\Big(\frac{\sinh(\lambda\omega/2)}{\lambda\omega/2}\Big)^2 .
+\]
+The function $\cT_\lambda$ is entire and $\cT_\lambda(1-s)=\cT_\lambda(s)$. In every strip $|\Re s-\frac12|\le A$ we have $\cT_\lambda(s)=O_A(|s|^{-2})$ for $|\Im s|\ge1$. On the critical line
+\begin{equation}\label{eq:Q}
+ \cQ_\lambda(\xi):=\cT_\lambda(\tfrac12+i\xi)=\lambda\Big(\frac{\sin(\lambda\xi/2)}{\lambda\xi/2}\Big)^2\ge0,
+\end{equation}
+the function $\cQ_\lambda$ is even, and
+\begin{equation}\label{eq:inversion}
+ T_\lambda(t)=\frac1{2\pi}\int\cQ_\lambda(\xi)e^{i\xi t}\,d\xi,\qquad \frac1{2\pi}\int\cQ_\lambda(\xi)\,d\xi=T_\lambda(0)=1 .
+\end{equation}
+This is Fourier inversion for the continuous function $T_\lambda$, whose transform is integrable. The Mellin transform of $W$ is
+\begin{equation}\label{eq:Phi}
+ \Phi(s)=\int_0^\infty W(v)v^{s-1}\,dv=x^se^{\lambda(s-1/2)}\cT_\lambda(s),
+\end{equation}
+because $v=xe^t$ gives $W(v)v^{s-1}\,dv=x^se^{(s-1/2)t}T_\lambda(t-\lambda)\,dt$. This has the following consequences. We write
+\[
+ \shc(w)=\frac{\sinh w}w,
+\]
+which increases for $w>0$.
+
+\emph{Mass.} We have
+\begin{equation}\label{eq:mass}
+\begin{gathered}
+ M:=\int W(v)\,dv=\Phi(1)=\mu_0x,\\
+ \mu_0=e^{\lambda/2}\cT_\lambda(1)=e^{\lambda/2}\lambda\shc(\lambda/4)^2=0.00498755954\ldots>0.0049875 .
+\end{gathered}
+\end{equation}
+The script compares this formula with a direct integral.
+
+\emph{The critical line.} Here
+\begin{equation}\label{eq:Phicrit}
+ |\Phi(\tfrac12+i\xi)|=x^{1/2}\cQ_\lambda(\xi).
+\end{equation}
+
+\emph{Real $\sigma\le0$.} Here
+\begin{equation}\label{eq:Phireal}
+ 0\le\Phi(\sigma)=x^\sigma\int_0^{2\lambda}T_\lambda(t-\lambda)e^{(\sigma-1/2)t}\,dt\le\lambda x^\sigma .
+\end{equation}
+
+\emph{General bound.} Let $\omega=s-\frac12\ne0$. Both numbers $e^{\lambda\Re\omega}|e^{\pm\lambda\omega}|$ are at most $\max(1,c_0^{\Re\omega})$, and so is $e^{\lambda\Re\omega}$. Hence
+\begin{equation}\label{eq:Phigen}
+ |\Phi(s)|\le\frac4{\lambda|s-\frac12|^2}\,x^{\Re s}\max\big(1,c_0^{\Re s-1/2}\big).
+\end{equation}
+This bound includes all three corners of the tent (the two ends and the peak). They are the three point masses of $T_\lambda''$.
+
+\section{Zeros and primes in progressions}\label{sec:zeros}
+
+\subsection{Heights of the horizontal edges}\label{sec:heights}
+The zeros of $L(s,\chi)$ need not be symmetric about the real axis. So one height $T$ must avoid the zeros near both $T$ and $-T$. A height that is not itself an ordinate is not enough: we need a lower bound for the distance. The next lemma is from~\cite{Yu} and~\cite{YuA}.
+
+\begin{lemma}\label{lem:heights}
+Assume GRH, and let $\chi$ be primitive of conductor $\ff$. For every integer $n\ge2$ there is a $T_n\in[n,n+1]$ such that
+\[
+ \min\big(|T_n-\gamma|,\,|T_n+\gamma|\big)\gg\frac1{\log(\ff(n+2))}
+\]
+for the ordinate $\gamma$ of every nontrivial zero. For these $T_n$,
+\[
+ \frac{L'}L(s,\chi)\ll\log^2(\ff(n+2))
+\]
+uniformly for $-\frac12\le\Re s\le2$ and $\Im s=\pm T_n$. The implied constants are absolute.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal O=\{\gamma\}\cup\{-\gamma\}$. Counted with multiplicity, $\ll\log(\ff(n+2))$ zeros have $|\gamma|\in[n-1,n+2]$. So $\mathcal O$ has at most $m\ll\log(\ff(n+2))$ points in $[n-1,n+2]$. Remove from $[n,n+1]$ the open interval of radius $1/(4m+4)$ around each of these points. The removed length is at most $2m/(4m+4)<1$, so some $T_n$ remains. Its distance to each of these points is at least $1/(4m+4)$, and its distance to every other point of $\mathcal O$ is at least $1$.
+
+For the second claim, the local formula~\cite[Prop.~5.7]{IK} says that $L'/L(s,\chi)$ is the sum of $1/(s-\vr)$ over the zeros with $|s-\vr|<1$, plus $O(\log(\ff(n+2)))$. A pole at $1$ or a zero at $0$ adds only $O(1)$ here. The sum has $\ll\log(\ff(n+2))$ terms, and each has absolute value at most $1/|\Im s-\gamma|\ll\log(\ff(n+2))$.
+\end{proof}
+
+\subsection{The smoothed explicit formula}\label{sec:explicit}
+
+\begin{lemma}\label{lem:explicit}
+Assume GRH, and let $x\ge2$. Let $\chi$ be primitive of conductor $\ff$. Then
+\begin{equation}\label{eq:explicit}
+ \Big|\sum_n\Lambda(n)\chi(n)W(n)-\delta_\chi M\Big|\le x^{1/2}\sum_\vr\cQ_\lambda(\gamma)+1 ,
+\end{equation}
+where $\vr=\frac12+i\gamma$ runs over the nontrivial zeros of $L(s,\chi)$ with multiplicity. The sum over the zeros converges absolutely.
+\end{lemma}
+
+Since $\chi$ is primitive, $\delta_\chi=1$ exactly if $\ff=1$, that is, if $L(s,\chi)=\zeta(s)$.
+
+\begin{proof}
+\emph{Convergence.} We have $\cQ_\lambda(\gamma)\ll1/(1+\gamma^2)$, and there are $O(\log(\ff(|t|+2)))$ zeros per unit of height at height $t$.
+
+\emph{The integral.} By (\ref{eq:Phigen}), $\Phi(s)=O_x(|s|^{-2})$ on $\Re s=2$. Since $W$ is continuous and of bounded variation, Mellin inversion gives $W(n)=\frac1{2\pi i}\int_{(2)}\Phi(s)n^{-s}\,ds$. Since $\sum\Lambda(n)n^{-2}$ converges,
+\begin{equation}\label{eq:contour}
+ \sum_n\Lambda(n)\chi(n)W(n)=\frac1{2\pi i}\int_{(2)}\Big(-\frac{L'}L(s,\chi)\Big)\Phi(s)\,ds .
+\end{equation}
+
+\emph{The horizontal edges.} Fix an integer $n\ge0$ and put $\varsigma_n=-(\kappa+2n+1)$. We shift the line of integration to $\Re s=\varsigma_n$. The horizontal edges are at the heights $\pm T_j$ of Lemma~\ref{lem:heights}, and we first let $j\to\infty$. For $-\frac12\le\Re s\le2$ on these edges, $L'/L=O(\log^2(\ff(T_j+2)))$. For $\varsigma_n\le\Re s<-\frac12$ we use the functional equation
+\begin{equation}\label{eq:fe}
+ \frac{L'}L(s,\chi)=-\frac{L'}L(1-s,\bar\chi)-\log\frac \ff\pi-\frac12\psi\Big(\frac{s+\kappa}2\Big)-\frac12\psi\Big(\frac{1-s+\kappa}2\Big).
+\end{equation}
+Here $\Re(1-s)>\frac32$, so the first term on the right is bounded. The two digamma terms are $O(\log(|s|+2))$. For the first of them we use $\psi(w)=\psi(1-w)-\pi\cot(\pi w)$; the cotangent is bounded for $|\Im w|\ge1$. By (\ref{eq:Phigen}) with $n$ fixed, $\Phi(s)=O_{x,n}(T_j^{-2})$ on the edges. So the horizontal integrals tend to $0$.
+
+\emph{The new line.} On $\Re s=\varsigma_n$ we have $\Re((s+\kappa)/2)=-n-\frac12$, a half-integer. So the cotangent is bounded there, because $|\cot(\pi(-n-\frac12+iv))|=|\tanh(\pi v)|$. Also $\Re(1-s)\ge2$. Hence $L'/L=O(\log(\ff(|s|+2)))$ on this line. By (\ref{eq:Phigen}), $|\Phi(s)|\le\frac4{\lambda|s-1/2|^2}x^{\varsigma_n}$, since $\varsigma_n-\frac12<0$. So the integral over $\Re s=\varsigma_n$ is $O_{\ff,\lambda}(x^{\varsigma_n}\log(n+3))$. It tends to $0$ as $n\to\infty$, because $x>1$.
+
+\emph{The residues.} The poles of $-\frac{L'}L(s,\chi)\Phi(s)$ in the whole region that the contour crosses, and their residues, are the following. The function $\Phi$ is entire.
+\begin{enumerate}
+\item[(R1)] \emph{Nontrivial zeros, for every $\chi$.} The residue at $\vr$, counted with multiplicity, is $-\Phi(\vr)$. Its absolute value is $x^{1/2}\cQ_\lambda(\gamma)$, by (\ref{eq:Phicrit}).
+\item[(R2)] \emph{Trivial zeros, for $\ff>1$.} They are $s=-\kappa-2n$ with $n\ge0$, and they are simple. The residue is $-\Phi(-\kappa-2n)$. If $\chi$ is even, these zeros include $s=0$. There is no other pole: in particular, there is none at $s=1$.
+\item[(R3)] \emph{$\zeta$, that is, $\ff=1$: the pole of $\zeta$ at $s=1$.} The residue is $+\Phi(1)=M$.
+\item[(R4)] \emph{$\zeta$: trivial zeros.} They are $s=-2n$ with $n\ge1$, and they are simple. The residue is $-\Phi(-2n)$. The first one is at $-2$. Nothing arises at $s=0$, because $\zeta'/\zeta$ is regular there and $\Phi$ is entire.
+\end{enumerate}
+By (\ref{eq:Phireal}), all the trivial zeros in (R2) or (R4) together contribute at most $\lambda\sum_{n\ge0}x^{-2n}\le\frac43\lambda<1$ in absolute value, because $x\ge2$. This proves (\ref{eq:explicit}).
+\end{proof}
+
+\subsection{The exact sum over zeros}\label{sec:zerosum}
+
+The next lemma holds for every half-width $\lambda\le\log2$.
+
+\begin{lemma}\label{lem:zerosum}
+Assume GRH, and let $0<\lambda\le\log2$. Let $\chi$ be primitive of conductor $\ff$ and parity $\kappa$, with $\kappa=0$ for $\zeta$. Then
+\begin{equation}\label{eq:zerosum}
+ \sum_\vr\cQ_\lambda(\gamma)=\log \ff+Z_\kappa+2\delta_\chi\cT_\lambda(1),
+\end{equation}
+where
+\begin{align}
+ Z_\kappa&=-\log\pi+\frac1{2\pi}\int\cQ_\lambda(\xi)\,\Re\psi\Big(\frac14+\frac\kappa2+\frac{i\xi}2\Big)\,d\xi\label{eq:Z1}\\
+ &=-\log\pi+\int_0^{2\lambda}\phi_\kappa(t)\,dt+\int_{2\lambda}^\infty e^{-t}\,\frac{dt}t,\label{eq:Z2}\\
+ \phi_\kappa(t)&=\frac{e^{-t}}t-\frac{e^{-(1/4+\kappa/2)t}\,(1-t/(2\lambda))}{1-e^{-t}}.\label{eq:phik}
+\end{align}
+\end{lemma}
+
+The identity is exact and contains no sum over primes, because $T_\lambda(\log n)=0$ for $n\ge2$: here $\log n\ge\log2\ge\lambda$. In terms of the ratio $e^{2\lambda}$ of the window, the lemma covers every ratio up to $4$. A shorter window only makes $Z_\kappa$ larger: as $\lambda\to0$, it grows like $\log(1/\lambda)$, by (\ref{eq:Z2}).
+
+\begin{proof}
+Let $\Xi(s,\chi)=(\ff/\pi)^{(s+\kappa)/2}\,\Gamma((s+\kappa)/2)\,L(s,\chi)$. Then $\Xi(s,\chi)=\varepsilon_\chi\,\Xi(1-s,\bar\chi)$ with $|\varepsilon_\chi|=1$, so
+\begin{equation}\label{eq:Xi}
+ \frac{\Xi'}\Xi(s,\chi)=-\frac{\Xi'}\Xi(1-s,\bar\chi).
+\end{equation}
+The zeros of $\Xi$ are exactly the nontrivial zeros. If $\ff>1$, it has no poles. If $\ff=1$, it has simple poles exactly at $s=0$ and $s=1$.
+
+Apply the residue theorem to $\cT_\lambda(s)\frac{\Xi'}\Xi(s,\chi)$ on the rectangle $-\frac12\le\Re s\le\frac32$, $|\Im s|\le T_j$, with the $T_j$ of Lemma~\ref{lem:heights} for $\chi$. On the horizontal edges, $\Xi'/\Xi=O(\log^2(\ff(T_j+2)))$: we use Lemma~\ref{lem:heights} for $L'/L$, and $\psi((s+\kappa)/2)=O(\log(|s|+2))$ there, as in Section~\ref{sec:explicit}. Since $\cT_\lambda=O(T_j^{-2})$, the horizontal integrals tend to $0$. The vertical integrals converge absolutely, because $\Xi'/\Xi=O(\log(\ff(|s|+2)))$ on $\Re s=\frac32$ and, by (\ref{eq:Xi}), on $\Re s=-\frac12$. If $\ff=1$, the residues at the poles $0$ and $1$ are $-\cT_\lambda(0)$ and $-\cT_\lambda(1)$, and $\cT_\lambda(0)=\cT_\lambda(1)$. Hence
+\[
+ \sum_\vr\cT_\lambda(\vr)-2\delta_\chi\cT_\lambda(1)=\frac1{2\pi i}\Big(\int_{(3/2)}-\int_{(-1/2)}\Big)\cT_\lambda(s)\frac{\Xi'}\Xi(s,\chi)\,ds,
+\]
+with both lines directed upward. In the second integral put $s\to1-s$, and use $\cT_\lambda(1-s)=\cT_\lambda(s)$ and (\ref{eq:Xi}). It equals $-\int_{(3/2)}\cT_\lambda(s)\frac{\Xi'}\Xi(s,\bar\chi)\,ds$. Therefore
+\begin{equation}\label{eq:twolines}
+ \sum_\vr\cT_\lambda(\vr)-2\delta_\chi\cT_\lambda(1)=\frac1{2\pi i}\int_{(3/2)}\cT_\lambda(s)\Big[\frac{\Xi'}\Xi(s,\chi)+\frac{\Xi'}\Xi(s,\bar\chi)\Big]ds .
+\end{equation}
+Now $\Xi'/\Xi=\frac12\log(\ff/\pi)+\frac12\psi((s+\kappa)/2)+L'/L$, and $\chi$ and $\bar\chi$ have the same parity. So the right side of (\ref{eq:twolines}) has the following three parts.
+
+\emph{Conductor.} This part is $\log(\ff/\pi)\cdot\frac1{2\pi i}\int_{(3/2)}\cT_\lambda(s)\,ds$. Shift the line to $\Re s=\frac12$, which is allowed because $\cT_\lambda$ is entire and $O(|s|^{-2})$. By (\ref{eq:inversion}), this part is $\log(\ff/\pi)\,T_\lambda(0)=\log(\ff/\pi)$.
+
+\emph{Primes.} Interchange the sum and the integral. This is allowed because $\sum\Lambda(n)n^{-3/2}$ converges and $\cT_\lambda$ is integrable on the line. The part is
+\[
+ -\sum_n\Lambda(n)(\chi(n)+\bar\chi(n))\,\frac1{2\pi i}\int_{(3/2)}\cT_\lambda(s)n^{-s}\,ds .
+\]
+After a shift to $\Re s=\frac12$, (\ref{eq:inversion}) shows that $\frac1{2\pi i}\int_{(3/2)}\cT_\lambda(s)n^{-s}\,ds=n^{-1/2}T_\lambda(\log n)$. This is $0$ for every $n\ge2$, and $\Lambda(1)=0$.
+
+\emph{Gamma factor.} This part is $\frac1{2\pi i}\int_{(3/2)}\cT_\lambda(s)\psi((s+\kappa)/2)\,ds$. Shift the line to $\Re s=\frac12$. No pole of $\psi((s+\kappa)/2)$ has $\Re s>0$, and the horizontal parts vanish because the integrand is $O(|s|^{-2}\log|s|)$. The result is $\frac1{2\pi}\int\cQ_\lambda(\xi)\psi(\frac14+\frac\kappa2+\frac{i\xi}2)\,d\xi$. It is real, because $\cQ_\lambda$ is even and $\psi(\bar w)=\overline{\psi(w)}$. So it equals $\frac1{2\pi}\int\cQ_\lambda(\xi)\Re\psi(\frac14+\frac\kappa2+\frac{i\xi}2)\,d\xi$.
+
+The left side of (\ref{eq:twolines}) is $\sum_\vr\cQ_\lambda(\gamma)-2\delta_\chi\cT_\lambda(1)$. This proves (\ref{eq:zerosum}) with the first form (\ref{eq:Z1}) of $Z_\kappa$.
+
+\emph{The second form.} Gauss's integral says that, for $\Re w>0$,
+\begin{equation}\label{eq:gauss}
+ \psi(w)=\int_0^\infty\Big(\frac{e^{-t}}t-\frac{e^{-wt}}{1-e^{-t}}\Big)dt .
+\end{equation}
+On the line $w=\frac14+\frac\kappa2+\frac{i\xi}2$, the integrand is $O(1+|w|)$ for $t\le1/(1+|w|)$, $O(1/t)$ for $1/(1+|w|)\le t\le1$, and $O(e^{-t/4})$ for $t\ge1$. So the integral of its absolute value is $O(1+\log(1+|w|))$. Multiplied by $\cQ_\lambda(\xi)=O(1/(1+\xi^2))$, this is absolutely integrable, and Fubini's theorem applies. By (\ref{eq:inversion}), $\frac1{2\pi}\int\cQ_\lambda(\xi)\,d\xi=1$ and
+\[
+ \frac1{2\pi}\int\cQ_\lambda(\xi)e^{-i\xi t/2}\,d\xi=T_\lambda(t/2)=\max\Big(0,1-\frac t{2\lambda}\Big).
+\]
+This gives (\ref{eq:Z2}).
+\end{proof}
+
+\emph{Certified values.} Near $0$ the function $\phi_\kappa$ is a difference of two large terms, so there we bound it from above. Put $\alpha_\kappa=\frac14+\frac\kappa2$. For $0<t\le2\lambda$,
+\[
+ t\phi_\kappa(t)=e^{-t}-e^{-\alpha_\kappa t}\Big(1-\frac t{2\lambda}\Big)\frac t{1-e^{-t}} .
+\]
+Since $e^{-t}\le1$, $t/(1-e^{-t})\ge1$, $e^{-\alpha_\kappa t}\ge1-\alpha_\kappa t$ and $1-t/(2\lambda)\ge0$, this is at most
+\[
+ 1-(1-\alpha_\kappa t)\Big(1-\frac t{2\lambda}\Big)\le\Big(\alpha_\kappa+\frac1{2\lambda}\Big)t .
+\]
+So $\phi_\kappa\le\alpha_\kappa+1/(2\lambda)$ on $(0,2\lambda]$. From here on, $\lambda=\frac12\log c_0$ again. The script uses this bound on $(0,10^{-10}]$. On $[10^{-10},2\lambda]$ it integrates $\phi_\kappa$ rigorously. It also computes the last integral in (\ref{eq:Z2}). It finds the upper bounds
+\begin{equation}\label{eq:Zbounds}
+ Z_0<Z_*,\qquad Z_1<Z_*,\qquad Z_0+2\cT_\lambda(1)<\log3+Z_*,\qquad Z_*=3.8895 .
+\end{equation}
+The numerical values are $Z_0=3.88696\ldots$, $Z_1=3.88944\ldots$ and $Z_0+2\cT_\lambda(1)=3.89691\ldots$. These decimals are not used in the proof. By (\ref{eq:zerosum}) and (\ref{eq:Zbounds}), for every $H\ge3$ and every primitive $\chi$ of conductor $\ff\le H$,
+\begin{equation}\label{eq:zerobound}
+ \sum_\vr\cQ_\lambda(\gamma)\le\log H+Z_* .
+\end{equation}
+For $\zeta$ this uses the third bound in (\ref{eq:Zbounds}) and $\log H\ge\log3$.
+
+\subsection{The progression \texorpdfstring{$v\equiv-h\pmod d$}{v = -h (mod d)}}\label{sec:progression}
+
+\begin{lemma}\label{lem:progression}
+Assume GRH, and let $x\ge2$ and $H\ge3$. Let $h$ be a nonzero even integer. Let $d\le H$ be squarefree with $\gcd(d,2h)=1$; $d=1$ is allowed. Then
+\begin{equation}\label{eq:progression}
+ \Big|\sum_{v\equiv-h\,(d)}\Lambda(v)W(v)-\frac M{\varphi(d)}\Big|\le\mathcal E(H):=x^{1/2}(\log H+Z_*)+\log H+1 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $\gcd(d,h)=1$, the class $-h$ modulo $d$ is reduced, and $v\equiv-h\pmod d$ forces $\gcd(v,d)=1$. Orthogonality gives, exactly,
+\[
+ \sum_{v\equiv-h\,(d)}\Lambda(v)W(v)=\frac1{\varphi(d)}\sum_{\chi\bmod d}\bar\chi(-h)\sum_v\Lambda(v)\chi(v)W(v).
+\]
+Let $\chi$ be induced by the primitive character $\chi^*$ of conductor $\ff\mid d$. The inner sums for $\chi$ and $\chi^*$ differ only at powers of primes $p\mid d$ with $p\nmid\ff$. Such a $p$ is at least $3$, because $d$ is odd, and $c_0<3$. So at most one power of $p$ lies in $(x,c_0x)$, and its term is at most $\log p$, because $0\le W\le1$. Together these terms are at most $\sum_{p\mid d}\log p\le\log H$. By Lemma~\ref{lem:explicit} and (\ref{eq:zerobound}), $|\sum_v\Lambda(v)\chi^*(v)W(v)-\delta_{\chi^*}M|\le x^{1/2}(\log H+Z_*)+1$. Only the principal character has a main term, and that term is $M$. Average over the $\varphi(d)$ characters.
+\end{proof}
+
+\section{Deterministic sieve weights with deleted primes}\label{sec:sieve}
+
+This section follows the sections on deterministic sieve weights in~\cite{YuA} and~\cite{Yu}. In~\cite{Yu}, primes that divide the even number $N$ may be missing. In~\cite{YuA}, no prime is deleted. Here we delete an arbitrary set $\cD$ of odd primes. Later, $\cD$ is the set of odd primes that divide $h$.
+
+\subsection{The recursion}\label{sec:recursion}
+Let $X'\ge13$ be a cutoff; we use $X'=z$ and $X'=y$. Let $\cD$ be a set of odd primes. The \emph{listed} primes are the odd primes $p<X'$ with $p\notin\cD$, in increasing order. In the model, the $I_p$ with $p$ listed are independent with $\E I_p=g_p$. So $\E I_d=1/\varphi(d)$ for every squarefree product $d$ of listed primes. Let $J=\prod(1-I_p)$, where the product is over the listed primes.
+
+For an integer cap $D\ge1$ we define polynomials $U(D)$ and $A(D)$ in the $I_p$. On the empty list both are $1$. Let $p$ be the last prime of the list; the subscript ``old'' refers to the list without $p$.
+\begin{itemize}
+\item If $p>D$, put $U(D)=U_{\mathrm{old}}(D)$ and $A(D)=0$.
+\item If $p\le D$, put $d=\lfloor D/p\rfloor$ and
+\begin{equation}\label{eq:recursion}
+ U(D)=U_{\mathrm{old}}(D)-I_pA_{\mathrm{old}}(d),\qquad A^\circ=A_{\mathrm{old}}(D)-I_pU_{\mathrm{old}}(d).
+\end{equation}
+Let $A(D)=A^\circ$ if $\E A^\circ>0$, and $A(D)=0$ otherwise. We call $A^\circ$ the \emph{candidate}.
+\end{itemize}
+For a list of primes, let $V=\prod(1-g_p)$ be its mass, so that $\E J=V$.
+
+\begin{lemma}[Recursion for the normalized expectations]\label{lem:massrec}
+Let $p$ be the last prime of a list. Let $V$ be the mass of the list without $p$, and let $V_{\mathrm{new}}=(1-g_p)V$.
+\begin{enumerate}
+\item[(i)] If $p\le D$ and $d=\lfloor D/p\rfloor$, then
+\begin{align*}
+ \frac{\E U(D)}{V_{\mathrm{new}}}&=\frac1{1-g_p}\Big(\frac{\E U_{\mathrm{old}}(D)}V-g_p\frac{\E A_{\mathrm{old}}(d)}V\Big),\\
+ \frac{\E A^\circ}{V_{\mathrm{new}}}&=\frac1{1-g_p}\Big(\frac{\E A_{\mathrm{old}}(D)}V-g_p\frac{\E U_{\mathrm{old}}(d)}V\Big),
+\end{align*}
+and $\E A(D)=\max(0,\E A^\circ)$.
+\item[(ii)] If $p>D$, then $\E U(D)/V_{\mathrm{new}}=\E U_{\mathrm{old}}(D)/((1-g_p)V)$ and $\E A(D)=0$.
+\item[(iii)] Let $D=\lfloor e^B\rfloor$ with real $B\ge0$. Then $p\le D$ if and only if $B\ge\log p$. In this case $d=\lfloor e^{B-\log p}\rfloor$ and $B-\log p\ge0$. Put $T=kB+\beta$. The corresponding number for the cap $d$ is $k(B-\log p)+\beta=T-k\log p$.
+\end{enumerate}
+In every case $\E A(D)\ge0$.
+\end{lemma}
+
+\begin{proof}
+The old polynomials do not contain $I_p$, so independence gives (i) and (ii). The formula for $\E A(D)$ is the definition of $A(D)$. For (iii), $p$ is an integer, so $p\le\lfloor e^B\rfloor$ if and only if $p\le e^B$. Moreover $\lfloor\lfloor e^B\rfloor/p\rfloor=\lfloor e^B/p\rfloor=\lfloor e^{B-\log p}\rfloor$. The last claim also holds on the empty list, where $A(D)=1$.
+\end{proof}
+
+\begin{lemma}[Pointwise bound]\label{lem:pointwise}
+For all $0/1$ values of the $I_p$, $A(D)\le J\le U(D)$.
+\end{lemma}
+
+\begin{proof}
+We use induction on the list. On the empty list all three are $1$. Suppose $I_p=0$. Then $J=J_{\mathrm{old}}$. The polynomial $U(D)$ equals $U_{\mathrm{old}}(D)$. The polynomial $A(D)$ is either $0$ or equal to $A_{\mathrm{old}}(D)$. So the old bounds apply; $0$ is a lower bound because $J\ge0$.
+
+Suppose $I_p=1$. Then $J=0$. If $p\le D$, then $U(D)=U_{\mathrm{old}}(D)-A_{\mathrm{old}}(d)\ge J_{\mathrm{old}}-J_{\mathrm{old}}=0$ and $A^\circ=A_{\mathrm{old}}(D)-U_{\mathrm{old}}(d)\le J_{\mathrm{old}}-J_{\mathrm{old}}=0$. If $p>D$, then $U(D)=U_{\mathrm{old}}(D)\ge J_{\mathrm{old}}\ge0$. Replacing the lower polynomial by $0$ keeps $A(D)\le J$.
+\end{proof}
+
+\begin{lemma}[Support]\label{lem:support}
+The coefficients of $U(D)$ and $A(D)$ are in $\{-1,0,1\}$, and these polynomials are supported on squarefree $d'\le D$ composed of listed primes.
+\end{lemma}
+
+\begin{proof}
+We use induction on the list. On the empty list both polynomials are the constant $1$, and $1\le D$. In (\ref{eq:recursion}), the terms with and without the factor $I_p$ have no monomials in common, which gives the bound for the coefficients. The support condition holds because $pd'\le D$ whenever $d'\le\lfloor D/p\rfloor$. In the other cases a polynomial is unchanged or replaced by $0$.
+\end{proof}
+
+\subsection{The one-step comparison}\label{sec:onestep}
+
+\begin{lemma}\label{lem:onestep}
+Let $X>0$, $k\log p\le X$ and $X_{\mathrm n}=X/(1-g_p)$. If $T\ge X_{\mathrm n}$, then
+\begin{equation}\label{eq:stepF}
+ F\Big(\frac TX\Big)-\frac X{X_{\mathrm n}}F\Big(\frac T{X_{\mathrm n}}\Big)=X\int_X^{X_{\mathrm n}}f\Big(\frac Tu-1\Big)\frac{du}{u^2}\le g_p\,f\Big(\frac{T-k\log p}X\Big).
+\end{equation}
+If $T>2X_{\mathrm n}$, then
+\begin{equation}\label{eq:stepf}
+ f\Big(\frac TX\Big)-\frac X{X_{\mathrm n}}f\Big(\frac T{X_{\mathrm n}}\Big)\ge g_p\,F\Big(\frac{T-k\log p}X\Big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $\Upsilon(u)=(T/u)F(T/u)$. For $u<T$, $(sF)'=f(s-1)$ gives $\Upsilon'(u)=-(T/u^2)f(T/u-1)$. Integrate over $[X,X_{\mathrm n}]$ and multiply by $X/T$. This gives the identity in (\ref{eq:stepF}). On $[X,X_{\mathrm n}]$ we have $T/u-1\le T/X-1\le(T-k\log p)/X$, because $k\log p\le X$. Moreover, $f$ increases, and $X\int_X^{X_{\mathrm n}}u^{-2}\,du=1-X/X_{\mathrm n}=g_p$. This gives the inequality.
+
+For (\ref{eq:stepf}), $T/u>2$ on $[X,X_{\mathrm n}]$. So $(sf)'=F(s-1)$ gives the same identity with $f$ and $F$ exchanged. Now use that $F$ decreases and that $T/u-1\le(T-k\log p)/X$.
+\end{proof}
+
+\subsection{The heads}\label{sec:head}
+A \emph{head} is a subset of $\{3,5,7,11\}$, written as an increasing list. The empty head is allowed, so there are $16$ heads. For every head we use the same number
+\begin{equation}\label{eq:X0}
+ X_0=\frac{u_0}{\cV(13)},\qquad\cV(13)=\prod_{p\in\{3,5,7,11\}}(1-g_p),
+\end{equation}
+where the product is over all four primes. The script checks that $X_0=2.6357\ldots>\beta$.
+
+\begin{lemma}[Head certificate]\label{lem:head}
+Let $U$ and $A$ be the polynomials of one of the $16$ heads at the cap $\lfloor e^B\rfloor$, where $B\ge0$ is real. Let $V$ be the mass of this head, and put $T=kB+\beta$. Then
+\begin{equation}\label{eq:head}
+ \frac{\E U}V\le F\Big(\frac T{X_0}\Big)\quad\text{whenever }T\ge X_0,\qquad \frac{\E A}V\ge f\Big(\frac T{X_0}\Big)\quad\text{always.}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the empty head, $U=A=1$ and $V=1$, and the claim holds because $f\le1\le F$. Consider a nonempty head with $i$ primes, and let $D_{\mathrm h}$ be their product. The caps fall into the $2^i-1$ intervals $[m,m')$ between consecutive divisors $m<m'$ of $D_{\mathrm h}$, and the caps that are at least $D_{\mathrm h}$. On $[m,m')$ the polynomials do not change. Since $\lfloor e^B\rfloor<m'$ implies $e^B<m'$, we have $T<k\log m'+\beta$. So
+\[
+ \frac T{X_0}<s_{m'}:=\frac{k\log m'+\beta}{X_0} .
+\]
+For the $15$ nonempty heads there are $65$ such intervals in total. For each of them, the script computes $\E U$ and $\E A$ in exact rationals and checks the following (certified; see Table~\ref{tab:heads}):
+\begin{itemize}
+\item $s_{m'}<4$;
+\item $\E U/V<2G/s_{m'}$, unless $s_{m'}<1$;
+\item $\E A/V>2G\log(s_{m'}-1)/s_{m'}$, unless $s_{m'}<2$.
+\end{itemize}
+
+\emph{Upper bound.} If $s_{m'}<1$, then no $T\ge X_0$ occurs on this interval. Otherwise the script also checks that $s_{m'}>1$. If $T\ge X_0$, then $1\le T/X_0<s_{m'}$, and $F(T/X_0)\ge F(s_{m'})\ge2G/s_{m'}>\E U/V$.
+
+\emph{Lower bound.} If $s_{m'}<2$, then $f(T/X_0)=0\le\E A/V$. Otherwise the script also checks that $s_{m'}>2$. Then $2<s_{m'}<4$, and $f(T/X_0)\le f(s_{m'})=2G\log(s_{m'}-1)/s_{m'}<\E A/V$.
+
+\emph{Caps of at least $D_{\mathrm h}$.} Both polynomials equal $J$, so both normalized expectations are $1$, and $f\le1\le F$. The script checks this case too.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Head & Intervals & Upper checks & Least slack & Lower checks & Least slack\\
+\midrule
+$\varnothing$ & $0$ & $0$ & -- & $0$ & --\\
+$\{3\}$ & $1$ & $1$ & $1.55588$ & $0$ & --\\
+$\{5\}$ & $1$ & $1$ & $1.64623$ & $0$ & --\\
+$\{7\}$ & $1$ & $1$ & $1.49216$ & $0$ & --\\
+$\{11\}$ & $1$ & $1$ & $1.27223$ & $0$ & --\\
+$\{3,5\}$ & $3$ & $3$ & $0.87609$ & $0$ & --\\
+$\{3,7\}$ & $3$ & $3$ & $0.84735$ & $0$ & --\\
+$\{3,11\}$ & $3$ & $3$ & $0.75259$ & $0$ & --\\
+$\{5,7\}$ & $3$ & $3$ & $0.64219$ & $0$ & --\\
+$\{5,11\}$ & $3$ & $3$ & $0.58104$ & $1$ & $0.79387$\\
+$\{7,11\}$ & $3$ & $3$ & $0.48431$ & $1$ & $0.64397$\\
+$\{3,5,7\}$ & $7$ & $7$ & $0.35588$ & $1$ & $0.47809$\\
+$\{3,5,11\}$ & $7$ & $7$ & $0.37549$ & $2$ & $0.36983$\\
+$\{3,7,11\}$ & $7$ & $7$ & $0.32226$ & $2$ & $0.30494$\\
+$\{5,7,11\}$ & $7$ & $7$ & $0.24545$ & $3$ & $0.21164$\\
+$\{3,5,7,11\}$ & $15$ & $15$ & $0.00033$ & $7$ & $0.10167$\\
+\midrule
+Total & $65$ & $65$ & & $17$ & \\
+\bottomrule
+\end{tabular}
+\caption{The $16$ heads. An upper check is the inequality $\E U/V<2G/s_{m'}$, and a lower check is $\E A/V>2G\log(s_{m'}-1)/s_{m'}$. A check is made on an interval if $s_{m'}$ is larger than $1$ (upper) or $2$ (lower). The slack is the difference of the two sides, rounded down to five decimals from the Arb enclosures. The inequalities themselves are assertions.}
+\label{tab:heads}
+\end{table}
+
+\subsection{The expectation comparison}\label{sec:comparison}
+Let $\Lam>0$ be a real number. We call $\Lam$ \emph{admissible} for the cutoff $X'$ if
+\begin{equation}\label{eq:hyp}
+ \cV(X')\,\Lam\ge u_0\qquad\text{and}\qquad\frac{\cV(X')\,\Lam}{\cV(p)}\ge k\log p\quad\text{for every prime }13\le p<X'.
+\end{equation}
+The products in (\ref{eq:hyp}) are over all odd primes in their range. So this condition does not depend on the set $\cD$. In our application, $\Lam=\log X'$. For a prime $p<X'$ put
+\begin{equation}\label{eq:Xp}
+ X_p=\Lam\prod_{\substack{p\le p'<X'\\p'\notin\cD}}(1-g_{p'}),\qquad X_p^{\mathrm{next}}=\frac{X_p}{1-g_p},
+\end{equation}
+where $p'$ runs over primes. For a listed prime $p$, we call $X_p$ the \emph{coordinate} before $p$, and $X_p^{\mathrm{next}}$ the coordinate after $p$. The latter equals $X_{p^+}$ if $p^+$ is the next listed prime, and it equals $\Lam$ if $p$ is the last one. The coordinate \emph{after the head} is
+\[
+ \Lam\prod_{\substack{13\le p'<X'\\p'\notin\cD}}(1-g_{p'}).
+\]
+It is $X_p$ for the first listed prime $p\ge13$, and it is $\Lam$ if there is no such prime. Deleting primes removes factors that are smaller than $1$. So, for every prime $p$ with $13\le p<X'$,
+\begin{equation}\label{eq:monotone}
+ X_p\ge\Lam\prod_{p\le p'<X'}(1-g_{p'})=\frac{\cV(X')\Lam}{\cV(p)} ,
+\end{equation}
+and, in the same way, the coordinate after the head is at least $\cV(X')\Lam/\cV(13)$.
+
+\begin{proposition}[Expectation comparison]\label{prop:comparison}
+Let $X'\ge13$, let $\cD$ be any set of odd primes, and let $\Lam$ be admissible for $X'$. The head here is the set of listed primes among $3,5,7,11$. Consider either the head alone, or the list of all listed primes up to some listed prime $p\ge13$. Let $X$ be the coordinate after the head or after $p$, respectively; for the whole list this is $X=\Lam$. Let $V$ be the mass of this list. For every real $B\ge0$ let $U$ and $A$ be its polynomials at the cap $\lfloor e^B\rfloor$, and put $T=kB+\beta$. Then
+\begin{equation}\label{eq:comparison}
+ \frac{\E U}V\le F\Big(\frac TX\Big)\quad\text{whenever }T\ge X,\qquad \frac{\E A}V\ge f\Big(\frac TX\Big)\quad\text{always.}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{Start.} By (\ref{eq:monotone}) and the first part of (\ref{eq:hyp}), the coordinate after the head is at least $\cV(X')\Lam/\cV(13)\ge X_0$. As $X$ increases, $F(T/X)$ increases, $f(T/X)$ decreases, and the condition $T\ge X$ becomes more restrictive. So (\ref{eq:comparison}) after the head follows from Lemma~\ref{lem:head}. The number $X_0$ there is the same for all $16$ heads.
+
+\emph{Induction over the listed primes $p\ge13$.} Let $X=X_p$ and $X_{\mathrm n}=X/(1-g_p)$. Let $V$ be the mass before $p$, and let $U_{\mathrm{new}}$, $A_{\mathrm{new}}$ and $V_{\mathrm{new}}$ refer to the list with $p$. Suppose that (\ref{eq:comparison}) holds before $p$. The coordinates increase along the list, so $X\ge X_0>\beta$. By (\ref{eq:monotone}) and (\ref{eq:hyp}), also $X\ge k\log p$. The rest of the proof uses no other properties of the coordinates. We use Lemma~\ref{lem:massrec} throughout, and we call the polynomials at the cap $d=\lfloor e^{B-\log p}\rfloor$ the \emph{child}.
+\begin{itemize}
+\item \emph{Upper bound, $T\ge X_{\mathrm n}$ and $B\ge\log p$.} Here $p\le\lfloor e^B\rfloor$. The child has the budget $B-\log p\ge0$ and the scaled budget $T-k\log p$. Since $T\ge X_{\mathrm n}\ge X$, the induction hypothesis applies to $U_{\mathrm{old}}$. With the lower bound for the child and (\ref{eq:stepF}),
+\begin{align*}
+ \frac{\E U_{\mathrm{new}}}{V_{\mathrm{new}}}&=\frac1{1-g_p}\Big(\frac{\E U_{\mathrm{old}}}V-g_p\frac{\E A_{\mathrm{old}}(d)}V\Big)\\
+ &\le\frac1{1-g_p}\Big(F\Big(\frac TX\Big)-g_pf\Big(\frac{T-k\log p}X\Big)\Big)\le F\Big(\frac T{X_{\mathrm n}}\Big).
+\end{align*}
+\item \emph{Upper bound, $T\ge X_{\mathrm n}$ and $B<\log p$.} Here $e^B<p$, so $\lfloor e^B\rfloor<p$ and $U$ is unchanged. Now $T<k\log p+\beta\le2X$, so $f(T/u-1)=0$ on $[X,X_{\mathrm n}]$. The identity in (\ref{eq:stepF}) says that $F(T/X)=(1-g_p)F(T/X_{\mathrm n})$. So
+\[
+ \frac{\E U_{\mathrm{new}}}{V_{\mathrm{new}}}=\frac{\E U_{\mathrm{old}}}{V(1-g_p)}\le\frac{F(T/X)}{1-g_p}=F\Big(\frac T{X_{\mathrm n}}\Big).
+\]
+\item \emph{Lower bound, $T>2X_{\mathrm n}$.} Then $T>2X\ge k\log p+\beta$, so $B>\log p$. Also $T-k\log p\ge2X_{\mathrm n}-X\ge X$, so the upper bound applies to the child. With (\ref{eq:stepf}),
+\[
+ \frac{\E A^\circ}{V_{\mathrm{new}}}\ge\frac1{1-g_p}\Big(f\Big(\frac TX\Big)-g_pF\Big(\frac{T-k\log p}X\Big)\Big)\ge f\Big(\frac T{X_{\mathrm n}}\Big).
+\]
+Replacing the candidate by $0$ when $\E A^\circ\le0$ does not decrease the expectation.
+\item \emph{Lower bound, $T\le2X_{\mathrm n}$.} Here $f(T/X_{\mathrm n})=0\le\E A_{\mathrm{new}}/V_{\mathrm{new}}$.\qedhere
+\end{itemize}
+\end{proof}
+
+If $\Lam$ is admissible, then so is every larger number. The smallest admissible number is
+\begin{equation}\label{eq:leastLam}
+ \max\Big(\frac{u_0}{\cV(X')},\ \max_{13\le p<X'}\frac{k\,\cV(p)\log p}{\cV(X')}\Big).
+\end{equation}
+If $X'=13$, the inner maximum is omitted. The numerical tests in Section~\ref{sec:tests} use this value. Lemma~\ref{lem:hyp} shows that $\log z$ and $\log y$ are admissible. The small cutoffs of the tests are outside its range.
+
+\subsection{The hypothesis of the comparison}\label{sec:hyp}
+From now on, $\cD$ is the set of odd primes that divide $h$, and $\cV_h=\cV_\cD$.
+
+\begin{lemma}\label{lem:hyp}
+Assume RH. Let $L\ge780$ and let $X'$ be $z$ or $y$. Then $\log X'$ is admissible for $X'$, and
+\begin{equation}\label{eq:VC}
+ 1-\epsilon<\frac{\cV(X')\log X'}{C_*}<1+\epsilon,\qquad(1-\epsilon)C_*>u_0 .
+\end{equation}
+Moreover,
+\begin{gather}
+ \cV_h(z)\ge\fS_z(h)\frac{(1-\epsilon)C_*}{aL},\qquad\cV_h(y)\le\fS_z(h)\frac{(1+\epsilon)^2C_*}{bL},\label{eq:Vh}\\
+ \fS_z(h)\le\fS(h)\le(1+\epsilon)\,\fS_z(h).\label{eq:Scompare}
+\end{gather}
+\end{lemma}
+
+\begin{proof}
+For real $t>2$,
+\begin{equation}\label{eq:Vt}
+ \cV(t)=2\prod_{p<t}\Big(1-\frac1p\Big)\prod_{3\le p<t}\Big(1-\frac1{(p-1)^2}\Big).
+\end{equation}
+Put $P_\infty=\prod_{p>2}(1-(p-1)^{-2})$. The second product in (\ref{eq:Vt}) lies between $P_\infty$ and $P_\infty/(1-1/(t-2))$, because the product over the primes $p\ge t$ is at least $1-\sum_{j\ge t}(j-1)^{-2}\ge1-1/(t-2)$. Here $j$ runs over integers and $t>3$. With Lemma~\ref{lem:LN}, for $t\ge24.4$,
+\begin{align}
+ (1-e(\log t))\,C_*\le\cV(t)\log t&\le\frac{(1+e(\log t))\,C_*}{1-1/(t-2)},\label{eq:Vlog}\\
+ \frac1{\cV(t)\log t}&\ge\frac{1-e(\log t)}{C_*}\Big(1-\frac1{t-2}\Big).\label{eq:Vinv}
+\end{align}
+The bound (\ref{eq:Vinv}) comes from the inverse Mertens product. At $t=X'\ge z$ the corrections in (\ref{eq:Vlog}) are largest at $t=N^a$ with $L=780$, and the script checks them there. This gives the first part of (\ref{eq:VC}). The script also bounds $C_*$ from below, by its partial product over the primes below $10^8$ times $1-1/(10^8-2)$. With this bound it checks that $(1-\epsilon)C_*>u_0$. The two parts of (\ref{eq:VC}) give the first part of (\ref{eq:hyp}) with $\Lam=\log X'$.
+
+\emph{Primes $13\le p<10^8$.} Such a prime can occur in (\ref{eq:hyp}) only if it is smaller than $X'$; here $X'\ge z>10^8$. By the first part of (\ref{eq:hyp}), $\cV(X')\log X'/\cV(p)\ge u_0/\cV(p)$. The script enumerates all $5{,}761{,}454$ odd primes below $10^8$ and checks that $u_0/\cV(p)>k\log p$ for every prime $p$ with $13\le p<10^8$ (certified).
+
+\emph{Primes $p\ge10^8$.} By (\ref{eq:VC}) and (\ref{eq:Vinv}) at $t=p$,
+\begin{equation}\label{eq:tailratio}
+ \frac{\cV(X')\log X'}{\cV(p)\log p}\ge(1-\epsilon)(1-e(\log p))\Big(1-\frac1{p-2}\Big).
+\end{equation}
+The right side increases for $p\ge10^8$. At $10^8$ it is larger than $k$ (certified). So $\log X'$ is admissible.
+
+\emph{The primes that divide $h$.} By definition, $\cV_h(z)=\fS_z(h)\,\cV(z)$, because $(1-g_p)^{-1}=(p-1)/(p-2)$. This and (\ref{eq:VC}) give the first part of (\ref{eq:Vh}). Let $i$ be the number of primes $p\ge z$ that divide $h$. Then $z^i\le|h|\le c_0x<N$, so $i<1/a=10$. Each of these primes contributes a factor $(p-1)/(p-2)\le1+1/(z-2)$ to $\fS(h)/\fS_z(h)$. If $p<y$, then it contributes the same factor to $\cV_h(y)/(\fS_z(h)\cV(y))$. These ratios have no other factors. So both are between $1$ and $(1+1/(z-2))^{10}<1+\epsilon$, by (P4). With (\ref{eq:VC}), this proves the rest.
+\end{proof}
+
+\section{The weighted count and the ordinary sum}\label{sec:count}
+
+\subsection{The pointwise inequality}\label{sec:pointwise}
+Primes in $[z,y)$ are called \emph{medium}, and primes $\ge y$ are called \emph{large}. So a prime equal to $z$ is medium, and a prime equal to $y$ is large. The sieve at $z$ removes only the odd primes $p<z$ with $p\nmid h$. For an integer $n\ge1$, let $J_z(n)=1$ if no odd prime $p<z$ with $p\nmid h$ divides $n$, and let $J_z(n)=0$ otherwise. Let $k_n$ be the number of medium primes $q\mid n$ with $q\nmid h$. Put $\rho(q)=1$ for $z\le q<y$ and $\rho(q)=\frac23$ for $q\ge y$. Let
+\begin{equation}\label{eq:Tri}
+ \Tri(n)=\sum_{\substack{(q,r,s)\\qrs=n}}\rho(q),
+\end{equation}
+where the sum runs over the ordered triples of primes $(q,r,s)$ with $qrs=n$, $q\ge z$, $r\ge y$ and $s\ge y$. Equal primes are allowed.
+
+\begin{lemma}\label{lem:chen}
+Let $p$ be a prime with $x<p<c_0x$, put $n=p+h$, and suppose that $J_z(n)=1$. Then every prime factor of $n$ is at least $z$, and
+\begin{equation}\label{eq:chen}
+\begin{aligned}
+ 1-\tfrac12k_n\le{}&\ind[n\text{ is prime or a product of two distinct primes}]\\
+ &+\ind[n\text{ is not squarefree}]+\tfrac14\Tri(n).
+\end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Section~\ref{sec:shift}, $n$ is odd and coprime to $h$. So none of its prime factors divides $2h$. Since $J_z(n)=1$, all of them are at least $z$. For the same reason, $k_n$ is the number of all distinct medium primes that divide $n$. By (\ref{eq:nrange}) and (\ref{eq:cutoff}), $1<n<N=zy^3$. The right side of (\ref{eq:chen}) is at least $0$, so we may assume that $k_n\le1$. If $n$ is not squarefree, then the right side is at least $1$. This covers squares of primes and $n=q^2r$, for example. So let $n$ be squarefree; its prime factors are then distinct. Since $n>1$, there is at least one. If there are one or two, then the first indicator is $1$. Suppose that there are at least three.
+\begin{itemize}
+\item \emph{At least four prime factors.} At most one of them is medium. If exactly one is medium, then at least three others are large, and $n\ge zy^3$. If none is medium, then $n\ge y^4\ge zy^3$. Both contradict $n<zy^3$.
+\item \emph{Three prime factors and $k_n=1$.} Only the medium factor can be $q$, because $r,s\ge y$ and the medium factor is less than $y$. The two large factors are distinct, so they can be ordered in $2$ ways. So $\frac14\Tri(n)=\frac24=\frac12$, which equals the left side.
+\item \emph{Three prime factors and $k_n=0$.} All three are at least $y$. They can be ordered in $6$ ways, each with $\rho=\frac23$. So $\frac14\Tri(n)=1$, which equals the left side.\qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{The weighted sum}\label{sec:weighted}
+Give every prime power $v\in(x,c_0x)$ the mass $w_v=\Lambda(v)W(v)/L$. Then $0\le w_v\le1$, since $\Lambda(v)\le\log v<L$ and $W\le1$. Put $n_v=v+h$. By (\ref{eq:nrange}) and the sentence after it, $0.495x<n_v<N$. Let
+\begin{equation}\label{eq:S0}
+ S_0=\sum_vw_v\,J_z(n_v)\big(1-\tfrac12k_{n_v}\big),
+\end{equation}
+where $v$ runs over all prime powers in $(x,c_0x)$. Let $S$ be the sum of $w_p$ over the primes $p\in(x,c_0x)$ for which $J_z(p+h)=1$ and $p+h$ is prime or a product of two distinct primes. Let $p$ be a prime counted in $S$. By Lemma~\ref{lem:chen}, all prime factors of $p+h$ are at least $z=N^{1/10}$. Since $N>p$ and $N>p+h$, they are larger than $p^{1/10}$ and $(p+h)^{1/10}$. So $p$ satisfies the conclusion of Theorem~\ref{thm:window}. Every $w_p$ is at most $1$, so $S$ is a lower bound for the number of primes $p$ that Theorem~\ref{thm:window} counts. Multiply (\ref{eq:chen}) by $w_p$, and sum over the primes $p$ with $J_z(p+h)=1$. This gives
+\begin{equation}\label{eq:transfer}
+ S\ge S_0-S_{\mathrm{pow}}-S_{\mathrm{sq}}-\tfrac14R .
+\end{equation}
+The three sums on the right are as follows.
+\begin{itemize}
+\item $S_{\mathrm{pow}}$ is the sum of $w_v$ over the proper prime powers $v=p^j$ with $j\ge2$, including the powers of $2$. It bounds their part of $S_0$, because $J_z(n)(1-\frac12k_n)\le1$. For each $j\le L/\log2$ there are at most $N^{1/2}$ of them below $N$. Each contributes at most $1$, so
+\[
+ S_{\mathrm{pow}}\le\frac L{\log2}N^{1/2}.
+\]
+\item $S_{\mathrm{sq}}$ is the sum of $w_p$ over the primes $p$ for which $J_z(p+h)=1$ and $n=p+h$ is not squarefree. By Lemma~\ref{lem:chen}, $q^2\mid n$ for some prime $q\ge z$. The integers $p+h$ are distinct and lie in $(0,N)$. So, with $j$ an integer,
+\[
+ S_{\mathrm{sq}}\le\sum_{j\ge z}\frac N{j^2}\le\frac N{z-1}\le\frac{2N}z .
+\]
+\item $R=\sum_pw_p\Tri(p+h)$, where $p$ runs over the primes in $(x,c_0x)$.
+\end{itemize}
+
+For the ordinary sum we use the polynomials of Section~\ref{sec:recursion} with $X'=z$. We bound $J_z$ from below by the lower polynomial $A(H_1)$ and, for each medium prime $q$ with $q\nmid h$, from above by the upper polynomial $U$ at the cap $H_2/q$:
+\begin{equation}\label{eq:ordinary}
+\begin{aligned}
+ S_0&=\sum_vw_vJ_z(n_v)-\frac12\sum_{\substack{z\le q<y\\q\nmid h}}\ \sum_{v:\,q\mid n_v}w_vJ_z(n_v)\\
+ &\ge\sum_vw_v\,A(H_1)(n_v)-\frac12\sum_{\substack{z\le q<y\\q\nmid h}}\ \sum_{v:\,q\mid n_v}w_v\,U(H_2/q)(n_v).
+\end{aligned}
+\end{equation}
+The caps are $\lfloor H_1\rfloor$ and $\lfloor H_2/q\rfloor$, and Lemma~\ref{lem:pointwise} gives $A\le J_z\le U$. The moduli are squarefree products of listed primes and, for $q$, numbers $qd'$, where $d'$ is such a product. Since $d'$ has only prime factors smaller than $z\le q$, we have $q\nmid d'$. Also $qd'\le H_2$. So every modulus $d$ is squarefree, satisfies $\gcd(d,2h)=1$, and is at most $H_1$ or $H_2$. The event $d\mid n_v$ means that $v\equiv-h\pmod d$. So Lemma~\ref{lem:progression} applies to every modulus, with $H=H_1$ in the first sum and $H=H_2$ in the second.
+
+\subsection{The main term of the ordinary sum}\label{sec:ordmain}
+By Lemma~\ref{lem:progression}, the main term is
+\[
+ \frac ML\Big[\E A(H_1)-\frac12\sum_{\substack{z\le q<y\\q\nmid h}}\frac{\E U(H_2/q)}{q-1}\Big].
+\]
+By Lemma~\ref{lem:hyp}, Proposition~\ref{prop:comparison} applies at $X'=z$ with $\Lam=\log z=aL$. The scaled budgets are $t_1L$ and $t_2L-k\log q\ge(t_2-b)L>aL$. The unscaled budgets are nonnegative, because $t_1L>\beta$ and $aL>\beta$. With $u=(\log q)/L$ we have $t_2-ku\ge t_*-u$, because $t_*=t_2+(1-k)a$ and $u\ge a$. Since $F$ decreases and $F>0$, we may replace the argument of $F$ by $(t_*-u)/a$, and then extend the sum to all medium primes $q$. So the bracket is at least
+\begin{equation}\label{eq:bracket}
+ \cV_h(z)\Big[f\Big(\frac{t_1}a\Big)-\frac12\sum_{z\le q<y}\frac{F((t_*-u)/a)}{q-1}\Big].
+\end{equation}
+The bracket in (\ref{eq:bracket}) is positive; this follows from the value of $O$ below. So we may use $\cV_h(z)\ge\fS_z(h)(1-\epsilon)C_*/(aL)$ from (\ref{eq:Vh}). Moreover
+\[
+ \frac1{q-1}\le\frac1q\cdot\frac1{1-1/z}\le\frac1q\cdot\frac1{1-\epsilon}.
+\]
+As a function of $u\in[a,b]$, $F((t_*-u)/a)$ increases. Its maximum is at $u=b$, where $1<(t_*-b)/a<3$ gives $F((t_*-b)/a)=2Ga/(t_*-b)$. Lemma~\ref{lem:cake} below, with $\delta=2e(aL)\le2\epsilon$, gives
+\begin{equation}\label{eq:mediumsum}
+ \sum_{z\le q<y}\frac{F((t_*-u)/a)}q\le\int_a^bF\Big(\frac{t_*-u}a\Big)\frac{du}u+2\epsilon\cdot\frac{2Ga}{t_*-b} .
+\end{equation}
+We measure all terms in units of
+\begin{equation}\label{eq:Theta}
+ \Theta=\fS_z(h)\,\frac{C_*M}{L^2}=\fS_z(h)\,\frac{C_*\mu_0x}{L^2} .
+\end{equation}
+In these units, the main term is therefore at least
+\begin{equation}\label{eq:O}
+ O=(1-\epsilon)\frac{f(t_1/a)}a-\frac1{2a}\int_a^bF\Big(\frac{t_*-u}a\Big)\frac{du}u-\frac{2\epsilon G}{t_*-b},
+\end{equation}
+because $(1-\epsilon)/(1-\epsilon)=1$ in the second term. By (P3), $4<t_1/a,\,t_*/a<6$ and $1<(t_*-b)/a<3$. Integrating the delay equations gives
+\begin{equation}\label{eq:delay}
+\begin{aligned}
+ \frac{f(t_1/a)}a&=\frac{2G}{t_1}\Big\{\log\Big(\frac{t_1}a-1\Big)+\cI_0\Big(\frac{t_1}a\Big)\Big\},\\
+ \frac1{2a}\int_a^bF\Big(\frac{t_*-u}a\Big)\frac{du}u&=\frac G{t_*}\Big\{\log\frac{(t_*/a-1)b}{t_*-b}+\cI_1\Big(\frac{t_*}a\Big)\Big\},\\
+ \cI_j(s)&=\int_0^{s-4}\frac{\log(1+v)}{2+v}\Big(\log\frac{s-1}{3+v}+j\log(s-3-v)\Big)dv .
+\end{aligned}
+\end{equation}
+
+\begin{proof}[Proof of (\ref{eq:delay})]
+Since $(sF)'=f(s-1)$, we have $sF(s)=2G+\int_3^sf(w-1)\,dw$ for $s\ge3$. For $3\le w\le5$ we have $f(w-1)=2G\log(w-2)/(w-1)$. So for $3\le s\le5$, with $v=w-3$,
+\[
+ sF(s)=2G+2G\int_0^{s-3}\frac{\log(1+v)}{2+v}\,dv .
+\]
+Next, $(sf)'=F(s-1)$. So for $4\le s\le6$,
+\begin{align*}
+ sf(s)&=2G\log3+\int_3^{s-1}F(w)\,dw\\
+ &=2G\log(s-1)+2G\int_0^{s-4}\frac{\log(1+v)}{2+v}\int_{v+3}^{s-1}\frac{dw}w\,dv\\
+ &=2G\{\log(s-1)+\cI_0(s)\}.
+\end{align*}
+Put $s=t_1/a$ and divide by $sa=t_1$. This is the first formula.
+
+For the second formula, put $s_*=t_*/a$ and substitute $u=t_*-aw=a(s_*-w)$, $du=-a\,dw$. Then
+\[
+ \frac1{2a}\int_a^bF\Big(\frac{t_*-u}a\Big)\frac{du}u=\frac1{2a}\int_{w_1}^{w_2}\frac{F(w)}{s_*-w}\,dw,
+\]
+with $w_1=(t_*-b)/a\in(1,3)$ and $w_2=s_*-1\in(3,5)$. On this range,
+\[
+ F(w)=\frac{2G}w\Big(1+\ind[w>3]\int_0^{w-3}\frac{\log(1+v)}{2+v}\,dv\Big).
+\]
+Also $\frac1{w(s_*-w)}=\frac1{s_*}\frac{d}{dw}\log\frac w{s_*-w}$ and $as_*=t_*$.
+\begin{itemize}
+\item The term $1$ contributes $\frac G{t_*}\big[\log\frac w{s_*-w}\big]$ between $w_1$ and $w_2$. Here $w_2/(s_*-w_2)=s_*-1$ and $w_1/(s_*-w_1)=(t_*-b)/b$. So this contribution is $\frac G{t_*}\log\frac{(s_*-1)b}{t_*-b}$.
+\item In the other term we exchange the integrals. It is
+\[
+ \frac G{t_*}\int_0^{s_*-4}\frac{\log(1+v)}{2+v}\Big[\log\frac w{s_*-w}\Big]dv,
+\]
+with the bracket taken between $w=v+3$ and $w=s_*-1$. The bracket is
+\[
+ \log(s_*-1)-\log\frac{v+3}{s_*-3-v}=\log\frac{s_*-1}{3+v}+\log(s_*-3-v).
+\]
+This gives $\cI_1(s_*)$.\qedhere
+\end{itemize}
+\end{proof}
+
+The script finds $O=2.96310784\ldots$. Since this is positive, the bracket in (\ref{eq:bracket}) is positive.
+
+\begin{lemma}[Layer cake]\label{lem:cake}
+Let $\nu$ and $\nu_0$ be nonnegative measures on an interval $I$, and suppose that $\nu(I')\le\nu_0(I')+\delta$ for every interval $I'\subset I$ for which $\nu_0(I')$ is finite. Let $w_0\ge0$, let $\Upsilon:I\to[0,w_0]$ be measurable, and suppose that for every $w>0$ the set $\{\Upsilon>w\}$ is an interval or empty. Then $\int\Upsilon\,d\nu\le\int\Upsilon\,d\nu_0+w_0\delta$.
+\end{lemma}
+
+\begin{proof}
+If the right side is infinite, there is nothing to prove. Otherwise $\nu_0(\Upsilon>w)$ is finite for each $w>0$, and
+\[
+ \int\Upsilon\,d\nu=\int_0^{w_0}\nu(\Upsilon>w)\,dw\le\int_0^{w_0}\big(\nu_0(\Upsilon>w)+\delta\big)\,dw .\qedhere
+\]
+\end{proof}
+
+We use this lemma when $\nu$ has mass $1/p$ at $(\log p)/L$ and $\nu_0=du/u$, on exponents $u\ge\theta$ with some $\theta\ge a$. We apply Lemma~\ref{lem:LN} at both ends of $I'$, with limits from below at left ends. This shows that we may take $\delta=2e(\theta L)$.
+
+\subsection{The error term of the ordinary sum}\label{sec:orderror}
+By Lemma~\ref{lem:support}, the lower sieve has coefficients in $\{-1,0,1\}$ on odd squarefree moduli $d\le H_1$ whose prime factors are all less than $z$. Let $\Psi(w)$ be the number of odd squarefree $m\le w$ whose prime factors are all less than $z$. The lower sieve has at most $\Psi(H_1)$ moduli, and the medium sieve for $q$ has at most $\Psi(H_2/q)$. Deleting primes only removes moduli. Section~\ref{sec:smooth} shows that $\Psi(H_1)\le d_1H_1$ and $\sum_q\Psi(H_2/q)\le d_2H_2$, where $q$ runs over all medium primes. By Lemma~\ref{lem:progression}, the total error in $S_0$ is at most
+\[
+ \frac1L\big\{d_1H_1\mathcal E(H_1)+\tfrac12d_2H_2\mathcal E(H_2)\big\}.
+\]
+Divide by $\Theta$, and use $\fS_z(h)\ge1$, $C_*\ge u_0$ and $x^{-1/2}=\sqrt{c_1}\,e^{-L/2}$. In units of $\Theta$, the error is at most
+\begin{equation}\label{eq:EA}
+\begin{gathered}
+ \EO=\frac L{u_0\mu_0}\sum_{i=1,2}\omega_id_i\,\sqrt{c_1}\,e^{\log H_i-L/2}\Big[\log H_i+Z_*+(\log H_i+1)\sqrt{c_1}\,e^{-L/2}\Big],\\
+ \omega_1=1,\qquad\omega_2=\tfrac12 .
+\end{gathered}
+\end{equation}
+
+\subsection{Counting odd smooth squarefree moduli}\label{sec:smooth}
+This is the corresponding argument in~\cite{YuA}, which follows~\cite{Yu}, with the new value $T_0=780a=78$. The script calculates the table again for this value. We define numbers $D_j$, with $D_j=1$ for $j\le0$, that have this property: $\Psi(X)\le D_jX$ whenever $\log z\ge T_0$ and $X\ge z^{j/512}$. For $j\le0$ it holds, since $\Psi(X)\le X$. For $j\ge1$ put $s=j/512$. Let $D_j$ be the minimum, rounded up, of $D_{j-1}$, of the five numbers
+\begin{equation}\label{eq:five}
+ \tfrac12\prod_{i\le i_0}(1-p_i^{-2})+2^{i_0-1}e^{-sT_0}\qquad(i_0=0,2,4,6,10),
+\end{equation}
+where $p_i$ is the $i$-th odd prime, and of
+\begin{equation}\label{eq:Dj}
+ \frac1s\Big\{\frac1{512}\sum_{i=1}^{512}D_{j-i}+\frac{0.37\,D_{j-512}+D_{j-\lceil3072/T_0\rceil}+e^{-6}}{T_0}\Big\}.
+\end{equation}
+If rounding makes the result larger than $D_{j-1}$, we keep $D_{j-1}$. So the sequence is nonincreasing. We prove the property by induction on $j$, for all $z$ with $\log z\ge T_0$ at once. Let $X\ge z^{j/512}$. The bound with $D_{j-1}$ holds by induction.
+
+\emph{The five numbers.} A squarefree $m$ is not divisible by any $p_i^2$, $i\le i_0$. The number of odd integers up to $w\ge0$ differs from $w/2$ by at most $\frac12$. Inclusion--exclusion over the $2^{i_0}$ squarefree divisors of $p_1\cdots p_{i_0}$ gives $\Psi(X)\le\frac X2\prod_{i\le i_0}(1-p_i^{-2})+2^{i_0-1}$. Moreover, $1/X\le e^{-sT_0}$.
+
+\emph{The bound (\ref{eq:Dj}).} Sum $\log X=\log m+\log(X/m)$ over the $m$ counted by $\Psi(X)$. If $p\mid m$, then $m/p$ is counted by $\Psi(X/p)$. Hence
+\begin{equation}\label{eq:logcount}
+ \Psi(X)\log X\le\sum_{3\le p<z}(\log p)\,\Psi(X/p)+\int_1^X\Psi(w)\,\frac{dw}w .
+\end{equation}
+
+\emph{The integral.} For $w\ge\max(1,Xe^{-6})$ we have $w\ge z^{s-6/T_0}$, because $\log z\ge T_0$. So $\Psi(w)\le D_{j-\lceil3072/T_0\rceil}\,w$ there, since $3072=6\cdot512$. For smaller $w$ we use $\Psi(w)\le w$. The integral is at most $X(D_{j-\lceil3072/T_0\rceil}+e^{-6})$.
+
+\emph{The sum.} Let $p=z^\theta$ with $(i-1)/512<\theta\le i/512$. Then $X/p\ge z^{(j-i)/512}$, so $\Psi(X/p)\le D_{j-i}X/p$. This also holds if $X/p<1$, because then $\Psi(X/p)=0$. The function $\theta\mapsto D_{j-i}$ is a nondecreasing step function on $(0,1]$ with maximum $D_{j-512}$. Each of its superlevel sets is empty or of the form $((i-1)/512,1]$. The primes in such a set lie in an interval $[w,z)$, and $\log(z/w)$ is $\log z$ times the length of the set. For $1\le w\le z$,
+\begin{equation}\label{eq:037}
+ \sum_{\substack{w\le p<z\\p\ge3}}\frac{\log p}p\le\log\frac zw+0.37 .
+\end{equation}
+For $w\ge44$ this follows from the first bound in Lemma~\ref{lem:LN}. The error at $z$ is at most $0.001$, and the error at $w$ is at most $0.26$. Indeed, $3t^2e^{-t/2}/(8\pi)$ has its maximum over $t\ge0$ at $t=4$ and decreases for $t\ge4$. For $w<44$ we use this bound from $44$ on, and add the finite bound $\sum_{w\le p<44}(\log p)/p\le\log(44/w)+0.108$. It is enough to check the finite bound at the primes $w=p$, and the script does so. Finally, $0.26+0.001+0.108<0.37$. Integrating (\ref{eq:037}) over the levels of the step function bounds the sum over $p$ in (\ref{eq:logcount}) by
+\[
+ X\Big\{\frac{\log z}{512}\sum_{i=1}^{512}D_{j-i}+0.37\,D_{j-512}\Big\}.
+\]
+Divide (\ref{eq:logcount}) by $X\log X$ and use $\log X\ge s\log z\ge sT_0$. This gives (\ref{eq:Dj}) and completes the induction.
+
+\emph{Application.} For real $w$ put $\overline D(w)=D_{\max(0,\lfloor512w\rfloor)}$, and put $\sigma_i=(t_i-\beta/780)/k$ for $i=1,2$. For $L\ge780$ we have $\log H_i=(t_iL-\beta)/k\ge\sigma_iL$, and $\Psi(X)\le\overline D(w)X$ for $X\ge z^w$. Let $v_i=a+(b-a)i/512$ for $0\le i\le512$. Put
+\begin{equation}\label{eq:d1d2}
+ d_1=\overline D\Big(\frac{\sigma_1}a\Big),\qquad d_2=\sum_{i=0}^{511}\Big(\log\frac{v_{i+1}}{v_i}+2e(780a)\Big)\overline D\Big(\frac{\sigma_2-v_{i+1}}a\Big).
+\end{equation}
+Let $q=N^u$ be a medium prime with $v_i\le u\le v_{i+1}$. Then $H_2/q\ge N^{\sigma_2-v_{i+1}}$, so $\Psi(H_2/q)\le\overline D((\sigma_2-v_{i+1})/a)\,H_2/q$. By Lemma~\ref{lem:LN}, the sum of $1/q$ over these primes is at most $\log(v_{i+1}/v_i)+2e(aL)\le\log(v_{i+1}/v_i)+2e(780a)$. This proves $\Psi(H_1)\le d_1H_1$ and $\sum_q\Psi(H_2/q)\le d_2H_2$. The script gives $d_1=3.06300\ldots\cdot10^{-4}$ and $d_2=0.044485833\ldots$.
+
+\section{The switched sum: majorant, reduction and main term}\label{sec:switched}
+
+\subsection{A log-tent that majorizes \texorpdfstring{$W(n-h)$}{W(n-h)}}\label{sec:majorant}
+Here $h$ ranges over $[-0.505x,1.01x]$, by (\ref{eq:hrange}). So the argument for the switched sum needs a majorant of $W(n-h)$ with bounds that are uniform over this whole range. For $v\in[x,c_0x]$ put
+\begin{equation}\label{eq:slope}
+ \sll(v)=\frac{v+h}v=1+\frac hv .
+\end{equation}
+This function is monotone in $v$, and $\sll(v)\ge1-\frac{c_0}2=0.495$ by (\ref{eq:hrange}). Put
+\[
+ v_0=xe^\lambda=x\sqrt{c_0},\qquad n_0=v_0+h,\qquad\sll_0=\sll(v_0).
+\]
+Let $\sll_{\min}$ and $\sll_{\max}$ be the minimum and the maximum of $\sll$ on $[x,c_0x]$. They are positive, and $n_0=v_0\sll_0>0$. For real $n>0$ put
+\begin{equation}\label{eq:majorant}
+ \lambda_h=\frac\lambda{\sll_{\min}},\qquad \Wp(n)=\Big(\frac{\sll_{\max}}{\sll_0}\Big)^{1/2}e^{-\lambda/2}\Big(\frac n{n_0}\Big)^{-1/2}T_{\lambda_h}\Big(\log\frac n{n_0}\Big).
+\end{equation}
+We define the following constants. They do not depend on $h$ or $x$:
+\begin{equation}\label{eq:plus}
+\begin{gathered}
+ B_1=\max\Big(\sqrt{c_0},\,\frac{1-\sqrt{c_0}/2}{1-c_0/2}\Big),\qquad B_2=\max\Big(\sqrt{c_0},\,\frac{1/2}{1-\sqrt{c_0}/2}\Big),\qquad\lambda_+=\frac\lambda{1-c_0/2},\\
+ \mu_+=B_2^{1/2}B_1\Big(\frac{\shc(\lambda_+/4)}{\shc(\lambda/4)}\Big)^2,\qquad A_+=B_2(1+\sqrt{c_0}),\\
+ V_+=B_2^{1/2}e^{(\lambda_+-\lambda)/2},\qquad\Omega_+=B_2^{1/2}e^{\lambda/2}(1+\sqrt{c_0}).
+\end{gathered}
+\end{equation}
+The script certifies that
+\begin{equation}\label{eq:pluscert}
+ \mu_+<1.00759,\quad V_+<1.01,\quad A_+<2.0151,\quad\Omega_+<2.0176,\quad\frac12<\frac1{\lambda_+} .
+\end{equation}
+The printed enclosures give $\mu_+=1.0075804\ldots$, $V_+=1.0050505\ldots$, $A_+=2.0150376\ldots$, $\Omega_+=2.0150126\ldots$ and $2\lambda_+=0.0201016\ldots$. The calculations use the enclosures of these constants.
+
+\begin{lemma}[Majorant]\label{lem:majorant}
+Let $x>0$, and let $h$ be real with $-\frac{c_0}2x\le h\le c_0x$. Then:
+\begin{enumerate}
+\item[(i)] $W(n-h)\le\Wp(n)$ for every real $n>0$ with $n-h>0$.
+\item[(ii)] We have $\lambda_h\le\lambda_+$. Moreover,
+\[
+ 0\le\Wp(n)\le V_+,\qquad n\,\Wp(n)\le\Omega_+x,\qquad\int_0^\infty\Wp(n)\,dn\le\mu_+M .
+\]
+\item[(iii)] $\Wp(n)=\fa_h\,n^{-1/2}\,T_{\lambda_h}(\log(n/n_0))$, where the number $\fa_h>0$ does not depend on $n$ and satisfies $\fa_h^2\le A_+x$.
+\item[(iv)] $\Wp$ is continuous and vanishes outside $(n_0e^{-\lambda_h},n_0e^{\lambda_h})$, and this interval is contained in $(Ne^{-1.5},N)$.
+\item[(v)] For every $m>0$ and $w>0$, the sets $\{n:\Wp(mn)>w\}$ and $\{n:n\,\Wp(n)>w\}$ are intervals or empty.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $v=n-h>0$. If $v\notin(x,c_0x)$, then $W(v)=0\le\Wp(n)$. Let $v\in(x,c_0x)$. On $[x,c_0x]$ the function $n=v+h=v\,\sll(v)$ is positive and increasing in $v$, and
+\[
+ \frac{d\log v}{d\log n}=\frac nv=\sll(v)\ge\sll_{\min}.
+\]
+At $v=v_0$ we have $n=n_0$. Integrating from there, we get $|\log(v/v_0)|\ge\sll_{\min}|\log(n/n_0)|$. So
+\[
+ T_\lambda\Big(\log\frac vx-\lambda\Big)=1-\frac{|\log(v/v_0)|}\lambda\le1-\frac{|\log(n/n_0)|}{\lambda_h}\le T_{\lambda_h}\Big(\log\frac n{n_0}\Big).
+\]
+Moreover, $v/v_0=(n/n_0)\,\sll_0/\sll(v)$. Hence
+\[
+ \Big(\frac vx\Big)^{-1/2}=e^{-\lambda/2}\Big(\frac v{v_0}\Big)^{-1/2}=e^{-\lambda/2}\Big(\frac n{n_0}\Big)^{-1/2}\Big(\frac{\sll(v)}{\sll_0}\Big)^{1/2}\le e^{-\lambda/2}\Big(\frac n{n_0}\Big)^{-1/2}\Big(\frac{\sll_{\max}}{\sll_0}\Big)^{1/2}.
+\]
+All these numbers are nonnegative, so we may multiply the two bounds. This proves (i).
+
+\emph{The ratios for (ii).} Put $\vartheta=h/x\in[-c_0/2,c_0]$. We show that
+\begin{equation}\label{eq:slopes}
+ \frac{\sll_0}{\sll_{\min}}\le B_1,\qquad\frac{\sll_{\max}}{\sll_0}\le B_2,\qquad\lambda_h\le\lambda_+,\qquad\sll_0\le1+\sqrt{c_0}.
+\end{equation}
+Since $\sll_0=1+\vartheta/\sqrt{c_0}$ and $\vartheta\le c_0$, the last bound holds. For the other bounds we consider the two signs.
+\begin{itemize}
+\item \emph{$\vartheta\ge0$.} Here $\sll_{\min}=1+\vartheta/c_0$ and $\sll_{\max}=1+\vartheta$. Since $\sqrt{c_0}(1+\vartheta/c_0)=\sqrt{c_0}+\vartheta/\sqrt{c_0}\ge\sll_0$, we have $\sll_0/\sll_{\min}\le\sqrt{c_0}\le B_1$. Since $\sqrt{c_0}\,\sll_0=\sqrt{c_0}+\vartheta\ge\sll_{\max}$, we have $\sll_{\max}/\sll_0\le\sqrt{c_0}\le B_2$. Moreover, $\sll_{\min}\ge1$, so $\lambda_h\le\lambda\le\lambda_+$.
+\item \emph{$\vartheta<0$.} Let $\vartheta=-\tau$ with $0<\tau\le c_0/2$. Here $\sll_{\min}=1-\tau$, $\sll_{\max}=1-\tau/c_0$ and $\sll_0=1-\tau/\sqrt{c_0}$. So
+\[
+ \frac{\sll_0}{\sll_{\min}}=1+\frac{\tau(1-1/\sqrt{c_0})}{1-\tau},\qquad\frac{\sll_{\max}}{\sll_0}=1+\frac{\tau(1/\sqrt{c_0}-1/c_0)}{1-\tau/\sqrt{c_0}},\qquad\lambda_h=\frac\lambda{1-\tau}.
+\]
+All three increase with $\tau$. At $\tau=c_0/2$ they are equal to the second entries in the definitions of $B_1$ and $B_2$, and to $\lambda_+$, because $\tau/\sqrt{c_0}=\sqrt{c_0}/2$ and $\tau/c_0=\frac12$.
+\end{itemize}
+
+\emph{The mass.} We have $n_0=v_0\sll_0=xe^\lambda\sll_0$. With $n=n_0e^t$,
+\[
+ \int_0^\infty\Wp(n)\,dn=\Big(\frac{\sll_{\max}}{\sll_0}\Big)^{1/2}e^{-\lambda/2}n_0\int e^{t/2}T_{\lambda_h}(t)\,dt=\Big(\frac{\sll_{\max}}{\sll_0}\Big)^{1/2}e^{\lambda/2}x\,\sll_0\,\lambda_h\shc(\lambda_h/4)^2 ,
+\]
+because the last integral is $\cT_{\lambda_h}(1)$. By (\ref{eq:mass}), $M=xe^{\lambda/2}\lambda\shc(\lambda/4)^2$. So the quotient of the two masses is
+\[
+ \Big(\frac{\sll_{\max}}{\sll_0}\Big)^{1/2}\frac{\sll_0}{\sll_{\min}}\Big(\frac{\shc(\lambda_h/4)}{\shc(\lambda/4)}\Big)^2\le\mu_+ .
+\]
+
+\emph{Amplitude and supremum.} We have $\fa_h^2=(\sll_{\max}/\sll_0)e^{-\lambda}n_0=\sll_{\max}\,x=(\sll_{\max}/\sll_0)\,\sll_0\,x\le A_+x$. This proves (iii). On the support, $(n/n_0)^{-1/2}\le e^{\lambda_h/2}$. So $\Wp\le B_2^{1/2}e^{(\lambda_+-\lambda)/2}=V_+$. With $n=n_0e^t$, $n\,\Wp(n)=(\sll_{\max}/\sll_0)^{1/2}e^{-\lambda/2}n_0\,e^{t/2}T_{\lambda_h}(t)$. This increases for $-\lambda_h<t<0$. For $0<t<\lambda_h$, the derivative of $e^{t/2}(1-t/\lambda_h)$ is at most $e^{t/2}(\frac12-1/\lambda_h)<0$, since $1/\lambda_h\ge1/\lambda_+>\frac12$. So the maximum is attained at $t=0$. It equals $(\sll_{\max}/\sll_0)^{1/2}e^{\lambda/2}\sll_0x\le\Omega_+x$. This completes (ii).
+
+\emph{The support.} $\Wp$ is continuous and vanishes outside $(n_0e^{-\lambda_h},n_0e^{\lambda_h})$. If $\vartheta\ge0$, then $\lambda_h\le\lambda$, and the upper end is at most $x(\sqrt{c_0}+\vartheta)e^\lambda\le x(\sqrt{c_0}+c_0)\sqrt{c_0}=c_0(1+\sqrt{c_0})x$. If $\vartheta<0$, it is at most $\sqrt{c_0}\,e^{\lambda_+}x$. The script checks that both coefficients are smaller than $c_1=2.03$, and $c_1x=N$. The lower end is at least $x(\sqrt{c_0}-c_0/2)e^{-\lambda_+}$ if $\vartheta<0$. If $\vartheta\ge0$, it is at least $x\sqrt{c_0}\,e^{-\lambda}=x$, which is larger than that. The script checks that
+\[
+ \log\frac{c_1e^{\lambda_+}}{\sqrt{c_0}-c_0/2}=1.4112\ldots<1.5 .
+\]
+This proves (iv).
+
+\emph{Superlevel sets.} On the support, put $n=n_0e^t$. The tent is concave and positive there, so $\log T_{\lambda_h}(t)$ is concave in $t$. So $\log\Wp(n)$ and $\log(n\,\Wp(n))$, which differ from it by linear functions of $t$, are concave in $t$ too. This gives (v).
+\end{proof}
+
+Table~\ref{tab:majorant} shows where each part of the lemma is used.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.36\textwidth}>{\raggedright\arraybackslash}p{.58\textwidth}@{}}
+\toprule
+Property of $\Wp$ in Lemma~\ref{lem:majorant} & Where it is used\\
+\midrule
+(i) $W(n-h)\le\Wp(n)$ & (\ref{eq:R1}): the weight of the prime $p=n-h$ becomes a weight of $n=qrs$, without an additive cost\\
+(ii) $\lambda_h\le\lambda_+$ & length of the range of $s$: the norm $\nB_j$ in (\ref{eq:norms}) and Lemma~\ref{lem:norms}\\
+(ii) $0\le\Wp\le V_+$ & nonnegativity: (\ref{eq:R1}), (\ref{eq:R2}) and $\mathcal S\ge0$ in (\ref{eq:R3}). Upper bound: the centering (\ref{eq:centbound}) and the small conductors (\ref{eq:129}), so $\mathcal C_j$\\
+(ii) $n\,\Wp(n)\le\Omega_+x$ & cost of replacing the three prime measures after (\ref{eq:mqmr}), so $\ER$\\
+(ii) $\int\Wp\le\mu_+M$ & main term (\ref{eq:OmegaH}), so $\EP$\\
+(iii) multiple of $n^{-1/2}$ times a tent in $\log n$ & separation of the variables (\ref{eq:separation}). Here $\cQ_{\lambda_h}\ge0$ has total mass $1$ by (\ref{eq:inversion})\\
+(iii) $\fa_h^2\le A_+x$ & large conductors: the factor $(c_1A_+)^{1/2}$ in $\mathcal L_j$\\
+(iv) the interval outside which $\Wp$ vanishes & the range (\ref{eq:srange}) of $s$, which does not depend on $n$\\
+(iv) upper end at most $N$ & (\ref{eq:qrsrange}), so the ranges of $q$, $r$, $s$ and $n'=qr$, the blocks and $Y_j$, the count of $n<N$ in (\ref{eq:centbound}), and $w(v)=0$ for $v\ge Y$ in Section~\ref{sec:small}\\
+(iv) lower end at least $Ne^{-1.5}$ & Lemma~\ref{lem:Hmax}, and the norm $\nB_j$ in Lemma~\ref{lem:norms}\\
+(iv) continuity & partial summation in (\ref{eq:smallps})\\
+(v) superlevel sets are intervals & for $n\,\Wp(n)$: Lemma~\ref{lem:cake} in Section~\ref{sec:swmain}. For $\Wp$: the total variation in Section~\ref{sec:small}\\
+\bottomrule
+\end{tabular}
+\caption{The properties of the majorant and where they are used.}
+\label{tab:majorant}
+\end{table}
+
+\subsection{Reduction}\label{sec:reduction}
+Let $p$ be a prime with $x<p<c_0x$, and let $p+h=n=qrs$ be a triple as in Section~\ref{sec:pointwise}. Then $w_p\le W(p)=W(n-h)\le\Wp(n)$, since $\log p<L$ and by Lemma~\ref{lem:majorant}(i). No additive cost arises. Hence
+\begin{equation}\label{eq:R1}
+ R\le\sum_{(q,r,s)}\rho(q)\,\Wp(qrs)\,\ind[qrs-h\text{ is a prime}>x].
+\end{equation}
+In this section and the next, $(q,r,s)$ runs over the ordered triples of primes with $q\ge z$ and $r,s\ge y$. Only triples with $\Wp(qrs)>0$ matter. By Lemma~\ref{lem:majorant}(iv), they satisfy
+\begin{equation}\label{eq:qrsrange}
+ Ne^{-1.5}<qrs<N .
+\end{equation}
+For these triples, $q<N/y^2=N^c$. Also $n':=qr$ satisfies $zy\le n'<N/y$. Let $U$ be the upper polynomial of Section~\ref{sec:recursion} with cutoff $X'=y$ and cap $\lfloor H_3\rfloor$. Its listed primes are the odd primes $p<y$ with $p\nmid h$. If $qrs-h$ is a prime $>x$, then no listed prime divides it, because $y<x$. So $U(qrs-h)\ge J=1$ for these triples. For all other triples, $U(qrs-h)\ge J\ge0$ by Lemma~\ref{lem:pointwise}. This lemma holds for all $0/1$ values of the $I_p$, so it also applies if the integer $qrs-h$ is negative or $0$. Hence
+\begin{equation}\label{eq:R2}
+\begin{gathered}
+ R\le\sum_{(q,r,s)}\rho(q)\Wp(qrs)\,U(qrs-h)=\sum_{d\le H_3}\lambda^+_dS_d,\\
+ S_d=\sum_{\substack{(q,r,s)\\qrs\equiv h\,(d)}}\rho(q)\Wp(qrs).
+\end{gathered}
+\end{equation}
+Here $\lambda_d^+\in\{-1,0,1\}$ is supported on squarefree $d$ composed of listed primes. So $\gcd(d,2h)=1$, and $h$ is a unit modulo $d$. Therefore only triples with $(qrs,d)=1$ count in $S_d$. By orthogonality,
+\[
+ S_d=\frac1{\varphi(d)}\sum_{\chi\bmod d}\bar\chi(h)\sum_{(q,r,s)}\rho(q)\Wp(qrs)\chi(qrs).
+\]
+Let $\mathcal S$ be the sum of $\rho(q)\Wp(qrs)$ over all triples. Let $\mathcal S_d$ be the part of $\mathcal S$ from the triples with $(qrs,d)>1$. The principal character contributes $(\mathcal S-\mathcal S_d)/\varphi(d)$, and $\sum_d\lambda_d^+/\varphi(d)=\E U$. Moreover $|\bar\chi(h)|=1$. Hence
+\begin{equation}\label{eq:R3}
+ \tfrac14R\le\tfrac14\big[\mathcal S\,\E U+\Cent+\NP\big],
+\end{equation}
+where
+\begin{gather}
+ \Cent=\sum_{\substack{d\le H_3\\d\text{ odd}}}\frac{\mu^2(d)}{\varphi(d)}\,\mathcal S_d,\label{eq:Cent}\\
+ \NP=\sum_{\substack{d\le H_3\\d\text{ odd}}}\frac{\mu^2(d)}{\varphi(d)}\sum_{\substack{\chi\bmod d\\\chi\ne\chi_0}}\Big|\sum_{(q,r,s)}\rho(q)\Wp(qrs)\chi(qrs)\Big| .\label{eq:NP}
+\end{gather}
+Section~\ref{sec:characters} bounds $\NP$.
+
+\emph{Centering.} Consider a triple counted in $\mathcal S_d$. Some prime $p\mid d$ divides $qrs$, so $p\ge z$. The number of $n<N$ divisible by $p$ is at most $N/z$, and each has at most $6$ ordered triples, with $\rho\Wp\le V_+$. So $\mathcal S_d$ is at most $6V_+N/z$ times the number of primes $p\ge z$ that divide $d$. Since $d\le H_3<N^{1/2}$ and $a>\frac1{12}$, that number is less than $1/(2a)<6$, so it is at most $5$. By (\ref{eq:055}),
+\begin{equation}\label{eq:centbound}
+ \Cent\le30V_+\frac Nz\cdot0.55L=16.5\,c_1V_+\,Lxe^{-aL}.
+\end{equation}
+
+\subsection{The main term}\label{sec:swmain}
+By Lemma~\ref{lem:hyp}, Proposition~\ref{prop:comparison} applies at the cutoff $X'=y$ with $\Lam=\log y=bL$. The scaled budget $t_3L$ is larger than $bL$, and $1<t_3/b<3$. So, by (\ref{eq:Vh}),
+\begin{equation}\label{eq:EU}
+ \E U\le\cV_h(y)F\Big(\frac{t_3}b\Big)\le\fS_z(h)(1+\epsilon)^2\frac{C_*}{bL}\cdot\frac{2Gb}{t_3}=\fS_z(h)(1+\epsilon)^2\frac{2GC_*}{t_3L}.
+\end{equation}
+
+\emph{The triple sum.} In this subsection $u,v,w$ denote exponents. Put $\Omega_h(w)=N^w\Wp(N^w)$ for real $w$. By Lemma~\ref{lem:majorant}, its superlevel sets are intervals or empty, it is at most $\Omega_+x$, and it vanishes unless $1-1.5/L<w<1$. If $u,v,w$ are the exponents of $q,r,s$, then
+\begin{equation}\label{eq:triplesum}
+ \mathcal S=\sum_{q,r,s}\frac{\rho(q)}{qrs}\,\Omega_h(u+v+w).
+\end{equation}
+We replace the three prime measures one at a time by Lemma~\ref{lem:cake}. In each coordinate, a lower cutoff ($u\ge a$, or $v,w\ge b$) leaves the superlevel sets of $\Omega_h$ as intervals. Put
+\begin{equation}\label{eq:mqmr}
+ m_q=\log\frac ca+2e(aL),\qquad m_r=\log\frac{1-a-b}b+2e(bL).
+\end{equation}
+\begin{itemize}
+\item \emph{The variable $r$.} At fixed $(q,s)$ the cost is at most $\Omega_+x\cdot2e(bL)$. Only $q<N^c$ and $s<N/(zy)=N^{1-a-b}$ occur. Summing $1/q$ and $1/s$ over these gives at most $\Omega_+x\cdot2e(bL)\,m_qm_r$.
+\item \emph{The variable $s$.} Now $r$ has the measure $dv/v$, with $v\in[b,1-a-b]$. At fixed $q$ and $v$ the cost is at most $\Omega_+x\cdot2e(bL)$. Integrating over $v$ and summing over $q$ gives again at most $\Omega_+x\cdot2e(bL)\,m_qm_r$.
+\item \emph{The variable $q$.} Write $\rho=\frac23+\frac13\ind[u<b]$. At fixed $(v,w)$, apply Lemma~\ref{lem:cake} to each part separately. The total cost is at most $\Omega_+x\cdot2e(aL)\int\frac{dv}v\int\frac{dw}w\le\Omega_+x\cdot2e(aL)\,m_r^2$.
+\end{itemize}
+Here $m_q$ and $m_r$ may be evaluated at $L=780$, because they decrease with $L$. From now on $m_q$ and $m_r$ denote these values at $L=780$. This leaves the continuous integral $\int\Omega_h(w)\cH(w)\,dw$, where
+\begin{equation}\label{eq:H}
+ g(X)=\frac1X\log\frac{X-b}b,\qquad \cH(w)=2\int_a^{w-2b}\frac{\rho(u)}u\,g(w-u)\,du\qquad(3b\le w\le1),
+\end{equation}
+and here $\rho(u)=1$ for $u<b$ and $\rho(u)=\frac23$ for $u\ge b$. Indeed, for $X\ge2b$ we have $\int_b^{X-b}\frac{dv}{v(X-v)}=2g(X)$. Since $w\le1$, we have $w-2b\le c$, so the cutoff at $N^c$ plays no role.
+We use $\cH$ only for $w\in(1-1.5/L,1)$, and by (P1) these $w$ are larger than $3b$.
+
+\begin{lemma}\label{lem:H}
+The function $\cH$ is $C^2$ on $[3b,1]$, and $\cH''\le1/b^3$ there. Moreover
+\[
+ \cH'(1)=2\int_a^c\frac{\rho(u)}u\,g'(1-u)\,du .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\ell(X)=\log((X-b)/b)$. On the range $2b\le X\le1-a$ we have $0\le\ell(X)\le\log((1-a-b)/b)<1$ (certified). On this range $g$ is smooth, and
+\begin{gather*}
+ g(2b)=0,\qquad g'(X)=\frac1{X(X-b)}-\frac{\ell(X)}{X^2},\qquad g'(2b)=\frac1{2b^2},\\
+ g''(X)=-\frac1{X(X-b)^2}-\frac2{X^2(X-b)}+\frac{2\ell(X)}{X^3}<0 .
+\end{gather*}
+The last inequality holds because $2\ell/X^3<2/X^3<2/(X^2(X-b))$. For $w\ge3b$,
+\[
+ \cH(w)=2\int_a^b\frac{g(w-u)}u\,du+\frac43\int_b^{w-2b}\frac{g(w-u)}u\,du .
+\]
+By Leibniz's rule, the boundary term of $\cH'$ is $\frac43g(2b)/(w-2b)=0$. So $\cH'(w)$ is the same expression with $g'$ in place of $g$. At $w=1$ this is the stated formula. Differentiate again. The boundary term is now
+\[
+ \frac43\cdot\frac{g'(2b)}{w-2b}=\frac2{3b^2(w-2b)}\le\frac1{b^3},
+\]
+since $w-2b\ge b$. The integrals of $g''$ are at most $0$.
+\end{proof}
+
+\begin{lemma}\label{lem:Hmax}
+Let $L\ge780$. Then $\cH(w)\le\cH(1)$ for $1-1.5/L\le w\le1$.
+\end{lemma}
+
+\begin{proof}
+These $w$ satisfy $w>3b$. By Lemma~\ref{lem:H}, $\cH'(w)\ge\cH'(1)-(1-w)/b^3\ge\cH'(1)-1.5/(780b^3)$. The script checks that $1.5/(780b^3)<\cH'(1)$, where the left side is $0.0712\ldots$ and the right side is $5.1338\ldots$. So $\cH$ increases on this interval.
+\end{proof}
+
+With $n=N^w$ we have $dw=dn/(nL)$. Hence, by Lemmas~\ref{lem:Hmax} and~\ref{lem:majorant}(ii),
+\begin{equation}\label{eq:OmegaH}
+ \int\Omega_h(w)\cH(w)\,dw\le\frac{\cH(1)}L\int_0^\infty\Wp(n)\,dn\le\frac ML\,\mu_+\cH(1).
+\end{equation}
+Multiply by $\frac14\E U$, use (\ref{eq:EU}), and divide by $\Theta$ from (\ref{eq:Theta}). The factor $\fS_z(h)$ cancels. Put $c_P=(1+\epsilon)^2G/(2t_3)$. Then, in units of $\Theta$, $\frac14\mathcal S\,\E U$ is at most $\EP+\ER$, where
+\begin{align}
+ \EP&=c_P\,\mu_+\cH(1),\label{eq:EP}\\
+ \ER&=c_P\,\frac{\Omega_+}{\mu_0}\,L\big(4e(bL)\,m_qm_r+2e(aL)\,m_r^2\big).\label{eq:ER}
+\end{align}
+The term $\ER$ is the cost of replacing the prime measures; here we used $M=\mu_0x$. The script gives $\cH(1)=1.52574822\ldots$ and $\cH'(1)=5.13389160\ldots$.
+
+\section{The switched sum: nonprincipal characters}\label{sec:characters}
+
+This section bounds $\NP$ from (\ref{eq:NP}). The result is Proposition~\ref{prop:remainder}. It can be read without Section~\ref{sec:swmain}, except that it uses the numbers $m_q$ and $m_r$ from (\ref{eq:mqmr}).
+
+\subsection{Set-up and the result}\label{sec:setup}
+Consider a nonprincipal character $\chi$ modulo $d$, where $d$ is odd and squarefree. Write $d=\ff m$, where $\chi$ is induced by the primitive character $\chi^*$ of conductor $\ff$. Then $(\ff,m)=1$ and $\ff\ge3$. We have $\chi(n)=\chi^*(n)\ind[(n,m)=1]$, and each pair $(\chi^*,m)$ comes from exactly one $\chi$ modulo $d$. With $\varphi(d)=\varphi(\ff)\varphi(m)$, and writing $\chi$ for the primitive character,
+\begin{equation}\label{eq:NPsplit}
+\begin{gathered}
+ \NP\le\sum_{\substack{m\le H_3\\m\text{ odd}}}\frac{\mu^2(m)}{\varphi(m)}\sum_{\substack{3\le \ff\le H_3/m\\(\ff,m)=1,\ \ff\text{ odd}}}\frac{\mu^2(\ff)}{\varphi(\ff)}\sumstar_{\chi\bmod \ff}|\mathcal B(\chi,m)|,\\
+ \mathcal B(\chi,m)=\sum_{\substack{n,s\\(ns,m)=1}}b_n\Wp(ns)\chi(n)\chi(s),\qquad b_n=\sum_{\substack{qr=n\\q\ge z,\ r\ge y}}\rho(q).
+\end{gathered}
+\end{equation}
+Here $s$ runs over the primes $\ge y$. Only $n\in[zy,N/y)=[N^{a+b},N^{1-b})$ matter. Put
+\begin{equation}\label{eq:blocks}
+\begin{gathered}
+ \Delta=\frac{1-a-2b}{48},\qquad\theta_j=a+b+j\Delta\quad(0\le j\le48),\\
+ X_j=N^{\theta_j},\qquad Y_j=N^{1-\theta_{j-1}},\qquad R_j=\eta N^{(1-\theta_j)/6}\qquad(1\le j\le48).
+\end{gathered}
+\end{equation}
+In this section $X_j$ always has this meaning. \emph{Block} $j$ consists of the $n\in[N^{\theta_{j-1}},N^{\theta_j})$. Let $n$ be in block $j$ and let $s\ge y$. By Lemma~\ref{lem:majorant}(iv), $\Wp(ns)>0$ implies
+\begin{equation}\label{eq:srange}
+ n_0e^{-\lambda_h}N^{-\theta_j}<s<n_0e^{\lambda_h}N^{-\theta_{j-1}} .
+\end{equation}
+These bounds do not depend on $n$. The upper bound is at most $Y_j$.
+Let $\mathcal B_j(\chi,m)$ be the part of $\mathcal B(\chi,m)$ from block $j$. We split it at the conductor $R_j$.
+
+\emph{Weighted norms.} Consider the three sums
+\begin{equation}\label{eq:normdef}
+ \sum_{n\text{ in block }j}\frac{b_n^2}n,\qquad\sum_{n\text{ in block }j}\frac{b_n}n,\qquad\sum_{\substack{s\ge y\\(\ref{eq:srange})}}\frac1s .
+\end{equation}
+If $n=qr$ has exactly one medium prime, then $b_n=1$. If both primes are large and different, then $b_n=\frac43$. If $n$ is the square of a large prime, then $b_n=\frac23$. No $n$ has two medium primes. Give each ordered representation $n=qr$ the weight $1$ if $q<y$ and $\frac89$ if $q\ge y$. In the three cases the sum of these weights is $1$, $\frac{16}9$ and $\frac89$, and $b_n^2$ is $1$, $\frac{16}9$ and $\frac49$. So $b_n^2$ is at most this sum. Hence
+\begin{equation}\label{eq:normpairs}
+\begin{aligned}
+ \sum_{n\text{ in block }j}\frac{b_n^2}n&\le\sum_{\substack{(q,r):\ q\ge z,\ r\ge y\\qr\text{ in block }j}}\frac{w(q)}{qr},\qquad w(q)=\begin{cases}1,&q<y,\\\frac89,&q\ge y,\end{cases}\\
+ \sum_{n\text{ in block }j}\frac{b_n}n&=\sum_{\substack{(q,r):\ q\ge z,\ r\ge y\\qr\text{ in block }j}}\frac{\rho(q)}{qr},
+\end{aligned}
+\end{equation}
+where the pairs $(q,r)$ are ordered. For a number $\omega\in(0,1]$ put
+\begin{equation}\label{eq:Pi}
+ \Pi_\omega(t)=\int_a^{t-b}\frac{w_\omega(u)}u\log\frac{t-u}b\,du\quad(t\ge a+b),\qquad w_\omega(u)=\begin{cases}1,&u<b,\\\omega,&u\ge b.\end{cases}
+\end{equation}
+So $\Pi_\omega(t)$ is the integral of $w_\omega(u)/(uv)$ over $u\ge a$, $v\ge b$, $u+v<t$. Let
+\begin{equation}\label{eq:norms}
+\begin{aligned}
+ \nA_j^2&=\Pi_{8/9}(\theta_j)-\Pi_{8/9}(\theta_{j-1})+2e(bL)m_q+2e(aL),\\
+ \nA_j^{(1)}&=\Pi_{2/3}(\theta_j)-\Pi_{2/3}(\theta_{j-1})+2e(bL)m_q+2e(aL),\\
+ \nB_j^2&=\log\Big(1+\frac{\Delta+2\lambda_+/L}{\max(b,\,1-\theta_j-1.5/L)}\Big)+2e(bL).
+\end{aligned}
+\end{equation}
+These expressions decrease with $L$. From now on $\nA_j,\nB_j>0$ and $\nA_j^{(1)}$ denote their values at $L=780$, and $m_q$ is also taken at $L=780$.
+
+\begin{lemma}\label{lem:norms}
+Assume RH, and let $L\ge780$. The three sums in (\ref{eq:normdef}) are at most $\nA_j^2$, $\nA_j^{(1)}$ and $\nB_j^2$, respectively. These bounds also hold if the sums are restricted to $(n,m)=1$ or $(s,m)=1$.
+\end{lemma}
+
+\begin{proof}
+In (\ref{eq:normpairs}) we first replace $r$ at fixed $q$. The cost is $2e(bL)$, and the weights are at most $1$, so the total cost is at most $2e(bL)m_q$. Here $q\le N^{\theta_j-b}\le N^c$, so $m_q$ applies. Then we replace $q$. As a function of $u$, the inner integral is
+\[
+ \log\frac{\theta_j-u}{\max(b,\,\theta_{j-1}-u)}\qquad(a\le u\le\theta_j-b).
+\]
+It increases while $\theta_{j-1}-u\ge b$ and decreases after that, so its superlevel sets are intervals. Its maximum is $\log((b+\Delta)/b)<1$ (certified). Split $w=\frac89+\frac19\ind[u<b]$ for the first sum and $\rho=\frac23+\frac13\ind[u<b]$ for the second. Then Lemma~\ref{lem:cake}, applied to each part, costs at most $2e(aL)$ in total. This gives the first two bounds.
+
+For the third bound, write $l$ and $l+l'$ for the exponents of the two ends of the interval (\ref{eq:srange}). Then $l'=\Delta+2\lambda_h/L\le\Delta+2\lambda_+/L$, and $l>1-\theta_j-1.5/L$ by Lemma~\ref{lem:majorant}(iv). Let $\hat l=\max(b,\,1-\theta_j-1.5/L)$. The sum is over primes whose exponents lie in $[b,\infty)\cap(l,l+l')$. If $l\ge b$, then $l\ge\hat l$, and the integral of $dv/v$ over this set is $\log(1+l'/l)\le\log(1+l'/\hat l)$. If $l<b$, then $\hat l=b$, and the set is empty or contained in $[b,b+l')$. In both cases the integral is at most $\log(1+l'/\hat l)$. By Lemma~\ref{lem:LN} at both ends, with limits from below at left ends, the sum of $1/s$ is at most this integral plus $2e(bL)$. This gives the third bound. The restrictions only remove nonnegative terms.
+\end{proof}
+
+\begin{proposition}[Switched remainder]\label{prop:remainder}
+Assume GRH. Use the notation (\ref{eq:window}) with $L\ge780$, and let $h$ satisfy (\ref{eq:hrange}). Let the parameters be as in (\ref{eq:params}), let $z=N^a$, $y=N^b$ and $H_3=\exp((t_3L-\beta)/k)$, and let $\Wp$ be the majorant (\ref{eq:majorant}). Let $\rho(q)=1$ for $z\le q<y$ and $\rho(q)=\frac23$ for $q\ge y$. Define $\NP$ by (\ref{eq:NP}), where the triples $(q,r,s)$ are ordered triples of primes with $q\ge z$ and $r,s\ge y$. Use the notation (\ref{eq:blocks}) and the values at $L=780$ of $\nA_j$, $\nB_j$, $\nA_j^{(1)}$ in (\ref{eq:norms}). The following conditions hold for every $L\ge780$; each one is certified at $L=780$ or, where it does not involve $L$, directly.
+\begin{enumerate}
+\item[(i)] $0<a<b<c<1-b$, $b>\frac14$ and $\log((b+\Delta)/b)<1$.
+\item[(ii)] $\log10^9<\log H_3<L/2$.
+\item[(iii)] $\log(y/2)>\log(4\cdot10^{18})$ and $\qp(y/2)<0.64$.
+\item[(iv)] $7\le R_j\le(y/2)^{1/2}$ for $1\le j\le48$. In particular, $R_j<y$.
+\item[(v)] $2\le0.01\cdot2\,y^{1/2}\log y$.
+\item[(vi)] $C_1:=\frac23\,\zeta(2)\zeta(3)/\zeta(6)<1.2958$.
+\end{enumerate}
+Then
+\begin{equation}\label{eq:NPbound}
+ \NP\le x\sum_{j=1}^{48}(\mathcal L_j+\mathcal C_j),
+\end{equation}
+where
+\begin{align}
+ \mathcal L_j&=(c_1A_+)^{1/2}\nA_j\nB_j\Big\{2C_1H_3N^{-1/2}+0.55L\Big(1+\frac L2\Big)\Big(N^{-(1-\theta_j)/2}+N^{-\theta_{j-1}/2}\Big)\notag\\
+ &\hphantom{{}=(c_1A_+)^{1/2}\nA_j\nB_j\Big\{}+\frac{0.55L}\eta\,N^{\Delta/2-(1-\theta_j)/6}\Big\},\label{eq:Lj}\\
+ \mathcal C_j&=c_1V_+\,\frac{0.55\cdot1.29}3\,L^2\eta^2(1-\theta_{j-1})\,\nA_j^{(1)}\,N^{-(1-\theta_j)/6}.\label{eq:Cj}
+\end{align}
+The terms $\mathcal L_j$ and $\mathcal C_j$ bound the contributions of the conductors $\ff>R_j$ and $3\le\ff\le R_j$, respectively. GRH is used only through Lemmas~\ref{lem:LN} and~\ref{lem:BS3}. The bound does not depend on $h$.
+\end{proposition}
+
+We first check that the conditions extend from $L=780$ to all $L\ge780$. For (i) and (vi) there is nothing to do, and (ii) is (P2). For (iii), see the text after (\ref{eq:qplusformula}). Condition (v) holds for larger $L$ because $y$ increases. For (iv), the smallest $R_j$ is $\eta N^{b/6}$, and every $R_j$ increases with $L$. So it is enough that $\eta N^{b/6}\ge7$ at $L=780$, and the script checks this. For the upper bound, $\log R_j\le\log\eta+(1-a-b)L/6$. The script checks that $\log\eta+(1-a-b)\frac{780}6<\frac12(780b-\log2)$. This stays true for larger $L$, because $(1-a-b)/6<b/2$ (also checked).
+
+The next two subsections prove the two parts of (\ref{eq:NPbound}).
+
+\subsection{Large conductors \texorpdfstring{$\ff>R_j$}{f > R\_j}}\label{sec:large}
+By Lemma~\ref{lem:majorant}(iii), $\Wp(ns)=\fa_h(ns)^{-1/2}\,T_{\lambda_h}(\log(ns/n_0))$. We use (\ref{eq:inversion}) with the half-width $\lambda_h$. In block $j$ and for $s\ge y$ outside the range (\ref{eq:srange}), $\Wp(ns)=0$. So we may restrict $s$ to this range, and
+\begin{equation}\label{eq:separation}
+\begin{aligned}
+ \mathcal B_j(\chi,m)&=\fa_h\,\frac1{2\pi}\int\cQ_{\lambda_h}(\xi)\,n_0^{-i\xi}\,\mathcal A_\xi(\chi)\mathcal D_\xi(\chi)\,d\xi,\\
+ \mathcal A_\xi(\chi)&=\sum_{\substack{n\text{ in block }j\\(n,m)=1}}b_n\,n^{-1/2+i\xi}\chi(n),\qquad
+ \mathcal D_\xi(\chi)=\sum_{\substack{s\ge y,\ (\ref{eq:srange})\\(s,m)=1}}s^{-1/2+i\xi}\chi(s).
+\end{aligned}
+\end{equation}
+The sums are finite and $\cQ_{\lambda_h}$ is integrable. Moreover, $\cQ_{\lambda_h}\ge0$ and $\frac1{2\pi}\int\cQ_{\lambda_h}=1$. So, for every $Q\ge1$,
+\[
+ \sum_{\ff\le Q}\frac \ff{\varphi(\ff)}\sumstar_{\chi\bmod \ff}|\mathcal B_j(\chi,m)|\le\fa_h\,\sup_\xi\,\sum_{\ff\le Q}\frac \ff{\varphi(\ff)}\sumstar_{\chi\bmod \ff}|\mathcal A_\xi(\chi)|\,|\mathcal D_\xi(\chi)| .
+\]
+Here and below, these sums may be restricted to the odd squarefree $\ff$ with $(\ff,m)=1$, as in (\ref{eq:NPsplit}). This only removes nonnegative terms. The two sums $\mathcal A_\xi$ and $\mathcal D_\xi$ run over integers up to at most $X_j$ and $Y_j$, respectively. By Lemma~\ref{lem:norms}, their coefficients have square sums at most $\nA_j^2$ and $\nB_j^2$. For every $\xi$ and $m$, the Cauchy--Schwarz inequality and Lemma~\ref{lem:LS} show that
+\begin{equation}\label{eq:Gj}
+ \sum_{\ff\le Q}\frac \ff{\varphi(\ff)}\sumstar_{\chi\bmod \ff}|\mathcal B_j(\chi,m)|\le\mathcal G_j(Q):=\fa_h\,\nA_j\nB_j\,(X_j^{1/2}+Q)(Y_j^{1/2}+Q).
+\end{equation}
+The bound does not depend on $\xi$. This is where $\cQ_{\lambda_h}\ge0$ is used: the separation of variables costs a factor of exactly $1$, for every half-width $\lambda_h$.
+
+Put $Q=H_3/m$. If $Q\le R_j$, the sum over $\ff>R_j$ is empty. Otherwise, partial summation with the weight $1/\ff$ gives
+\begin{align}
+ \sum_{R_j<\ff\le Q}\frac1{\varphi(\ff)}\sumstar_{\chi\bmod \ff}|\mathcal B_j(\chi,m)|&\le\frac{\mathcal G_j(Q)}Q+\int_{R_j}^Q\mathcal G_j(t)\,\frac{dt}{t^2}\notag\\
+ &\le\fa_h\nA_j\nB_j\Big\{2Q+\big(X_j^{1/2}+Y_j^{1/2}\big)\Big(1+\log\frac Q{R_j}\Big)+\frac{(X_jY_j)^{1/2}}{R_j}\Big\}.\label{eq:partial}
+\end{align}
+To see the second step, note that
+\[
+ \frac{\mathcal G_j(t)}{\fa_h\nA_j\nB_j}=(X_jY_j)^{1/2}+\big(X_j^{1/2}+Y_j^{1/2}\big)t+t^2 .
+\]
+Take this at $t=Q$ and divide by $Q$, then add its integral against $dt/t^2$. The terms $-(X_jY_j)^{1/2}/Q$ and $+(X_jY_j)^{1/2}/Q$ cancel, and $Q+(Q-R_j)\le2Q$. This gives (\ref{eq:partial}). Moreover $R_j\ge1$, so $\log(Q/R_j)\le\log H_3<L/2$.
+
+Now sum over the odd $m\le H_3$ with weight $\mu^2(m)/\varphi(m)$. For the first term in (\ref{eq:partial}) we use
+\begin{equation}\label{eq:C1}
+ \sum_{m\text{ odd}}\frac{\mu^2(m)}{m\varphi(m)}=\prod_{p>2}\Big(1+\frac1{p(p-1)}\Big)=\frac23\cdot\frac{\zeta(2)\zeta(3)}{\zeta(6)}=C_1<1.2958 .
+\end{equation}
+This holds because
+\[
+ 1+\frac1{p(p-1)}=\frac{1-p^{-6}}{(1-p^{-2})(1-p^{-3})},
+\]
+and at $p=2$ this equals $\frac32$. For the other terms we use (\ref{eq:055}). By Lemma~\ref{lem:majorant}(iii), $\fa_h/x\le(A_+/x)^{1/2}=(c_1A_+)^{1/2}N^{-1/2}$. Also $X_jY_j=N^{1+\Delta}$. So the total contribution of block $j$, divided by $x$, is at most
+\[
+ (c_1A_+)^{1/2}\nA_j\nB_j\Big\{2C_1H_3N^{-1/2}+0.55L\Big(1+\frac L2\Big)\Big(N^{-(1-\theta_j)/2}+N^{-\theta_{j-1}/2}\Big)+\frac{0.55L}\eta\,N^{\Delta/2-(1-\theta_j)/6}\Big\}=\mathcal L_j .
+\]
+
+\subsection{Small conductors \texorpdfstring{$3\le \ff\le R_j$}{3 <= f <= R\_j}}\label{sec:small}
+Separating the variables as in (\ref{eq:separation}) would not help here, because $\int\cQ_{\lambda_h}(\xi)|\xi|\,d\xi$ diverges. So we sum over $s$ directly, for each fixed $n$ in block $j$, by partial summation. Put $Y=N/n$, so $Y>y$, and $w(v)=\Wp(nv)$. By Lemma~\ref{lem:majorant}, on $[y,\infty)$ the function $w$ is continuous with values in $[0,V_+]$, it vanishes for $v\ge Y$, and its superlevel sets are intervals or empty. So $w(y)$ plus the total variation of $w$ on $[y,\infty)$ is at most $2V_+$.
+
+Lemma~\ref{lem:BS3} applies with $X_2=y/2$ and any modulus $\ff$ with $3\le \ff\le R_j$, because $R_j\le(y/2)^{1/2}$ by (iv). Let $\mathsf c$ be a reduced residue class modulo $\ff$, and put $\mathrm{err}(v)=\pi(v;\ff,\mathsf c)-\li(v)/\varphi(\ff)$. Partial summation gives
+\begin{equation}\label{eq:smallps}
+ \sum_{\substack{s\ge y\\s\equiv\mathsf c\,(\ff)}}w(s)-\frac1{\varphi(\ff)}\int_y^\infty w(v)\,\frac{dv}{\log v}=-\mathrm{err}(y-)\,w(y)-\int_y^Y\mathrm{err}(v)\,dw(v).
+\end{equation}
+By Lemma~\ref{lem:BS3} and (iii), $|\mathrm{err}(v)|\le0.64\,v^{1/2}\log v$ for $y/2\le v\le Y$. Hence the same bound holds for the limit $\mathrm{err}(y-)$. So the right side of (\ref{eq:smallps}) is at most $1.28\,V_+Y^{1/2}\log Y$ in absolute value. Sum over the $\varphi(\ff)$ classes $\mathsf c$ with the weights $\chi(\mathsf c)$. The integrals cancel, because $\chi$ is nonprincipal. The primes $s\ge y$ are coprime to $\ff$, since $\ff\le R_j<y$. So the full sum $\sum_{s\ge y}w(s)\chi(s)$ is at most $1.28\,V_+\varphi(\ff)Y^{1/2}\log Y$ in absolute value.
+
+The condition $(s,m)=1$ removes only primes $s\ge y$ that divide $m$. Since $m<N^{1/2}$ and $b>\frac14$, there is at most one such prime, and its term is at most $V_+$. Since $1<0.01\,\varphi(\ff)Y^{1/2}\log Y$, we get
+\begin{equation}\label{eq:129}
+ \Big|\sum_{\substack{s\ge y\\(s,m)=1}}w(s)\chi(s)\Big|\le1.29\,V_+\,\varphi(\ff)\,Y^{1/2}\log Y .
+\end{equation}
+The script checks the condition with $2$ in place of $1$; this is (v).
+
+Here $\log Y\le(1-\theta_{j-1})L$. Moreover, by Lemma~\ref{lem:norms},
+\[
+ \sum_{n\text{ in block }j}b_n\Big(\frac Nn\Big)^{1/2}\le N^{1/2}N^{\theta_j/2}\nA_j^{(1)} .
+\]
+There are at most $\varphi(\ff)$ primitive characters modulo $\ff$. The sum $\sum_{3\le \ff\le R_j,\ \ff\text{ odd}}\varphi(\ff)$ is at most the sum of the odd integers up to $R_j$. That is at most $(R_j+1)^2/4\le R_j^2/3$, because $R_j\ge7$. With (\ref{eq:055}), the total contribution of block $j$ is at most
+\begin{equation}\label{eq:smalltotal}
+ 0.55L\cdot\frac{R_j^2}3\cdot1.29\,V_+(1-\theta_{j-1})L\cdot\nA_j^{(1)}N^{(1+\theta_j)/2}.
+\end{equation}
+Since $R_j^2=\eta^2N^{(1-\theta_j)/3}$ and $N=c_1x$, division by $x$ gives at most
+\[
+ c_1V_+\,\frac{0.55\cdot1.29}3\,L^2\eta^2(1-\theta_{j-1})\,\nA_j^{(1)}N^{-(1-\theta_j)/6}=\mathcal C_j .
+\]
+Summing over the $48$ blocks completes the proof of Proposition~\ref{prop:remainder}.\qed
+
+\subsection{The total error of the switched sum}\label{sec:swtotal}
+By (\ref{eq:Theta}), $\Theta\ge u_0\mu_0x/L^2$. By Proposition~\ref{prop:remainder} and (\ref{eq:centbound}), $\frac14(\Cent+\NP)$ is at most
+\begin{equation}\label{eq:ES}
+ \ES=\frac{L^2}{4u_0\mu_0}\Big\{\sum_{j=1}^{48}(\mathcal L_j+\mathcal C_j)+16.5\,c_1V_+\,Le^{-aL}\Big\}
+\end{equation}
+in units of $\Theta$.
+
+\section{Conclusion: proof of Theorem~\ref{thm:window}}\label{sec:concl}
+
+In units of $\Theta\ge u_0\mu_0N/(c_1L^2)$, the charges $S_{\mathrm{pow}}$ and $S_{\mathrm{sq}}$ in (\ref{eq:transfer}) together cost at most
+\begin{equation}\label{eq:Eel}
+ \EL=\frac{c_1L^2}{u_0\mu_0}\Big(2e^{-aL}+\frac L{\log2}e^{-L/2}\Big).
+\end{equation}
+We collect (\ref{eq:transfer}), (\ref{eq:O}), (\ref{eq:EA}), (\ref{eq:R3}), (\ref{eq:EP}), (\ref{eq:ER}), (\ref{eq:ES}) and (\ref{eq:Eel}). For every real $X$ with $L\ge780$ and every nonzero even integer $h$ with $-X/2\le h\le X$,
+\begin{equation}\label{eq:K}
+ \frac S\Theta\ge K(L):=O-\EP-\ER-\EO-\ES-\EL .
+\end{equation}
+The function $K(L)$ does not depend on $h$.
+
+\begin{lemma}\label{lem:tail}
+The function $K(L)$ is increasing for $L\ge780$.
+\end{lemma}
+
+\begin{proof}
+The numbers $O$ and $\EP$ do not depend on $L$. The numbers $d_1$, $d_2$, $\nA_j$, $\nB_j$, $\nA_j^{(1)}$, $m_q$ and $m_r$ are fixed at their values for $L=780$. So it is enough to show that $\ER$, $\EO$, $\ES$ and $\EL$ decrease. We use that $L^me^{-\nu L}$ decreases when $\nu L>m$. A product of $L^i$ with factors of the form $L+w_i$, $w_i\ge0$, has a logarithmic derivative that is at most its degree divided by $L$. So for such a product times $e^{-\nu L}$ it is enough that $\nu L$ is larger than the degree. The script checks each condition of this form at $L=780$. It then also holds for larger $L$.
+\begin{itemize}
+\item \emph{$\EO$.} For $i=1,2$ put $\alpha=t_i/k<\frac12$ and $\nu=\frac12-\alpha$. Then $\log H_i-\frac L2=-\nu L-\beta/k$. One part of $\EO$ is a constant times $L(\alpha L+Z_*-\beta/k)e^{-\nu L}$, and $\beta/k<Z_*$ (certified). So its degree is $2$. The check at $780$ gives $15.67>2$ for $i=1$ and $16.68>2$ for $i=2$. The other part is a constant times $L(\alpha L+1-\beta/k)e^{-(\nu+1/2)L}$. Since $0<\beta/k-1<1$ and $\alpha L>2$, its logarithmic derivative is at most $\frac1L+\frac\alpha{\alpha L-1}-\frac12\le\frac3L-\frac12<0$.
+\item \emph{$\ES$.} The terms come from (\ref{eq:Lj}), (\ref{eq:Cj}) and (\ref{eq:ES}). The degrees below include the factor $L^2$ in (\ref{eq:ES}).
+ \begin{itemize}
+ \item The term with $H_3$ has degree $2$ and $\nu=\frac12-t_3/k$: $21.83>2$.
+ \item In the middle term of (\ref{eq:Lj}), $L^2\cdot L(1+L/2)$ has degree $4$, with $\nu\ge b/2$ or $\nu\ge(a+b)/2$: $117>4$ and $156>4$.
+ \item The last term of (\ref{eq:Lj}), which comes from $1/R_j$, has degree $3$ and $\nu=(1-\theta_j)/6-\Delta/2\ge b/6-\Delta/2$: $36.5>3$.
+ \item The small-conductor term (\ref{eq:Cj}) has degree $4$ and $\nu\ge b/6$: $39>4$.
+ \item The centering term has degree $3$ and $\nu=a$: $78>3$.
+ \end{itemize}
+\item \emph{$\EL$.} Its two terms have degree $2$ with $\nu=a$, and degree $3$ with $\nu=\frac12$: $78>3$ and $390>3$.
+\item \emph{$\ER$.} This is a positive combination of $L\cdot bLe^{-bL/2}$ and $L\cdot aLe^{-aL/2}$. These have degree $2$, with $\nu\ge a/2$: $39>2$.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{table}[!htb]
+\centering\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.27\textwidth}llll@{}}
+\toprule
+Term of $K(L)$ & Name in script & $\log X=780$ & $\log X=800$ & $\log X=1000$\\
+\midrule
+$O$, (\ref{eq:O}) & \texttt{O} & $2.96311$ & $2.96311$ & $2.96311$\\
+$\EP$, (\ref{eq:EP}) & \texttt{main} & $2.90111$ & $2.90111$ & $2.90111$\\
+$\ER$, (\ref{eq:ER}) & \texttt{measure} & $5.94397\cdot10^{-11}$ & $2.30013\cdot10^{-11}$ & $1.63109\cdot10^{-15}$\\
+$\EO$, (\ref{eq:EA}) & \texttt{E\_A} & $0.0311312$ & $0.0213643$ & $0.000467020$\\
+$\ES$: terms with $H_3$ in (\ref{eq:Lj}) & \texttt{top} & $0.00977307$ & $0.00587260$ & $3.39456\cdot10^{-5}$\\
+$\ES$: middle terms of (\ref{eq:Lj}) & \texttt{mid} & $4.10213\cdot10^{-40}$ & $2.24677\cdot10^{-41}$ & $4.92453\cdot10^{-54}$\\
+$\ES$: last terms of (\ref{eq:Lj}) & \texttt{inv} & $3.14923\cdot10^{-7}$ & $1.30937\cdot10^{-7}$ & $1.89874\cdot10^{-11}$\\
+$\ES$: small conductors, (\ref{eq:Cj}) & \texttt{small} & $3.18690\cdot10^{-7}$ & $1.27550\cdot10^{-7}$ & $1.22890\cdot10^{-11}$\\
+$\ES$: centering, (\ref{eq:centbound}) & \texttt{center} & $1.34706\cdot10^{-22}$ & $1.96678\cdot10^{-23}$ & $7.91351\cdot10^{-32}$\\
+$\EL$, (\ref{eq:Eel}) & \texttt{elementary} & $8.32383\cdot10^{-26}$ & $1.18496\cdot10^{-26}$ & $3.81491\cdot10^{-35}$\\
+\midrule
+$K(L)$, (\ref{eq:K}) & \texttt{K} & $0.0210921474\ldots$ & $0.0347599704\ldots$ & $0.0614961279\ldots$\\
+\bottomrule
+\end{tabular}
+\caption{All terms of $K(L)$ at three points, with $L=\log X+\log(2.03/1.01)$. The entries above the last line are rounded to six significant digits from the recorded output. The entries for $\ES$ include the factor $L^2/(4u_0\mu_0)$. The continuation to larger $L$ uses the asserted bound $K(L_0)>0.0208$ at $\log X=780$ and Lemma~\ref{lem:tail}. The proof of Theorem~\ref{thm:window} also uses the separately asserted lower bound $0.000077$ for the normalized counting coefficient. At $900$, $2000$ and $10000$, the program prints $K=0.0583482\ldots$, $0.0619970\ldots$ and $0.0619970\ldots$.}
+\label{tab:errors}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:window}]
+Let $L_0=780+\log(2.03/1.01)$. The script certifies that $K(L_0)>0.0208$. Let $\log X\ge780$, so $L\ge L_0$. By Lemma~\ref{lem:tail} and (\ref{eq:K}), $S\ge K(L_0)\,\Theta$. By Section~\ref{sec:weighted}, at least $S$ primes $p$ with $X/1.01<p<X$ satisfy the conclusion of the theorem. By (\ref{eq:Theta}) and (\ref{eq:Scompare}), $C_*>u_0$, $x=X/1.01$, and $\log X/L\ge780/L_0$,
+\[\begin{aligned}
+ S&\ge K(L_0)\,u_0\mu_0\,\fS_z(h)\,\frac x{L^2}\\
+ &\ge\frac{K(L_0)\,u_0\mu_0}{1.01\,(1+\epsilon)}\Big(\frac{780}{L_0}\Big)^2\fS(h)\,\frac X{(\log X)^2}>0.000077\,\fS(h)\,\frac X{(\log X)^2}.
+\end{aligned}\]
+The script certifies the last inequality, and $0.000077>3/40000$.
+\end{proof}
+
+Table~\ref{tab:errors} lists all terms of $K(L)$ at three points. As $L\to\infty$, $K(L)$ tends to $O-\EP=0.0619970\ldots$. We do not claim that $780$ is the smallest threshold that this method can give.
+
+\section{Shifts, chains and short intervals}\label{sec:finite}
+
+\subsection{Proof of Theorem~\ref{thm:shift}}\label{sec:shiftproof}
+\emph{Part} (i). If $h=0$, take $p=2$; then $p+h=2\in\cP$. Let $h\ne0$ be even, and let $X=\max(e^{780},h,-2h)$. Then $\log X\ge780$ and $-X/2\le h\le X$. Theorem~\ref{thm:window} gives a prime $p<X$ such that $p+h\in\cP$.
+
+\emph{Part} (ii). Let $X=2n$. Then $X\ge e^{780}$. Moreover, $h\le n\le X$ and $-h\le n=X/2$. Theorem~\ref{thm:window} gives a prime $p$ with $X/1.01<p<X$ and $p+h\in\cP$. Since $2n/1.01>n$, we have $n<p<2n$.\qed
+
+\subsection{The cube-root test}\label{sec:bls}
+The following test is the cube-root form of the $N-1$ test of Brillhart, Lehmer and Selfridge~\cite{BLS}. The statement and the proof are those of~\cite{YuA}. In this section $n$ is the integer being tested.
+
+\begin{lemma}\label{lem:bls}
+Let $n>1$ be odd and let $n-1=\mathsf F\mathsf R$ with integers $\mathsf F>1$ and $\mathsf R\ge1$ such that $\mathsf F^3\ge n$. Suppose that for every prime $q\mid\mathsf F$ there is an integer $w$ with
+\begin{equation}\label{eq:witness}
+ w^{n-1}\equiv1\pmod n\qquad\text{and}\qquad\gcd\big(w^{(n-1)/q}-1,\,n\big)=1 .
+\end{equation}
+Then every prime factor of $n$ is congruent to $1$ modulo $\mathsf F$.
+\begin{enumerate}
+\item[(i)] If $\mathsf F^2>n$, then $n$ is prime.
+\item[(ii)] Otherwise, write $n=c_2\mathsf F^2+c_1\mathsf F+1$ with $0\le c_1<\mathsf F$ and $c_2=\lfloor n/\mathsf F^2\rfloor$. If $c_1^2-4c_2$ is not a perfect square, then $n$ is prime. (A negative number is not a square.)
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $r$ be a prime factor of $n$, and let $q$ be a prime with $q^e\,\|\,\mathsf F$ and $e\ge1$. Take $w$ as in (\ref{eq:witness}). The order of $w$ modulo $r$ divides $n-1$, but it does not divide $(n-1)/q$. So it is divisible by the full power of $q$ in $n-1$, and hence by $q^e$. The order divides $r-1$, so $q^e\mid r-1$. This holds for every $q\mid\mathsf F$, so $r\equiv1\pmod{\mathsf F}$.
+
+In particular, every prime factor of $n$ is larger than $\mathsf F$. If $\mathsf F^2>n$, then $n$ cannot have two prime factors, counted with multiplicity, and so it is prime. This proves (i).
+
+For (ii), suppose that $n$ is composite. Every prime factor is larger than $\mathsf F$ and $\mathsf F^3\ge n$, so $n$ has exactly two prime factors, counted with multiplicity. Hence $n=(u\mathsf F+1)(v\mathsf F+1)$ with integers $u,v\ge1$. Since $uv\mathsf F^2<n\le\mathsf F^3$, we have $uv\le\mathsf F-1$. Also $u+v\le uv+1\le\mathsf F$. If $u+v=\mathsf F$, then $uv=\mathsf F-1$, so $\{u,v\}=\{1,\mathsf F-1\}$ and
+\[
+ n=(\mathsf F+1)\big((\mathsf F-1)\mathsf F+1\big)=\mathsf F^3+1>\mathsf F^3,
+\]
+a contradiction. So $u+v<\mathsf F$ and $uv<\mathsf F$. These numbers are therefore the base-$\mathsf F$ digits of $n=uv\,\mathsf F^2+(u+v)\mathsf F+1$, that is, $c_2=uv$ and $c_1=u+v$. So $c_1^2-4c_2=(u-v)^2$ is a perfect square. If it is not a perfect square, then $n$ is prime.
+\end{proof}
+
+\subsection{The chains}\label{sec:chains}
+The main chain consists of $77{,}386$ twin prime pairs $(\pi_i,\pi_i+2)$, $0\le i\le77385$, with
+\begin{equation}\label{eq:mainchain}
+ \pi_0=1009991,\qquad \pi_{i}<\pi_{i+1}\le1.01\,\pi_i,\qquad \pi_{77385}\ge2^{1130}>e^{780}.
+\end{equation}
+For each even $g$ with $2\le g\le100$ there is also a chain of prime pairs $(\pi^{(g)}_i,\pi^{(g)}_i+g)$ with
+\begin{equation}\label{eq:pairchain}
+ \pi^{(g)}_0<2^{20},\qquad \pi^{(g)}_i<\pi^{(g)}_{i+1}\le2\pi^{(g)}_i,\qquad\text{last entry}\ge2^{1126}>e^{780}.
+\end{equation}
+These $50$ chains have $1108$ entries each, so $55{,}400$ entries in total. Every entry is stored with witnesses for Lemma~\ref{lem:bls}, for both primes of the pair.
+
+\emph{Search.} The programs \texttt{make\_chain.py} and \texttt{make\_pairs.py} found the chains. They only search, and the proof does not depend on them. Both take as the next entry the largest number that they find in the allowed interval. Below $2^{64}$ they factor the numbers $n-1$ for the two primes $n$ of a pair. They use the pair if, for both numbers, the prime factors below $10^6$ of $n-1$ give a suitable $\mathsf F$. Above $2^{64}$ they search only through numbers of a special form. Let $g$ be the difference of the two primes, with $g=2$ for the main chain. Let $q$ be the least odd prime for which $g\not\equiv1\pmod q$; so $q=3$ for the main chain. The entries $p$ satisfy
+\[
+ p\equiv1\pmod{2^i},\qquad p+g\equiv1\pmod{q^j},
+\]
+where $2^i$ and $2q^j$ are larger than the cube root of $p+g$. After sieving by small primes, the programs use Fermat tests to the base $2$ and look for witnesses. The main chain is searched in pieces that fit together, and \texttt{merge.py} joins and compresses them.
+
+\emph{Checks.} The module \texttt{proving.py} contains a routine for Lemma~\ref{lem:bls}. It shares no code with the search programs, and it uses only the standard library and exact integers and rationals. For an integer $n$ and a list of pairs $(q,w)$ with distinct $q$, it accepts $n$ only if all of the following hold.
+\begin{enumerate}
+\item[(C1)] $n\ge5$ is odd. Every $q$ satisfies $1<q<2^{24}$, is proved prime by trial division, and divides $n-1$. Moreover, $1<w<n$.
+\item[(C2)] With $\mathsf F$ equal to the product of the full powers of these $q$ in $n-1$, the conditions (\ref{eq:witness}) hold. The program computes $w^{(n-1)/q}$ modulo $n$ and then its $q$-th power. It also checks that $\mathsf F^3\ge n$ and that the condition in (i) or (ii) holds.
+\end{enumerate}
+For every entry of a chain, the programs use this routine to prove both numbers prime. They also check the inequalities (\ref{eq:mainchain}) or (\ref{eq:pairchain}) in integers. (The first entry of the main chain is only required to satisfy $\pi_0+2<1025000$.) For the powers of $2$ in (\ref{eq:mainchain}) and (\ref{eq:pairchain}), note that $2\,\mathrm{artanh}(1/3)=\log2$, and the series of the left side has only positive terms. So
+\[
+ \log2>2\sum_{j=0}^3\frac1{(2j+1)3^{2j+1}},
+\]
+and the programs check in exact rationals that $1130$ and $1126$ times the right side are larger than $780$. Before this, they test their routine on the odd integers $n$ from $5$ to $5999$. For each $n$, they use the witnesses $2,\dots,7$ that are smaller than $n$, with each single prime divisor of $n-1$ and with the first three of them together. The routine must not accept a composite number, and it must accept more than $400$ numbers. This test is not part of the proof.
+
+\subsection{Proof of Theorem~\ref{thm:short} and Corollary~\ref{cor:many}}\label{sec:shortproof}
+Let $h$ be $2$ or $-2$. If $h=2$, put $\pi_i'=\pi_i$, and if $h=-2$, put $\pi_i'=\pi_i+2$. Then $\pi_i'$ and $\pi_i'+h$ are primes. In both cases, (\ref{eq:mainchain}) gives $\pi'_{i+1}\le1.01\,\pi'_i$: for $h=-2$, $\pi_{i+1}+2\le1.01\pi_i+2<1.01(\pi_i+2)$. Let $P$ be the last of the numbers $\pi_i'$, so $P>e^{780}$.
+
+\emph{Ratio $1.01$, $n\ge\pi'_0$.} If $\pi_0'\le n<P$, let $i$ be the least index with $\pi_i'>n$. Then $i\ge1$ and $n<\pi_i'\le1.01\,\pi_{i-1}'\le1.01n$. Here $\pi_i'+h$ is a prime. By (\ref{eq:mainchain}), both $\pi_i'$ and $\pi_i'+h$ are large, and the only prime factor of $\pi_i'+h$ is larger than $(\pi_i')^{1/10}$. This case does not use GRH. If $n\ge P$, let $X=1.01n$. Then $\log X>780$, and $-X/2\le h\le X$. Theorem~\ref{thm:window} gives a prime $p$ with $n<p<1.01n$ such that $p+h\in\cP$ and all prime factors of $p+h$ are larger than $p^{1/10}$. So, for every integer $n\ge\pi'_0$, some such $p$ lies in $(n,1.01n]$, and hence in $(n,\mathsf rn]$ for every ratio in Table~\ref{tab:ratios}.
+
+\emph{The integers $n<\pi_0'$.} The program \texttt{check\_chain.py} computes the least prime factor of every integer up to $2050002$. From these it finds all primes $p\le2050000$ with $p+h\in\cP$, and those for which every prime factor $q$ of $p+h$ also satisfies $q^{10}>p$. For every ratio in Table~\ref{tab:ratios} and for both lists, it goes through every integer $n$ with $1\le n<\pi'_0$, and checks whether the next prime in the list is at most $\mathsf rn$. It uses exact rationals. So it finds all $n$ that fail. It then checks that the last $n$ that fail and the numbers of $n$ that fail are those in Table~\ref{tab:ratios}, and that the exceptional $n$ for the ratios $2$, $3/2$, $6/5$ and $11/10$ are those listed below. It also checks that the two lists, without and with the condition on the prime factors, give the same exceptional $n$ for every ratio. This proves Theorem~\ref{thm:short}.
+
+For $h=2$, the exceptional $n$ are the following:
+\begin{itemize}
+\item $\mathsf r=2$: none;
+\item $\mathsf r=3/2$: $1,3,7$;
+\item $\mathsf r=6/5$: $1$--$5$, $7$--$9$, $13$, $14$, $19$, $23$, $24$;
+\item $\mathsf r=11/10$: $1$--$9$, $11$, $13$--$15$, $17$, $19$, $20$, $23$--$26$, $31$--$33$, $37$, $41$, $42$, $47$, $48$, $53$, $59$, $60$, $71$--$75$, $89$--$91$, $113$--$115$.
+\end{itemize}
+For $h=-2$, they are:
+\begin{itemize}
+\item $\mathsf r=2$: $1,2$;
+\item $\mathsf r=3/2$: $1,2,3,7$;
+\item $\mathsf r=6/5$: $1$--$5$, $7$--$9$, $13$, $14$, $19$, $23$--$25$, $43$, $44$;
+\item $\mathsf r=11/10$: $1$--$9$, $11$, $13$--$15$, $17$, $19$, $20$, $23$--$28$, $31$--$33$, $37$, $43$--$48$, $53$, $79$, $80$, $113$--$119$.
+\end{itemize}
+The other lists are in \texttt{out/exceptions\_A.json}. For example, the last exception for $\mathsf r=1.01$ comes from a gap. For both shifts, $5581$ and $5639$ are consecutive primes of the kind in Theorem~\ref{thm:short}, and $1.01\cdot5583=5638.83<5639\le1.01\cdot5584=5639.84$.
+
+\emph{Corollary~\ref{cor:many}.} Let $n\ge\pi_0'$. By the case $\mathsf r=1.01$, some prime $p_1$ of this kind lies in $(n,1.01n]$. Since $p_1>n\ge\pi'_0$, some $p_2$ lies in $(p_1,1.01p_1]$, and so on. After $69$ steps, we have $69$ distinct primes in $(n,1.01^{69}n]$. The program checks in exact rationals that $1.01^{69}<2$, so these primes lie in $(n,2n]$. For $n<\pi'_0$ the program counts the primes in $(n,2n]$ directly; the table reaches far enough because $2\pi_0'<2050000$. It checks that the last $n$ with fewer than $69$ of them is $953$ for $h=2$ and $891$ for $h=-2$, and that there are exactly $68$ for these two values.\qed
+
+\subsection{Proof of Theorem~\ref{thm:double}}\label{sec:doubleproof}
+Let $h$ be even with $0<|h|\le100$, and let $g=|h|$. If $h=g$, put $\pi_i'=\pi_i^{(g)}$, and if $h=-g$, put $\pi_i'=\pi_i^{(g)}+g$. Then $\pi_i'$ and $\pi_i'+h$ are primes. In both cases, (\ref{eq:pairchain}) gives $\pi_{i+1}'\le2\pi_i'$. Let $P>e^{780}$ be the last entry. If $\pi_0'\le n<P$, then some $\pi_i'$ lies in $(n,2n]$, as in the proof of Theorem~\ref{thm:short}. If $n\ge P$, then Theorem~\ref{thm:shift}(ii) applies, because $n>e^{780}$ and $n>|h|$. It remains to consider the integers $n<\pi_0'$. The program \texttt{check\_pairs.py} computes the least prime factor of every integer up to $2^{21}+1200$. For each $h$, it uses this table to find all $n$ with $1\le n<\pi_0'$ for which $(n,2n]$ contains no prime $p$ with $p+h\in\cP$. It checks that $(h,n)=(-2,2)$ is the only case with $n\ge|h|$. It also checks that the shifts without any exception are the nine values in Theorem~\ref{thm:double}. Since all integers $n\ge\pi_0'$ are covered, this proves the theorem.\qed
+
+\section{Sums of distinct primes: proof of Theorem~\ref{thm:sums}}\label{sec:sums}
+
+The next lemma is a form of Richert's completeness criterion~\cite{Richert49}; see also Kl\o ve~\cite[Lemma~2.1 and Theorem~2.1]{Klove}. The statement and the proof are those of~\cite{YuA}.
+
+\begin{lemma}\label{lem:richert}
+Let $s_1<s_2<\cdots$ be an infinite sequence of positive integers. Suppose that for some $\mathsf a\ge0$ and some integer $m\ge1$:
+\begin{enumerate}
+\item[(i)] every integer in $(\mathsf a,\mathsf a+s_{m+1}]$ is a sum of distinct elements of $\{s_1,\dots,s_m\}$;
+\item[(ii)] $s_{i+1}\le2s_i$ for every $i\ge m+1$.
+\end{enumerate}
+Then every integer larger than $\mathsf a$ is a sum of distinct elements of the sequence.
+\end{lemma}
+
+\begin{proof}
+We show, by induction on $i\ge m$, that every integer in $(\mathsf a,\mathsf a+s_{i+1}]$ is a sum of distinct elements of $\{s_1,\dots,s_i\}$. For $i=m$ this is (i). Assume it for $i$, and let $t$ be an integer in $(\mathsf a,\mathsf a+s_{i+2}]$. If $t\le\mathsf a+s_{i+1}$, then the claim for $i$ applies to $t$. Otherwise, by (ii) for the index $i+1\ge m+1$,
+\[
+ \mathsf a<t-s_{i+1}\le\mathsf a+s_{i+2}-s_{i+1}\le\mathsf a+s_{i+1}.
+\]
+So $t-s_{i+1}$ is a sum of distinct elements of $\{s_1,\dots,s_i\}$. Adding $s_{i+1}$, which is not one of them, gives $t$. The sequence is infinite and consists of increasing integers, so $s_{i+1}\to\infty$. Hence every integer larger than $\mathsf a$ is reached.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sums}]
+\emph{Parts} (i) \emph{and} (iv). Let $h$ be even with $0<|h|\le100$, and let $s_1<s_2<\cdots$ be the primes $p$ with $p+h\in\cP$. By Theorem~\ref{thm:double}, there are infinitely many of them. Let $n_h$ be $1$ plus the largest $n\ge1$ for which $(n,2n]$ contains none of them, or $1$ if there is no such $n$. Section~\ref{sec:doubleproof} gives all these $n$, so $n_h$ is known. If $s_i\ge n_h$, then some $s_j$ lies in $(s_i,2s_i]$, so $s_{i+1}\le2s_i$.
+
+The program \texttt{check\_pairs.py} looks for an integer $m\ge1$ with $s_{m+1}\ge n_h$, and for an integer $\mathsf a\ge0$, such that every integer in $(\mathsf a,\mathsf a+s_{m+1}]$ is a sum of distinct elements of $\{s_1,\dots,s_m\}$. It stores the set of all subset sums as a set of integers. It finds such numbers for each of the $100$ shifts. The output lists $m$ and $\mathsf a$, called $k$ and $A$ there. By Lemma~\ref{lem:richert}, every integer larger than $\mathsf a$ is a sum of distinct elements of the sequence. A sum that is at most $\mathsf a$ uses only elements that are at most $\mathsf a$. The program computes all subset sums of these elements, and so it finds all positive integers that are not sums of distinct elements. This proves (iv). For $h=-2$, the program checks that these are the twelve integers in (i). For $h=2$, it checks that they are $1$, $4$ and $6$, as in Theorem~3 of~\cite{YuA}.
+
+\emph{Part} (ii). The program \texttt{check\_sums.py} checks that every positive integer $n\le280000$ except $1$, $4$ and $6$ is a sum of at most three distinct Chen primes. Now let $n\ge70000$, and put $m=\lfloor100(n-7)/101\rfloor$. Then $m\ge5584$. Theorem~\ref{thm:short} gives a Chen prime $p$ with $m<p\le1.01m\le n-7$. So the integer $r_n=n-p$ is at least $7$. Since $p\ge m+1>100(n-7)/101$,
+\[
+ r_n<n-\frac{100(n-7)}{101}=\frac{n+700}{101}\le\frac n{100},
+\]
+where the last step uses $n\ge70000$. In particular, $r_n<p$. Any representation of $r_n$ as a sum of distinct Chen primes uses only primes that are at most $r_n$, so $p$ is not one of them. So if $r_n$ is a sum of at most $i$ distinct Chen primes, then $n$ is a sum of at most $i+1$. By induction on $j\ge0$, every integer $n$ with $7\le n<70000\cdot100^j$ is a sum of at most $3+j$ distinct Chen primes. The finite check gives the case $j=0$. If $n\ge70000$, then $7\le r_n<n/100$, which gives the induction step. Let $n>280000$, and let $j$ be the least integer with $n<70000\cdot100^j$. Then $j\ge1$, and $j\le1+\log(n/70000)/\log100$. So $n$ is a sum of at most
+\[
+ 3+j\le4+\frac{\log(n/70000)}{\log100}<2+\frac{\log n}{\log100}
+\]
+distinct Chen primes. The last inequality holds because $70000>100^2$. This proves (ii).
+
+\emph{Part} (iii). The argument is the same, with $28$ in place of $7$. All integers listed in (i) are smaller than $28$. The program \texttt{check\_sums.py} checks that every positive integer $n\le280000$ that is not listed in (i) is a sum of at most four distinct primes $p$ with $p-2\in\cP$. Let $n\ge280000$, and put $m=\lfloor100(n-28)/101\rfloor\ge5584$. Theorem~\ref{thm:short} gives such a prime $p$ with $m<p\le1.01m\le n-28$. With $r_n=n-p$ we get
+\[
+ 28\le r_n<n-\frac{100(n-28)}{101}=\frac{n+2800}{101}\le\frac n{100}<p .
+\]
+Hence, for every $j\ge0$, every integer $n$ with $28\le n<280000\cdot100^j$ is a sum of at most $4+j$ of these primes. If $n>280000$, then we may take $j\le1+\log(n/280000)/\log100$. This gives at most $5+\log(n/280000)/\log100<3+\log n/\log100$ primes, because $280000>100^2$.
+\end{proof}
+
+\section{Verification}\label{sec:verification}
+
+\subsection{What is proved, certified, cited and tested}\label{sec:status}
+We distinguish four kinds of steps.
+\begin{itemize}
+\item \emph{Proved:} the argument is written out in this paper.
+\item \emph{Cited:} the theorems of Section~\ref{sec:inputs} come from published papers or preprints and from two books. They are used in the stated ranges, which are checked in the text or by the certificate. Their statements are those of~\cite{YuA}. For~\cite{YuA}, Lemmas~\ref{lem:LN}, \ref{lem:BS3} and~\ref{lem:BS5} were compared with the arXiv versions of~\cite{LN} and~\cite{BS}. We did not check whether the corresponding lemmas in~\cite{BSj} are the same. For~\cite{YuA}, the other inputs were not compared with their original sources. For this paper, we did not read any of the originals again. GPT-6 Pro compared the bounds of~\cite{LN} and the lemmas of~\cite{BS}, in the cases used here, with the originals (Section~\ref{sec:reviews}).
+\item \emph{Certified:} these are finite computations in outward-rounded Arb ball arithmetic ($160$ bits), or in exact integer or rational arithmetic. Every inequality used in the proof is an assertion, or it follows at once from the printed enclosures and the assertions. The quoted decimals are read from the printed Arb balls. An assertion about balls holds only if it holds for all points of the balls.
+\item \emph{Numerical:} these are tests in ordinary floating-point or multiprecision arithmetic without outward rounding. The proof does not use them.
+\end{itemize}
+Table~\ref{tab:status} gives the status of each step, and Table~\ref{tab:certificate} maps each numerical claim to its check. In the certificate script, $Z_0$, $Z_1$, $Z_*$ and $\cT_\lambda(1)$ are \texttt{B[0]}, \texttt{B[1]}, \texttt{BSTAR} and \texttt{F1}. The numbers $\mu_0$, $\mu_+$, $A_+$, $V_+$, $\Omega_+$, $\lambda_+$ and $2\lambda_+$ are \texttt{mu}, \texttt{xi}, \texttt{A0}, \texttt{V}, \texttt{Om}, \texttt{l1} and \texttt{width}. The numbers $c_0$, $c_1$, $C_1$, $\cH(1)$, $\cH'(1)$, $b^{-3}$ and $t_*$ are \texttt{RATIO}, \texttt{NU}, \texttt{kappa1}, \texttt{H1}, \texttt{dH1}, \texttt{C2} and \texttt{te}. All results are conditional on GRH for Dirichlet $L$-functions, including RH for $\zeta$. No proof of GRH is used here.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.40\textwidth}>{\raggedright\arraybackslash}p{.55\textwidth}@{}}
+\toprule
+Step & Status\\
+\midrule
+Section~\ref{sec:inputs} & cited; the ranges are checked by the script or in the text\\
+Section~\ref{sec:weight} & proved; constants certified\\
+Lemmas~\ref{lem:heights} and~\ref{lem:explicit} & proved from the cited local formula and zero count\\
+Lemma~\ref{lem:zerosum}, (\ref{eq:Zbounds}) and (\ref{eq:zerobound}) & proved; constants certified; the formula tested against zeros\\
+Lemma~\ref{lem:progression} & proved; tested numerically for eight shifts\\
+Lemmas~\ref{lem:massrec}--\ref{lem:onestep} & proved; pointwise bound and support tested on examples with deleted primes\\
+Lemma~\ref{lem:head} & proved; the finite checks for the $16$ heads are certified\\
+Proposition~\ref{prop:comparison} & proved; tested numerically with deleted primes\\
+Lemma~\ref{lem:hyp} & proved; primes below $10^8$ certified\\
+Lemma~\ref{lem:chen} and (\ref{eq:transfer}) & proved; tested on examples\\
+Sections~\ref{sec:ordmain}--\ref{sec:smooth} & proved; $O$, $d_1$ and $d_2$ certified\\
+Lemma~\ref{lem:majorant} & proved; the constants (\ref{eq:plus}) certified; part (i) and the constants tested numerically\\
+Sections~\ref{sec:reduction} and~\ref{sec:swmain}, Lemmas~\ref{lem:H} and~\ref{lem:Hmax} & proved; $\cH(1)$ and $\cH'(1)$ certified\\
+Section~\ref{sec:characters}, Proposition~\ref{prop:remainder} & proved, with Lemmas~\ref{lem:LN}--\ref{lem:LS} cited; norms and constants certified\\
+Lemma~\ref{lem:tail}, Theorem~\ref{thm:window} & proved from GRH and the cited inputs; numerical conditions and final signs certified\\
+Theorem~\ref{thm:shift} & proved from Theorem~\ref{thm:window}\\
+Lemma~\ref{lem:bls} and the $51$ chains & lemma proved; chains certified in exact arithmetic\\
+Theorem~\ref{thm:short}, Corollary~\ref{cor:many}, Theorem~\ref{thm:double} & proved from Theorem~\ref{thm:window} or~\ref{thm:shift} and the chains; finite parts certified\\
+Theorem~\ref{thm:sums} & proved from Theorems~\ref{thm:short} and~\ref{thm:double}; finite parts certified\\
+GRH & assumed\\
+\bottomrule
+\end{tabular}
+\caption{Status of each step. The cited and certified inputs of an earlier step are not repeated in later rows.}
+\label{tab:status}
+\end{table}
+
+\begin{table}[p]
+\centering\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.33\textwidth}>{\raggedright\arraybackslash}p{.17\textwidth}>{\raggedright\arraybackslash}p{.45\textwidth}@{}}
+\toprule
+Claim & Function & Check (the label is in quotation marks if the script prints one)\\
+\midrule
+(P1), with $a+3b=1$ in exact fractions & \texttt{fixed} & assertions; ``a > 1/12\ldots'', ``b > 1/4\ldots'', ``3b < 1 - 1.5/L''\\
+(P2) & \texttt{fixed} & ``log H\_i > log 10\textasciicircum9'', ``log H\_i < L/2'', three times each\\
+(P3) & \texttt{fixed} & assertions\\
+(P4) & \texttt{fixed} & ``e(log z) < eps'', ``1/z < eps'', ``log z > log 10\textasciicircum8'', ``primes >= z dividing h''\\
+$c_0x<N$ & \texttt{fixed} & ``|h| <= X = 1.01 x < N''\\
+$\qp(y/2)<0.64$, $\log(y/2)>\log(4\cdot10^{18})$ & \texttt{fixed}, \texttt{q\_grh} & ``q\_G\_plus(y/2) < 0.64'', ``log(y/2) > log(4e18)''\\
+$\mu_0>0.0049875$, and the formula (\ref{eq:mass}) & \texttt{weight\_\allowbreak constants} & ``mu''; assertion with a direct integral of the tent\\
+$\lambda<\log2$ & \texttt{weight\_\allowbreak constants} & ``lam < log 2: \ldots''\\
+(\ref{eq:Zbounds}) & \texttt{weight\_\allowbreak constants} & ``B\_0 (upper bound) < B*'', ``B\_1 (upper bound) < B*'', ``B\_0+2F(1) < log 3 + B*: \ldots''\\
+(\ref{eq:pluscert}) & \texttt{weight\_\allowbreak constants} & ``xi \ldots'', ``sup of the majorant'', ``A\_0'', ``sup n V(n) / x'', ``1/lam' > 1/2: \ldots''\\
+Lemma~\ref{lem:majorant}(iv) & \texttt{weight\_\allowbreak constants} & ``the support lies below N'', ``log(N/n) on the support''\\
+Lemma~\ref{lem:head}, Table~\ref{tab:heads}, $X_0>\beta$ & \texttt{check\_head} & assertions in exact rationals and balls; one printed line for each head; ``all 16 heads \ldots''\\
+(\ref{eq:VC}), first part & \texttt{fixed} & ``lower Mertens bound at z'', ``upper Mertens bound at z''\\
+$(1-\epsilon)C_*>u_0$ & \texttt{check\_primes} & ``u0 < (1-eps) C\_*''\\
+$u_0/\cV(p)>k\log p$ for $13\le p<10^8$ & \texttt{check\_primes} & one assertion for each prime; the count $5{,}761{,}454$ is asserted\\
+(\ref{eq:tailratio}) at $10^8$ & \texttt{check\_primes} & ``k < tail ratio at 10\textasciicircum8''\\
+$O$, $\cH(1)$, $\cH'(1)$, (\ref{eq:delay}) & \texttt{delay}, \texttt{triple}, \texttt{fixed} & printed enclosures \texttt{O}, \texttt{H1}, \texttt{dH1}; used in \texttt{budget}\\
+$O-\EP>0$ & \texttt{fixed} & ``limit O - \ldots''\\
+Table of $D_j$, and the constants $0.001$, $0.26$, $0.108$ & \texttt{density\_table} & assertions; the table is rounded up\\
+$d_1$, $d_2$ & \texttt{fixed} & printed enclosures \texttt{d1}, \texttt{d2}; used in \texttt{budget}\\
+$\log((1-a-b)/b)<1$ (Lemma~\ref{lem:H}) & \texttt{fixed} & ``log((1-a-b)/b) < 1 \ldots''\\
+Lemma~\ref{lem:Hmax} & \texttt{fixed} & ``H'(w) > 0 for \ldots''\\
+Proposition~\ref{prop:remainder}(i): last part & \texttt{fixed} & ``one block: \ldots''\\
+Proposition~\ref{prop:remainder}(iv) & \texttt{fixed} & ``R\_j >= 7'', ``R\_j <= sqrt(y/2) at L=780'', ``R\_j <= sqrt(y/2), slope in L''\\
+Proposition~\ref{prop:remainder}(v), (vi) & \texttt{fixed} & ``deleted prime: \ldots'', ``kappa\_1''\\
+Norms (\ref{eq:norms}) of the $48$ blocks & \texttt{pair\_mass}, \texttt{fixed} & enclosures at $L=780$, with end points in exact fractions, positivity asserted; printed sum of the $\nA_j\nB_j$: \texttt{sumAB}\\
+Conditions in Lemma~\ref{lem:tail} & \texttt{fixed} & the labels from ``beta/k < B*'' to ``prime powers: degree 3''\\
+Terms in Table~\ref{tab:errors} & \texttt{budget}, \texttt{main} & printed values\\
+$K(L_0)>0.0208$ & \texttt{main} & ``K at log X = 780''\\
+The constant $0.000077$ & \texttt{main} & ``count constant, \ldots''\\
+\midrule
+(C1), (C2), (\ref{eq:mainchain}); Theorem~\ref{thm:short} and Corollary~\ref{cor:many} for $n<\pi_0'$ & \texttt{check\_chain.py} & all tested except $\pi_0$ and the entry count (printed); stops on failure\\
+(C1), (C2), (\ref{eq:pairchain}); Theorem~\ref{thm:double} for $n<\pi_0'$; Theorem~\ref{thm:sums}(i), (iv) & \texttt{check\_pairs.py} & all tested except chain lengths (total printed); stops on failure\\
+Theorem~\ref{thm:sums}(ii), (iii) for $n\le280000$ & \texttt{check\_sums.py} & both results tested; stops on failure\\
+\bottomrule
+\end{tabular}
+\caption{Numerical claims and their checks. Except in the last three rows, the functions are in the file \texttt{ext\_certificate.py}.}
+\label{tab:certificate}
+\end{table}
+
+\subsection{The ancillary files}\label{sec:anc}
+The directory \texttt{anc/} contains the programs, the chains, their recorded outputs, a short \texttt{README.md} and the file \texttt{SHA256SUMS}. The script \texttt{run\_all.sh} first refuses a Python that skips assertions or does not have python-flint~0.9.0. It then compares the source files and the chains with their checksums. It then runs the following six programs, one after the other. It stops with nonzero status as soon as one fails.
+\begin{itemize}
+\item \texttt{ext\_certificate.py} (certified) is the certificate for Theorem~\ref{thm:window}. It is adapted from the certificate of~\cite{YuA}. Through that program, parts of it come from the half-line scripts of~\cite{Yu}: the head recursion, the prime enumeration, the table for smooth numbers, the delay integrals and the triple integral. The program calculates every constant again.
+\item \texttt{ext\_independent\_check.py} (numerical) is a second calculation that imports nothing from the first. It is adapted from the corresponding program of~\cite{YuA}.
+ \begin{itemize}
+ \item It computes $F$ and $f$ from Taylor series of the delay equations, $O$ from direct quadrature of $F$ and $f$, $\cH(1)$ by nested quadrature, and $\cH'(1)$ by a one-sided difference.
+ \item $Z_0$ and $Z_1$ come from the integral (\ref{eq:Z1}) with its tail. It has its own table for smooth numbers, its own block integrals and its own prime sieve.
+ \item For $151$ values of $h/x$ from $-c_0/2$ to $c_0$, it checks $\Wp(n)\ge W(n-h)$ at $99$ points each. It also computes the mass, the amplitude, the supremum and the support of $\Wp$ directly, and compares them with the bounds. The supremum and the maximum of $n\,\Wp(n)$ are taken over sample points.
+ \end{itemize}
+ At $\log X=780$, $800$, $1000$ and $2000$, its values of $K(L)$ agree with those of the certificate within $10^{-12}$. It finds $Z_0=3.886960307$ and $Z_1=3.889447889$. Both programs use the same formulas for the error terms. So this checks the computations, not the derivations.
+\item \texttt{ext\_tests.py} (numerical) tests individual lemmas; see Section~\ref{sec:tests}.
+\item \texttt{chain/check\_chain.py} (certified) checks the main chain and the finite parts of Theorem~\ref{thm:short} and Corollary~\ref{cor:many}. It writes all exceptional $n$ to the file \texttt{out/\allowbreak exceptions\_A.json}.
+\item \texttt{chain/check\_pairs.py} (certified) checks the $50$ other chains and the finite parts of Theorems~\ref{thm:double} and~\ref{thm:sums}(i), (iv). It writes the exceptions for all $100$ shifts to the file \texttt{out/\allowbreak exceptions\_C.json}.
+\item \texttt{chain/check\_sums.py} (certified) checks the finite parts of Theorem~\ref{thm:sums}(ii) and (iii).
+\end{itemize}
+The last three programs need only the standard library and the module \texttt{chain/proving.py}. They stop with an error if any condition or stated value fails, whether or not assertions are enabled. The directory also contains the search programs \texttt{make\_chain.py}, \texttt{make\_pairs.py} and \texttt{merge.py}. The proof does not use them, and \texttt{run\_all.sh} does not run them. They also need numba~0.68.1. A full run takes about $8$ minutes on a desktop computer. The recorded outputs were made with Python~3.12.15, python-flint~0.9.0, mpmath~1.3.0, numpy~2.5.5 and scipy~1.18.1 on macOS (arm64).
+
+\subsection{Numerical tests}\label{sec:tests}
+The tests in \texttt{ext\_tests.py} are examples. The general statements are proved in the text. Parts of this program are adapted from the test program of~\cite{YuA}.
+\begin{itemize}
+\item \emph{The sieve polynomials} of Section~\ref{sec:recursion}, for six sets of deleted primes (one of them empty), by brute force over all divisibility patterns: Lemmas~\ref{lem:pointwise} and~\ref{lem:support}.
+\item \emph{Proposition~\ref{prop:comparison}} for the cutoffs $300$ and $1000$, with $28$ choices of deleted primes in total. For each cutoff, no prime is deleted in one case and exactly $3$, $5$, $7$ and $11$ are deleted in two cases. In the other eleven cases the deleted primes are random. For $\Lam$ we take the least admissible number (\ref{eq:leastLam}), up to rounding. It is $5.75811$ for $300$ and $6.93361$ for $1000$, slightly larger than the logarithms of the cutoffs. So the hypothesis (\ref{eq:hyp}) holds, and one of its inequalities is an equality. In all $2240$ cases with $T/\Lam\le3.99$, (\ref{eq:comparison}) holds, with a slack of at least $0.0152$.
+\item \emph{Lemma~\ref{lem:chen} and} (\ref{eq:transfer}), for the ratios $1.01$ and $1.3$, $x$ up to $60000.5$, and shifts up to the ends of the range (\ref{eq:hrange}). The test covers $61{,}393$ pairs of a prime $p$ and a choice of parameters with $J_z(p+h)=1$. There is no violation. In $44{,}213$ cases, (\ref{eq:chen}) is an equality.
+\item \emph{Lemma~\ref{lem:progression}} for eight shifts $h$, positive and negative and up to four odd prime factors, all odd squarefree $d$ with $3\le d<300$ and $\gcd(d,h)=1$, and three values of $x$ up to $2\cdot10^7+\frac12$, with $H=d$. The largest ratio of error to bound is $0.0164$.
+\item \emph{Lemma~\ref{lem:zerosum}} for $2\lambda=\log1.01$, $0.1$ and $0.5$, against the first $4000$ zeros of $\zeta$ above the real axis and their conjugates, and against zeros for four characters (modulo $3$, $5$, $7$ and $13$). The difference is at most $4.8\cdot10^{-5}$ for $\zeta$ and $1.3\cdot10^{-3}$ for the characters. The sum over the zeros beyond the last one used is estimated from their mean density. For the shortest tent, this part is a large share of the total, mainly for the characters. So the test is weaker there.
+\end{itemize}
+
+\subsection{Reviews}\label{sec:reviews}
+Two AI-assisted reviews checked written notes with the statements and proofs on which this paper is based, and the programs. One was by a separate Claude agent (Anthropic), and the other by GPT-6 Pro (OpenAI). Claude was also used to write the notes, so its review may share their blind spots. Both found all the theorems valid under GRH, on the basis of the cited theorems. They found no error that affects the theorems. Claude's review noted that two lemmas (now Lemmas~\ref{lem:explicit} and~\ref{lem:progression}) lacked the condition $x\ge2$, which holds wherever they are used. Claude's review had seven minor points. GPT-6 Pro's review had one point of medium importance, on how the results are placed in the literature, and two minor ones. We checked all these points and revised the paper and the programs accordingly. In one place, our wording follows the first paper instead of the text that GPT-6 Pro suggested, because of the footnote in~\cite{GT} on Iwaniec's result (Section~\ref{sec:related}).
+
+\emph{The review by Claude.} The reviewer went through the proofs and derived the steps again; its report did not mention Lemma~\ref{lem:heights}. It wrote its own Arb program for the constants. Its values $K=0.0210921474\ldots$ at $\log X=780$, $0.0347599704\ldots$ at $800$ and $0.0614961279\ldots$ at $1000$, and the limit $0.0619970931\ldots$, agree with ours. This was not a blind calculation, because the reviewer had seen the stated values of $K$ before it wrote the program. It used the error formulas and the smooth-number recursion from the notes after checking them, so these are not independent. Its checker of the chains accepted all $77{,}386$ pairs of the main chain and all $55{,}400$ pairs of the other chains. It wrote this checker before reading \texttt{proving.py} or the three checkers, but after reading the notes (with their description of the chains and the name of the primality test), the scripts that run the programs, and samples of the chain data. It also calculated the lists of exceptions again, for all ratios and shifts and for the sums, and they agree with ours. The program for these lists was written after the reviewer had read our checkers, but it shares no code with them. The reviewer also ran our programs. All passed, and all eight files that it regenerated were byte-identical. Its floating-point tests of the sieve with deleted primes and of Lemma~\ref{lem:majorant} found no violation. It had also seen lines of internal notes that summarize the reviews of~\cite{YuA}. One line noted the missing condition on $x$ there, so that point was not independent. Two commands scanned files of earlier reviews, but displayed only their sizes. The reviewer did not check the searches, all of the second calculation, or unused parts of~\cite{YuA}. It took the cited theorems as stated and did not compare them with the original sources. It did not check the literature or the credits.
+
+\emph{The review by GPT-6 Pro.} It checked the proofs of all the theorems. This included the two signs of the shift, the deleted primes with all $16$ heads (with exact fractions and $180$-bit Arb), the majorant, the remainders, the increase of $K(L)$, and the deductions. It checked the bounds of~\cite{LN} and the lemmas of~\cite{BS} against the originals for the cases used here. Its own checker, written in C++ with GMP and without our code, proved the primality of both numbers in all $132{,}786$ pairs, which needed $265{,}572$ primality certificates. It also checked all ratios and the points where the chains meet Theorem~\ref{thm:window}. Its lists of exceptions and its thresholds for Theorems~\ref{thm:short}, \ref{thm:double} and~\ref{thm:sums} and Corollary~\ref{cor:many} agree with ours. Its values $K=0.02109214743299$ at $\log X=780$, $0.03475997040414$ at $800$ and $0.06149612797083$ at $1000$ agree with the certificate to the accuracy of its calculation. They are numerical, without interval arithmetic, so they are not a second certificate. It also ran our programs. All passed, and the outputs agreed with the recorded ones, except for one printed value of the numerical second calculation, which differed by about $1.12\times10^{-13}$. It did not check the search programs, the exploratory computations, the estimates for the tails in the tests against zeros, or the parts of~\cite{YuA} that were not used. Section~\ref{sec:reading} describes its reading of the literature.
+
+After these reviews, we wrote the present text. We also changed the programs: there are more assertions, including all those that Claude's review requested. The test of Proposition~\ref{prop:comparison} now uses the least admissible final coordinate, and the certificate prints the data in Table~\ref{tab:heads}. Labels, comments and file locations also changed. The two initial reviews preceded these revisions. Both reviewers then checked the complete text and the revised programs, without repeating their full audits. Claude's reviewer checked them against the notes and~\cite{YuA}. It recalculated Table~\ref{tab:heads}, reproduced all eight recorded outputs byte for byte, and confirmed that the 51 chain files were unchanged. It found no error in the theorems or their proofs, one point of medium importance (an inaccurate description of the reviews in this section) and nine minor points. GPT-6 Pro compared the text with the reviewed notes, with the reused parts of~\cite{YuA} and with its earlier reading of the literature, without a new literature search. All six checking programs passed (its runner was interrupted by the service, and it ran the last four stages separately); seven of the eight outputs were byte-identical, and the eighth differed only in the printed value of the numerical second calculation mentioned above. It found five minor points and none of high or medium importance. We made the changes that both checks asked for, and both reviewers then checked these changes. Finally, we ran all the programs in their present form. The reviews are not formal verification. There has been no human peer review, and no part of the proof has been formalized in Lean.
+
+\subsection*{AI statement}
+This work used Anthropic's Claude and OpenAI's ChatGPT (GPT-6 Pro). Claude was used to find and draft the proofs, to write the programs and the text, and to review the notes, the programs and the complete text. GPT-6 Pro was used for the second review and a final check of the text; the second review included the reading of the literature described in Section~\ref{sec:reading}. This work builds on~\cite{YuA}, for which both were used, and large parts of the text of~\cite{YuA} are reused here. The numerical certificates are the ancillary programs described above. Parts of them are adapted from programs of~\cite{YuA} and, through these, from programs of~\cite{Yu}. OpenAI's Codex was also used to write programs for~\cite{Yu}. It was not used directly for the present paper. Both earlier papers contain their own AI statements.
+
+\begin{thebibliography}{99}
+
+\bibitem{Alp} L.~Alp\"oge (with Claude), untitled remark announcing a Lean proof of the Riemann hypothesis and of the generalized Riemann hypothesis, 20 November 2026, \url{https://alpo.ge/remark.pdf}. Date from the PDF metadata; author from the READMEs of~\cite{Sernau,Community}.
+
+\bibitem{BJS} M.~Bordignon, D.~R.~Johnston and V.~Starichkova, \emph{An explicit version of Chen's theorem and the linear sieve}, arXiv:2207.09452v6 (2025).
+
+\bibitem{BS} M.~Bordignon and V.~Starichkova, \emph{An explicit version of Chen's theorem assuming the Generalized Riemann Hypothesis}, arXiv:2211.08844v1 (2022). Results are numbered as in this version.
+
+\bibitem{BSj} M.~Bordignon and V.~Starichkova, \emph{An explicit version of Chen's theorem assuming the Generalized Riemann Hypothesis}, Ramanujan J.\ \textbf{64} (2024), no.~4, 1213--1242, doi:10.1007/s11139-024-00866-x. Published version; we cite~\cite{BS} for the numbers of the lemmas.
+
+\bibitem{Brady} Z.~E.~Brady, \emph{Sieves and iteration rules}, PhD thesis, Stanford University, 2017.
+
+\bibitem{BLS} J.~Brillhart, D.~H.~Lehmer and J.~L.~Selfridge, \emph{New primality criteria and factorizations of $2^m\pm1$}, Math.\ Comp.\ \textbf{29} (1975), 620--647.
+
+\bibitem{Cai} Y.~Cai, \emph{A remark on Chen's theorem}, Acta Arith.\ \textbf{102} (2002), 339--352, doi:10.4064/aa102-4-5.
+
+\bibitem{CL} Y.~Cai and M.~Lu, \emph{Chen's theorem in short intervals}, Acta Arith.\ \textbf{91} (1999), 311--323, doi:10.4064/aa-91-4-311-323.
+
+\bibitem{Cassels} J.~W.~S.~Cassels, \emph{On the representation of integers as the sums of distinct summands taken from a fixed set}, Acta Sci.\ Math.\ (Szeged) \textbf{21} (1960), 111--124.
+
+\bibitem{BinChen} B.~Chen, \emph{Small gaps between almost-twin primes}, arXiv:2402.00748v2 (2025), preprint.
+
+\bibitem{Chen} J.~R.~Chen, \emph{On the representation of a larger even integer as the sum of a prime and the product of at most two primes}, Sci.\ Sinica \textbf{16} (1973), 157--176.
+
+
+\bibitem{EP} A.-M.~Ernvall-Hyt\"onen and N.~Paloj\"arvi, \emph{Explicit bound for the number of primes in arithmetic progressions assuming the Generalized Riemann Hypothesis}, Math.\ Comp.\ \textbf{91} (2022), 1317--1365.
+
+\bibitem{Folkman} J.~Folkman, \emph{On the representation of integers as sums of distinct terms from a fixed sequence}, Canad.\ J.\ Math.\ \textbf{18} (1966), 643--655, doi:10.4153/CJM-1966-065-2.
+
+\bibitem{FI} J.~Friedlander and H.~Iwaniec, \emph{Opera de Cribro}, AMS Colloquium Publications \textbf{57}, 2010.
+
+\bibitem{GT} B.~Green and T.~Tao, \emph{Restriction theory of the Selberg sieve, with applications}, J.\ Th\'eor.\ Nombres Bordeaux \textbf{18} (2006), no.~1, 147--182, doi:10.5802/jtnb.538; arXiv:math/0405581. Results are cited as in the arXiv version.
+
+\bibitem{GTe} L.~Grimmelt and J.~Ter\"av\"ainen, \emph{The exceptional set in Goldbach's problem with two Chen primes}, arXiv:2508.16400v2 (2026), preprint.
+
+\bibitem{Halberstam} H.~Halberstam, \emph{A proof of Chen's theorem}, Ast\'erisque \textbf{24--25} (1975), 281--293.
+
+\bibitem{Hildebrand} A.~Hildebrand, \emph{On the number of positive integers $\le x$ and free of prime factors $>y$}, J.\ Number Theory \textbf{22} (1986), no.~3, 289--307, doi:10.1016/0022-314X(86)90013-2.
+
+\bibitem{IK} H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory}, AMS Colloquium Publications \textbf{53}, 2004.
+
+\bibitem{ILR} H.~Iwaniec, J.~van de Lune and H.~J.~J.~te Riele, \emph{The limits of Buchstab's iteration sieve}, Indag.\ Math.\ (Proc.) \textbf{83} (1980), no.~4, 409--417, doi:10.1016/1385-7258(80)90041-4.
+
+\bibitem{Kan56} Jiahai Kan, \emph{Lower and upper bounds for the number of solutions of $p+h=P_r$}, Acta Arith.\ \textbf{56} (1990), 237--248, doi:10.4064/aa-56-3-237-248.
+
+\bibitem{Kan203} Jiahai Kan, \emph{On the number of solutions of $p+h=P_r$}, Math.\ Z.\ \textbf{203} (1990), no.~1, 37--42, doi:10.1007/BF02570721. Not obtained; see Section~\ref{sec:reading}.
+
+\bibitem{Klove} T.~Kl\o ve, \emph{Sums of distinct elements from a fixed set}, Math.\ Comp.\ \textbf{29} (1975), 1144--1149.
+
+\bibitem{Community} Lean community, \emph{riemann-hypothesis}, GitHub repository \url{https://github.com/leanprover-community/riemann-hypothesis}, commit \texttt{9ddcda64e7f405eff4b09da041e7e8f4585011a8} (2026).
+
+\bibitem{LN} E.~S.~Lee and P.~Nosal, \emph{Sharper bounds for the error in the prime number theorem assuming the Riemann Hypothesis}, arXiv:2312.05628v4.
+
+\bibitem{Lewulis} P.~Lewulis, \emph{Chen primes in arithmetic progressions}, Acta Arith.\ \textbf{182} (2018), no.~4, 301--310, doi:10.4064/aa8417-1-2017.
+
+\bibitem{LiLiu} J.~Li and J.~Liu, \emph{Theorem $(1+1.9)$ on the Goldbach conjecture}, arXiv:2606.05224v2 (2026), preprint.
+
+\bibitem{RLi} R.~Li, \emph{On Chen's theorem, Goldbach's conjecture and almost prime twins II}, Math.\ Reports \textbf{28(78)} (2026), 39--61, doi:10.59277/mrar.2026.28.78.1.2.39; arXiv:2405.05727.
+
+\bibitem{RLiIII} R.~Li, \emph{On Chen's theorem, Goldbach's conjecture and almost prime twins III}, preprint (2025), doi:10.33774/coe-2025-5kl50.
+
+\bibitem{LS} N.~Z.~Li and Z.~Shen (Our Proof Project), \emph{The global $1+2$ Goldbach conjecture}, 2026, file \texttt{Global\_1\_2.pdf} in the repository \url{https://github.com/Our-Proof/The-global-1-plus-2-Goldbach-conjecture}, commit \texttt{d5de7d8279fa276736c7}\allowbreak\texttt{413eae9557bd59670378}. All section, equation and page references are to this file.
+
+\bibitem{LSB} N.~Z.~Li and Z.~Shen, \emph{Section 4: analytic bounds for the computer-assisted sieve}, files \texttt{analytic-bounds.tex} and \texttt{analytic-bounds.pdf} in the folder \texttt{section-4/} of the repository of~\cite{LS}, at the same commit.
+
+\bibitem{LSZ} N.~Z.~Li and Z.~Shen (Our Proof Project), \emph{The global $1+2$ Goldbach conjecture}, Zenodo record 24603388, 27 November 2026, doi:10.5281/zenodo.24603388. Its PDF is not byte-identical to the file in~\cite{LS}.
+
+\bibitem{LiebLoss} E.~H.~Lieb and M.~Loss, \emph{Analysis}, 2nd ed., Grad.\ Stud.\ Math.\ \textbf{14}, Amer.\ Math.\ Soc., 2001.
+
+\bibitem{MS} K.~Matom\"aki and X.~Shao, \emph{Vinogradov's three primes theorem with almost twin primes}, Compositio Math.\ \textbf{153} (2017), 1220--1256, doi:10.1112/S0010437X17007072; arXiv:1512.03213.
+
+\bibitem{OEISa} P.~Muljadi, sequence A109611 (Chen primes), 2005, in \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org/A109611}.
+
+\bibitem{Ratliff} M.~Ratliff, \emph{Rough Chen pairs with exponent $0.300816$}, Zenodo, 22 November 2026, doi:10.5281/zenodo.24441524, not refereed.
+
+\bibitem{Richert49} H.-E.~Richert, \emph{\"Uber Zerlegungen in paarweise verschiedene Zahlen}, Norsk Mat.\ Tidsskr.\ \textbf{31} (1949), 120--122.
+
+\bibitem{Richert50} H.-E.~Richert, \emph{\"Uber Zerf\"allungen in ungleiche Primzahlen}, Math.\ Z.\ \textbf{52} (1950), 342--343.
+
+\bibitem{Ross} P.~M.~Ross, \emph{A short intervals result in additive prime number theory}, J.\ London Math.\ Soc.\ (2) \textbf{17} (1978), 219--227, doi:10.1112/jlms/s2-17.2.219.
+
+\bibitem{Sernau} L.~Sernau, \emph{grh-lean: GRH for Dirichlet $L$-functions, in Lean 4}, GitHub repository \url{https://github.com/lsernau/grh-lean}, commit \texttt{72fead102f663d5c7a407964a13dc0cf9d977207} (2026).
+
+\bibitem{Wu} J.~Wu, \emph{Chen's double sieve, Goldbach's conjecture and the twin prime problem}, Acta Arith.\ \textbf{114} (2004), no.~3, 215--273; arXiv:0705.1652. Results are cited as in the arXiv version.
+
+\bibitem{Yu} Y.~Yu, \emph{Chen's theorem for every even $N\ge4$ via a deterministic recursion on integer moduli}, Zenodo, version~1.1 (2026), \href{https://doi.org/10.5281/zenodo.24650028}{doi:10.5281/zenodo.24650028} (all versions: \href{https://doi.org/10.5281/zenodo.24649898}{doi:10.5281/zenodo.24649898}).
+
+\bibitem{YuA} Y.~Yu, \emph{A Bertrand postulate for Chen primes under GRH}, Zenodo, version~1.0 (2026), \href{https://doi.org/10.5281/zenodo.24653112}{doi:10.5281/zenodo.24653112}, \url{https://github.com/yy5652-hash/chen-primes-grh}.
+
+\bibitem{OEISb} R.~Zumkeller, sequence A112022 (number of partitions of $n$ into distinct Chen primes), 2005, in \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org/A112022}.
+
+\end{thebibliography}
+
+\end{document}

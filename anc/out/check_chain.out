@@ -1,0 +1,34 @@
+chain: 77386 proved twin prime pairs, the first is (1009991, 1009993), the last p has 1131 bits (>= 2^1130 > e^780); every ratio is <= 1.01
+primes p with p+2 a prime or a product of two primes: [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37] ...
+  (n, 2n] contains no such p: n in []
+  (n, 3/2n] contains no such p: n in [1, 3, 7]
+  (n, 6/5n] contains no such p: n in [1, 2, 3, 4, 5, 7, 8, 9, 13, 14, 19, 23, 24]
+  (n, 11/10n] contains no such p: n in [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 13, 14, 15, 17, 19, 20, 23, 24, 25, 26, 31, 32, 33, 37, 41, 42, 47, 48, 53, 59, 60, 71, 72, 73, 74, 75, 89, 90, 91, 113, 114, 115]
+  (n, 21/20n] contains no such p: n in 108 values, the last is 360
+  (n, 51/50n] contains no such p: n in 394 values, the last is 2481
+  (n, 101/100n] contains no such p: n in 969 values, the last is 5583
+  (n, 2n] contains no such p and every prime factor of p+2 greater than p^(1/10): n in []
+  (n, 3/2n] contains no such p and every prime factor of p+2 greater than p^(1/10): n in [1, 3, 7]
+  (n, 6/5n] contains no such p and every prime factor of p+2 greater than p^(1/10): n in [1, 2, 3, 4, 5, 7, 8, 9, 13, 14, 19, 23, 24]
+  (n, 11/10n] contains no such p and every prime factor of p+2 greater than p^(1/10): n in [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 13, 14, 15, 17, 19, 20, 23, 24, 25, 26, 31, 32, 33, 37, 41, 42, 47, 48, 53, 59, 60, 71, 72, 73, 74, 75, 89, 90, 91, 113, 114, 115]
+  (n, 21/20n] contains no such p and every prime factor of p+2 greater than p^(1/10): n in 108 values, the last is 360
+  (n, 51/50n] contains no such p and every prime factor of p+2 greater than p^(1/10): n in 394 values, the last is 2481
+  (n, 101/100n] contains no such p and every prime factor of p+2 greater than p^(1/10): n in 969 values, the last is 5583
+  (n, 2n] contains at least 69 such p for every n >= 954, and only 68 for n = 953
+primes p with p-2 a prime or a product of two primes: [5, 7, 11, 13, 17, 19, 23, 31, 37, 41, 43, 53] ...
+  (n, 2n] contains no such p: n in [1, 2]
+  (n, 3/2n] contains no such p: n in [1, 2, 3, 7]
+  (n, 6/5n] contains no such p: n in [1, 2, 3, 4, 5, 7, 8, 9, 13, 14, 19, 23, 24, 25, 43, 44]
+  (n, 11/10n] contains no such p: n in [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 13, 14, 15, 17, 19, 20, 23, 24, 25, 26, 27, 28, 31, 32, 33, 37, 43, 44, 45, 46, 47, 48, 53, 79, 80, 113, 114, 115, 116, 117, 118, 119]
+  (n, 21/20n] contains no such p: n in 113 values, the last is 463
+  (n, 51/50n] contains no such p: n in 435 values, the last is 1893
+  (n, 101/100n] contains no such p: n in 1167 values, the last is 5583
+  (n, 2n] contains no such p and every prime factor of p-2 greater than p^(1/10): n in [1, 2]
+  (n, 3/2n] contains no such p and every prime factor of p-2 greater than p^(1/10): n in [1, 2, 3, 7]
+  (n, 6/5n] contains no such p and every prime factor of p-2 greater than p^(1/10): n in [1, 2, 3, 4, 5, 7, 8, 9, 13, 14, 19, 23, 24, 25, 43, 44]
+  (n, 11/10n] contains no such p and every prime factor of p-2 greater than p^(1/10): n in [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 13, 14, 15, 17, 19, 20, 23, 24, 25, 26, 27, 28, 31, 32, 33, 37, 43, 44, 45, 46, 47, 48, 53, 79, 80, 113, 114, 115, 116, 117, 118, 119]
+  (n, 21/20n] contains no such p and every prime factor of p-2 greater than p^(1/10): n in 113 values, the last is 463
+  (n, 51/50n] contains no such p and every prime factor of p-2 greater than p^(1/10): n in 435 values, the last is 1893
+  (n, 101/100n] contains no such p and every prime factor of p-2 greater than p^(1/10): n in 1167 values, the last is 5583
+  (n, 2n] contains at least 69 such p for every n >= 892, and only 68 for n = 891
+ACCEPTED

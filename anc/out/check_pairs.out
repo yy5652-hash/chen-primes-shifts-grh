@@ -1,0 +1,103 @@
+h=+2: first primes [2, 3, 5, 7, 11]; (n,2n] fails exactly for n in []; not sums of distinct p (k=5, A=6): [1, 4, 6]
+h=-2: first primes [5, 7, 11, 13, 17]; (n,2n] fails exactly for n in [1, 2]; not sums of distinct p (k=8, A=27): [1, 2, 3, 4, 6, 8, 9, 10, 14, 15, 21, 27]
+h=+4: first primes [2, 3, 5, 7, 11]; (n,2n] fails exactly for n in []; not sums of distinct p (k=5, A=6): [1, 4, 6]
+h=-4: first primes [7, 11, 13, 17, 19]; (n,2n] fails exactly for n in [1, 2, 3]; not sums of distinct p (k=9, A=45): 20 integers, the largest is 45
+h=+6: first primes [3, 5, 7, 11, 13]; (n,2n] fails exactly for n in [1]; not sums of distinct p (k=6, A=9): [1, 2, 4, 6, 9]
+h=-6: first primes [11, 13, 17, 19, 23]; (n,2n] fails exactly for n in [1, 2, 3, 4, 5]; not sums of distinct p (k=9, A=62): 26 integers, the largest is 45
+h=+8: first primes [2, 3, 5, 7, 11]; (n,2n] fails exactly for n in []; not sums of distinct p (k=5, A=6): [1, 4, 6]
+h=-8: first primes [11, 13, 17, 19, 23]; (n,2n] fails exactly for n in [1, 2, 3, 4, 5]; not sums of distinct p (k=9, A=62): 26 integers, the largest is 45
+h=+10: first primes [3, 5, 7, 11, 13]; (n,2n] fails exactly for n in [1]; not sums of distinct p (k=6, A=17): [1, 2, 4, 6, 9, 17]
+h=-10: first primes [13, 17, 19, 23, 29]; (n,2n] fails exactly for n in [1, 2, 3, 4, 5, 6]; not sums of distinct p (k=9, A=68): 34 integers, the largest is 68
+h=+12: first primes [2, 3, 5, 7, 11]; (n,2n] fails exactly for n in []; not sums of distinct p (k=5, A=6): [1, 4, 6]
+h=-12: first primes [17, 19, 23, 29, 31]; (n,2n] fails exactly for n in [1, 2, 3, 4, 5, 6, 7, 8]; not sums of distinct p (k=10, A=98): 40 integers, the largest is 75
+h=+14: first primes [3, 5, 7, 11, 17]; (n,2n] fails exactly for n in [1]; not sums of distinct p (k=6, A=13): [1, 2, 4, 6, 9, 13]
+h=-14: first primes [17, 19, 23, 29, 31]; (n,2n] fails exactly for n in [1, 2, 3, 4, 5, 6, 7, 8]; not sums of distinct p (k=9, A=98): 43 integers, the largest is 81
+h=+16: first primes [3, 5, 7, 13, 17]; (n,2n] fails exactly for n in [1]; not sums of distinct p (k=6, A=14): [1, 2, 4, 6, 9, 11, 14]
+h=-16: first primes [19, 23, 29, 31, 37]; (n,2n] fails exactly for n in 1..9; not sums of distinct p (k=10, A=122): 54 integers, the largest is 81
+h=+18: first primes [3, 5, 7, 11, 13]; (n,2n] fails exactly for n in [1]; not sums of distinct p (k=6, A=9): [1, 2, 4, 6, 9]
+h=-18: first primes [23, 29, 31, 37, 41]; (n,2n] fails exactly for n in 1..11; not sums of distinct p (k=11, A=122): 58 integers, the largest is 87
+h=+20: first primes [2, 3, 5, 11, 13]; (n,2n] fails exactly for n in [5]; not sums of distinct p (k=6, A=12): [1, 4, 6, 9, 12]
+h=-20: first primes [23, 29, 31, 37, 41]; (n,2n] fails exactly for n in 1..11; not sums of distinct p (k=10, A=122): 61 integers, the largest is 106
+h=+22: first primes [3, 7, 11, 13, 17]; (n,2n] fails exactly for n in [1, 3]; not sums of distinct p (k=7, A=25): [1, 2, 4, 5, 6, 8, 9, 12, 15, 25]
+h=-22: first primes [29, 31, 37, 41, 43]; (n,2n] fails exactly for n in 1..14; not sums of distinct p (k=11, A=195): 69 integers, the largest is 128
+h=+24: first primes [2, 5, 7, 11, 13]; (n,2n] fails exactly for n in [2]; not sums of distinct p (k=7, A=10): [1, 3, 4, 6, 8, 10]
+h=-24: first primes [29, 31, 37, 41, 43]; (n,2n] fails exactly for n in 1..14; not sums of distinct p (k=11, A=195): 67 integers, the largest is 105
+h=+26: first primes [3, 5, 7, 11, 13]; (n,2n] fails exactly for n in [1]; not sums of distinct p (k=6, A=9): [1, 2, 4, 6, 9]
+h=-26: first primes [29, 31, 37, 41, 43]; (n,2n] fails exactly for n in 1..14; not sums of distinct p (k=11, A=142): 75 integers, the largest is 136
+h=+28: first primes [3, 5, 7, 11, 13]; (n,2n] fails exactly for n in [1]; not sums of distinct p (k=6, A=17): [1, 2, 4, 6, 9, 17]
+h=-28: first primes [31, 37, 41, 43, 47]; (n,2n] fails exactly for n in 1..15; not sums of distinct p (k=11, A=201): 77 integers, the largest is 123
+h=+30: first primes [3, 5, 7, 11, 13]; (n,2n] fails exactly for n in [1]; not sums of distinct p (k=6, A=9): [1, 2, 4, 6, 9]
+h=-30: first primes [37, 41, 43, 47, 53]; (n,2n] fails exactly for n in 1..18; not sums of distinct p (k=12, A=231): 85 integers, the largest is 135
+h=+32: first primes [2, 3, 5, 7, 11]; (n,2n] fails exactly for n in []; not sums of distinct p (k=6, A=6): [1, 4, 6]
+h=-32: first primes [37, 41, 43, 47, 53]; (n,2n] fails exactly for n in 1..18; not sums of distinct p (k=12, A=237): 90 integers, the largest is 166
+h=+34: first primes [3, 5, 7, 13, 17]; (n,2n] fails exactly for n in [1]; not sums of distinct p (k=6, A=14): [1, 2, 4, 6, 9, 11, 14]
+h=-34: first primes [37, 41, 43, 47, 53]; (n,2n] fails exactly for n in 1..18; not sums of distinct p (k=11, A=217): 96 integers, the largest is 182
+h=+36: first primes [2, 3, 5, 7, 11]; (n,2n] fails exactly for n in []; not sums of distinct p (k=5, A=6): [1, 4, 6]
+h=-36: first primes [41, 43, 47, 53, 59]; (n,2n] fails exactly for n in 1..20; not sums of distinct p (k=12, A=320): 92 integers, the largest is 135
+h=+38: first primes [3, 5, 11, 13, 17]; (n,2n] fails exactly for n in [1, 5]; not sums of distinct p (k=7, A=15): [1, 2, 4, 6, 7, 9, 10, 12, 15]
+h=-38: first primes [41, 43, 47, 53, 59]; (n,2n] fails exactly for n in 1..20; not sums of distinct p (k=12, A=206): 95 integers, the largest is 135
+h=+40: first primes [3, 7, 11, 13, 17]; (n,2n] fails exactly for n in [1, 3]; not sums of distinct p (k=7, A=25): [1, 2, 4, 5, 6, 8, 9, 12, 15, 25]
+h=-40: first primes [43, 47, 53, 59, 61]; (n,2n] fails exactly for n in 1..21; not sums of distinct p (k=12, A=279): 109 integers, the largest is 218
+h=+42: first primes [5, 7, 11, 13, 17]; (n,2n] fails exactly for n in [1, 2]; not sums of distinct p (k=8, A=38): [1, 2, 3, 4, 6, 8, 9, 10, 14, 15, 21, 27]
+h=-42: first primes [47, 53, 59, 61, 67]; (n,2n] fails exactly for n in 1..23; not sums of distinct p (k=13, A=295): 112 integers, the largest is 169
+h=+44: first primes [2, 3, 5, 7, 11]; (n,2n] fails exactly for n in []; not sums of distinct p (k=5, A=6): [1, 4, 6]
+h=-44: first primes [47, 53, 59, 61, 67]; (n,2n] fails exactly for n in 1..23; not sums of distinct p (k=12, A=297): 122 integers, the largest is 208
+h=+46: first primes [3, 5, 7, 11, 13]; (n,2n] fails exactly for n in [1]; not sums of distinct p (k=6, A=17): [1, 2, 4, 6, 9, 17]
+h=-46: first primes [53, 59, 61, 67, 71]; (n,2n] fails exactly for n in 1..26; not sums of distinct p (k=13, A=398): 135 integers, the largest is 248
+h=+48: first primes [3, 5, 7, 11, 13]; (n,2n] fails exactly for n in [1]; not sums of distinct p (k=6, A=9): [1, 2, 4, 6, 9]
+h=-48: first primes [53, 59, 61, 67, 71]; (n,2n] fails exactly for n in 1..26; not sums of distinct p (k=13, A=398): 123 integers, the largest is 189
+h=+50: first primes [3, 5, 7, 11, 17]; (n,2n] fails exactly for n in [1]; not sums of distinct p (k=6, A=13): [1, 2, 4, 6, 9, 13]
+h=-50: first primes [53, 59, 61, 67, 71]; (n,2n] fails exactly for n in 1..26; not sums of distinct p (k=13, A=398): 129 integers, the largest is 214
+h=+52: first primes [3, 5, 7, 13, 17]; (n,2n] fails exactly for n in [1]; not sums of distinct p (k=6, A=14): [1, 2, 4, 6, 9, 11, 14]
+h=-52: first primes [59, 61, 67, 71, 73]; (n,2n] fails exactly for n in 1..29; not sums of distinct p (k=13, A=357): 144 integers, the largest is 225
+h=+54: first primes [3, 5, 7, 11, 13]; (n,2n] fails exactly for n in [1]; not sums of distinct p (k=6, A=9): [1, 2, 4, 6, 9]
+h=-54: first primes [59, 61, 67, 71, 73]; (n,2n] fails exactly for n in 1..29; not sums of distinct p (k=14, A=345): 132 integers, the largest is 195
+h=+56: first primes [2, 3, 5, 11, 13]; (n,2n] fails exactly for n in [5]; not sums of distinct p (k=6, A=12): [1, 4, 6, 9, 12]
+h=-56: first primes [59, 61, 67, 71, 73]; (n,2n] fails exactly for n in 1..29; not sums of distinct p (k=12, A=430): 143 integers, the largest is 244
+h=+58: first primes [3, 7, 11, 13, 19]; (n,2n] fails exactly for n in [1, 3]; not sums of distinct p (k=7, A=28): [1, 2, 4, 5, 6, 8, 9, 12, 15, 17, 25, 28]
+h=-58: first primes [61, 67, 71, 73, 79]; (n,2n] fails exactly for n in 1..30; not sums of distinct p (k=13, A=454): 146 integers, the largest is 209
+h=+60: first primes [2, 5, 7, 11, 13]; (n,2n] fails exactly for n in [2]; not sums of distinct p (k=7, A=10): [1, 3, 4, 6, 8, 10]
+h=-60: first primes [67, 71, 73, 79, 83]; (n,2n] fails exactly for n in 1..33; not sums of distinct p (k=14, A=385): 153 integers, the largest is 231
+h=+62: first primes [3, 5, 7, 11, 17]; (n,2n] fails exactly for n in [1]; not sums of distinct p (k=6, A=13): [1, 2, 4, 6, 9, 13]
+h=-62: first primes [67, 71, 73, 79, 83]; (n,2n] fails exactly for n in 1..33; not sums of distinct p (k=13, A=460): 167 integers, the largest is 298
+h=+64: first primes [3, 5, 7, 13, 19]; (n,2n] fails exactly for n in [1]; not sums of distinct p (k=6, A=17): [1, 2, 4, 6, 9, 11, 14, 17]
+h=-64: first primes [67, 71, 73, 79, 83]; (n,2n] fails exactly for n in 1..33; not sums of distinct p (k=13, A=456): 166 integers, the largest is 284
+h=+66: first primes [3, 5, 7, 11, 13]; (n,2n] fails exactly for n in [1]; not sums of distinct p (k=6, A=9): [1, 2, 4, 6, 9]
+h=-66: first primes [71, 73, 79, 83, 89]; (n,2n] fails exactly for n in 1..35; not sums of distinct p (k=14, A=500): 164 integers, the largest is 237
+h=+68: first primes [3, 5, 11, 17, 19]; (n,2n] fails exactly for n in [1, 5]; not sums of distinct p (k=7, A=21): [1, 2, 4, 6, 7, 9, 10, 12, 13, 15, 18, 21]
+h=-68: first primes [71, 73, 79, 83, 89]; (n,2n] fails exactly for n in 1..35; not sums of distinct p (k=14, A=508): 173 integers, the largest is 256
+h=+70: first primes [3, 7, 13, 17, 19]; (n,2n] fails exactly for n in [1, 3]; not sums of distinct p (k=7, A=28): 15 integers, the largest is 28
+h=-70: first primes [73, 79, 83, 89, 101]; (n,2n] fails exactly for n in 1..36; not sums of distinct p (k=14, A=550): 178 integers, the largest is 267
+h=+72: first primes [2, 5, 7, 11, 13]; (n,2n] fails exactly for n in [2]; not sums of distinct p (k=7, A=10): [1, 3, 4, 6, 8, 10]
+h=-72: first primes [79, 83, 89, 97, 101]; (n,2n] fails exactly for n in 1..39; not sums of distinct p (k=14, A=566): 184 integers, the largest is 267
+h=+74: first primes [3, 5, 11, 13, 17]; (n,2n] fails exactly for n in [1, 5]; not sums of distinct p (k=7, A=15): [1, 2, 4, 6, 7, 9, 10, 12, 15]
+h=-74: first primes [79, 83, 89, 97, 103]; (n,2n] fails exactly for n in 1..39; not sums of distinct p (k=14, A=483): 203 integers, the largest is 352
+h=+76: first primes [3, 7, 11, 13, 17]; (n,2n] fails exactly for n in [1, 3]; not sums of distinct p (k=7, A=25): [1, 2, 4, 5, 6, 8, 9, 12, 15, 25]
+h=-76: first primes [79, 83, 89, 97, 101]; (n,2n] fails exactly for n in 1..39; not sums of distinct p (k=14, A=578): 209 integers, the largest is 350
+h=+78: first primes [5, 7, 11, 13, 17]; (n,2n] fails exactly for n in [1, 2]; not sums of distinct p (k=8, A=38): [1, 2, 3, 4, 6, 8, 9, 10, 14, 15, 21, 27]
+h=-78: first primes [83, 89, 97, 101, 103]; (n,2n] fails exactly for n in 1..41; not sums of distinct p (k=15, A=562): 192 integers, the largest is 267
+h=+80: first primes [2, 3, 5, 7, 11]; (n,2n] fails exactly for n in []; not sums of distinct p (k=5, A=6): [1, 4, 6]
+h=-80: first primes [83, 89, 97, 101, 103]; (n,2n] fails exactly for n in 1..41; not sums of distinct p (k=14, A=602): 202 integers, the largest is 334
+h=+82: first primes [3, 5, 7, 11, 13]; (n,2n] fails exactly for n in [1]; not sums of distinct p (k=7, A=17): [1, 2, 4, 6, 9, 17]
+h=-82: first primes [89, 97, 101, 103, 107]; (n,2n] fails exactly for n in 1..44; not sums of distinct p (k=14, A=624): 228 integers, the largest is 398
+h=+84: first primes [2, 3, 5, 7, 11]; (n,2n] fails exactly for n in []; not sums of distinct p (k=5, A=6): [1, 4, 6]
+h=-84: first primes [89, 97, 101, 103, 107]; (n,2n] fails exactly for n in 1..44; not sums of distinct p (k=15, A=614): 202 integers, the largest is 315
+h=+86: first primes [3, 5, 7, 11, 17]; (n,2n] fails exactly for n in [1]; not sums of distinct p (k=6, A=13): [1, 2, 4, 6, 9, 13]
+h=-86: first primes [89, 97, 101, 103, 107]; (n,2n] fails exactly for n in 1..44; not sums of distinct p (k=14, A=519): 230 integers, the largest is 418
+h=+88: first primes [3, 5, 7, 13, 19]; (n,2n] fails exactly for n in [1]; not sums of distinct p (k=6, A=17): [1, 2, 4, 6, 9, 11, 14, 17]
+h=-88: first primes [97, 101, 103, 107, 109]; (n,2n] fails exactly for n in 1..48; not sums of distinct p (k=15, A=531): 226 integers, the largest is 362
+h=+90: first primes [3, 5, 7, 11, 13]; (n,2n] fails exactly for n in [1]; not sums of distinct p (k=6, A=9): [1, 2, 4, 6, 9]
+h=-90: first primes [97, 101, 103, 107, 109]; (n,2n] fails exactly for n in 1..48; not sums of distinct p (k=15, A=771): 215 integers, the largest is 315
+h=+92: first primes [2, 3, 5, 11, 17]; (n,2n] fails exactly for n in [5]; not sums of distinct p (k=7, A=15): [1, 4, 6, 9, 12, 15]
+h=-92: first primes [97, 101, 103, 107, 109]; (n,2n] fails exactly for n in 1..48; not sums of distinct p (k=15, A=646): 232 integers, the largest is 388
+h=+94: first primes [3, 7, 13, 17, 19]; (n,2n] fails exactly for n in [1, 3]; not sums of distinct p (k=9, A=41): 19 integers, the largest is 41
+h=-94: first primes [97, 101, 103, 107, 109]; (n,2n] fails exactly for n in 1..48; not sums of distinct p (k=15, A=662): 231 integers, the largest is 392
+h=+96: first primes [5, 7, 11, 13, 17]; (n,2n] fails exactly for n in [1, 2]; not sums of distinct p (k=8, A=27): [1, 2, 3, 4, 6, 8, 9, 10, 14, 15, 21, 27]
+h=-96: first primes [101, 103, 107, 109, 113]; (n,2n] fails exactly for n in 1..50; not sums of distinct p (k=16, A=680): 226 integers, the largest is 333
+h=+98: first primes [3, 5, 11, 13, 17]; (n,2n] fails exactly for n in [1, 5]; not sums of distinct p (k=6, A=15): [1, 2, 4, 6, 7, 9, 10, 12, 15]
+h=-98: first primes [101, 103, 107, 109, 113]; (n,2n] fails exactly for n in 1..50; not sums of distinct p (k=15, A=680): 237 integers, the largest is 436
+h=+100: first primes [3, 7, 11, 13, 19]; (n,2n] fails exactly for n in [1, 3]; not sums of distinct p (k=8, A=28): [1, 2, 4, 5, 6, 8, 9, 12, 15, 17, 25, 28]
+h=-100: first primes [103, 107, 109, 113, 131]; (n,2n] fails exactly for n in 1..51; not sums of distinct p (k=14, A=855): 249 integers, the largest is 410
+the only pair (h, n) with n >= |h| for which (n, 2n] fails: [(-2, 2)]
+h for which every n >= 1 works: [2, 4, 8, 12, 32, 36, 44, 80, 84]
+ACCEPTED: 50 chains, 55400 proved prime pairs; every even h with 0 < |h| <= 100

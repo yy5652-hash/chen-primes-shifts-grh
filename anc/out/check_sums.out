@@ -1,0 +1,9 @@
+shift +2: n <= 280000 that are not sums of at most 1 distinct primes: 269947 values (last 280000)
+shift +2: n <= 280000 that are not sums of at most 2 distinct primes: 120332 values (last 279999)
+shift +2: n <= 280000 that are not sums of at most 3 distinct primes: 3 values [1, 4, 6]
+shift +2: n <= 280000 that are not sums of at most 4 distinct primes: 3 values [1, 4, 6]
+shift -2: n <= 280000 that are not sums of at most 1 distinct primes: 269948 values (last 280000)
+shift -2: n <= 280000 that are not sums of at most 2 distinct primes: 130015 values (last 279999)
+shift -2: n <= 280000 that are not sums of at most 3 distinct primes: 73 values (last 92098)
+shift -2: n <= 280000 that are not sums of at most 4 distinct primes: 12 values [1, 2, 3, 4, 6, 8, 9, 10, 14, 15, 21, 27]
+ACCEPTED

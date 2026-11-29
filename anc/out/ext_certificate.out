@@ -1,0 +1,100 @@
+heads:
+  head {}: 0 intervals, 0 upper checks (least slack -), 0 lower checks (least slack -)
+  head {3}: 1 intervals, 1 upper checks (least slack 1.55588), 0 lower checks (least slack -)
+  head {5}: 1 intervals, 1 upper checks (least slack 1.64623), 0 lower checks (least slack -)
+  head {7}: 1 intervals, 1 upper checks (least slack 1.49216), 0 lower checks (least slack -)
+  head {11}: 1 intervals, 1 upper checks (least slack 1.27223), 0 lower checks (least slack -)
+  head {3, 5}: 3 intervals, 3 upper checks (least slack 0.87609), 0 lower checks (least slack -)
+  head {3, 7}: 3 intervals, 3 upper checks (least slack 0.84735), 0 lower checks (least slack -)
+  head {3, 11}: 3 intervals, 3 upper checks (least slack 0.75259), 0 lower checks (least slack -)
+  head {5, 7}: 3 intervals, 3 upper checks (least slack 0.64219), 0 lower checks (least slack -)
+  head {5, 11}: 3 intervals, 3 upper checks (least slack 0.58104), 1 lower checks (least slack 0.79387)
+  head {7, 11}: 3 intervals, 3 upper checks (least slack 0.48431), 1 lower checks (least slack 0.64397)
+  head {3, 5, 7}: 7 intervals, 7 upper checks (least slack 0.35588), 1 lower checks (least slack 0.47809)
+  head {3, 5, 11}: 7 intervals, 7 upper checks (least slack 0.37549), 2 lower checks (least slack 0.36983)
+  head {3, 7, 11}: 7 intervals, 7 upper checks (least slack 0.32226), 2 lower checks (least slack 0.30494)
+  head {5, 7, 11}: 7 intervals, 7 upper checks (least slack 0.24545), 3 lower checks (least slack 0.21164)
+  head {3, 5, 7, 11}: 15 intervals, 15 upper checks (least slack 0.00033), 7 lower checks (least slack 0.10167)
+  [ok] all 16 heads (subsets of {3,5,7,11}): 65 caps below the full cap, and the full caps; X0 = [2.635733333 +/- 3.34e-10] > beta
+range conditions and constants (L >= 780):
+  [ok] log z > log 10^8: [18.42068074 +/- 3.96e-9] < [78.00000000 +/- 1e-12]
+  [ok] a > 1/12: at most 5 primes >= z divide d < sqrt N: [0.08333333333 +/- 3.34e-12] < [0.1000000000 +/- 1e-15]
+  [ok] b > 1/4: at most 1 prime >= y divides m < sqrt N: 0.2500000000 < [0.3000000000 +/- 1e-15]
+  [ok] log H_i > log 10^9: [20.72326584 +/- 3.06e-9] < [372.7840125 +/- 1.73e-8]
+  [ok] log H_i < L/2: [0.4799055792 +/- 2.75e-11] < 0.5000000000
+  [ok] log H_i > log 10^9: [20.72326584 +/- 3.06e-9] < [371.7697894 +/- 4.64e-8]
+  [ok] log H_i < L/2: [0.4786052932 +/- 3.56e-11] < 0.5000000000
+  [ok] log H_i > log 10^9: [20.72326584 +/- 3.06e-9] < [366.6206565 +/- 4.45e-8]
+  [ok] log H_i < L/2: [0.4720038408 +/- 4.50e-11] < 0.5000000000
+  [ok] e(log z) < eps: [1.075204822e-16 +/- 2.26e-26] < [9.000000000e-8 +/- 3e-21]
+  [ok] 1/z < eps: [1.333614816e-34 +/- 4.98e-44] < [9.000000000e-8 +/- 3e-21]
+  [ok] lower Mertens bound at z: [0.9999999100 +/- 3e-15] < [1.000000000 +/- 3e-15]
+  [ok] upper Mertens bound at z: [1.000000000 +/- 2e-14] < [1.000000090 +/- 3e-14]
+  [ok] primes >= z dividing h: [1.000000000 +/- 1e-14] < [1.000000090 +/- 3e-14]
+  [ok] |h| <= X = 1.01 x < N: [1.010000000 +/- 3e-14] < [2.030000000 +/- 3e-14]
+  [ok] 3b < 1 - 1.5/L: [0.9000000000 +/- 1e-15] < [0.9980769231 +/- 2.31e-11]
+  [ok] log((1-a-b)/b) < 1 (g'' < 0): [0.6931471806 +/- 4.01e-11] < 1.000000000
+  [ok] log(y/2) > log(4e18): [42.83282604 +/- 4.99e-9] < [233.3068528 +/- 1.95e-8]
+  [ok] q_G_plus(y/2) < 0.64: [0.2242555227 +/- 3.15e-11] < [0.6400000000 +/- 1e-15]
+  [ok] R_j <= sqrt(y/2) at L=780: [77.30685282 +/- 5.62e-10] < [116.6534264 +/- 9.73e-9]
+  [ok] R_j <= sqrt(y/2), slope in L: [0.1000000000 +/- 3e-15] < [0.1500000000 +/- 1e-15]
+  [ok] R_j >= 7: 7.000000000 < [4.329670021e+16 +/- 2.00e+6]
+  [ok] deleted prime: 2 <= 0.01 phi(r) sqrt(Y) log Y: 2.000000000 < [3.038786832e+51 +/- 3.50e+41]
+  [ok] mu: [0.004987500000 +/- 1e-17] < [0.004987559540 +/- 1.43e-13]
+  [ok] lam < log 2: the prime sum in the zero sum is empty: [0.004975165427 +/- 4.16e-13] < [0.6931471806 +/- 4.01e-11]
+  [ok] B_0 (upper bound) < B*: [3.886960307 +/- 3.65e-10] < [3.889500000 +/- 3e-14]
+  [ok] B_1 (upper bound) < B*: [3.889447889 +/- 2.06e-10] < [3.889500000 +/- 3e-14]
+  [ok] B_0+2F(1) < log 3 + B*: zeta is covered by the bound for f=3: [3.896910643 +/- 3.49e-10] < [4.988112289 +/- 3.32e-10]
+  [ok] xi (mass of the majorant over the mass of W): [1.007580492 +/- 4.60e-10] < [1.007590000 +/- 1e-14]
+  [ok] sup of the majorant: [1.005050569 +/- 7.38e-12] < [1.010000000 +/- 1e-14]
+  [ok] A_0: [2.015037688 +/- 2.63e-10] < [2.015100000 +/- 1e-14]
+  [ok] sup n V(n) / x: [2.015012625 +/- 2.31e-10] < [2.017600000 +/- 3e-14]
+  [ok] the support lies below N: [2.025037438 +/- 2.67e-10] < [2.030000000 +/- 3e-14]
+  [ok] log(N/n) on the support: [1.411258689 +/- 5.56e-11] < 1.500000000
+  [ok] 1/lam' > 1/2: n V(n) has its maximum at the peak: 0.5000000000 < [99.49417910 +/- 9.43e-10]
+  [ok] kappa_1: [1.295730958 +/- 1.20e-10] < [1.295800000 +/- 3e-14]
+  [ok] limit O - (1+eps)^2 G xi H(1)/(2 t3): 0 < [0.06199709313 +/- 1.94e-12]
+  [ok] H'(w) > 0 for 1-1.5/L <= w <= 1, so H(w) <= H(1): [0.07122507123 +/- 4.94e-12] < [5.133891608 +/- 3.18e-10]
+  [ok] one block: log((b+Delta)/b) < 1: [0.02083333333 +/- 3.34e-12] < 1.000000000
+  [ok] beta/k < B*: [1.542339315 +/- 3.51e-10] < [3.889500000 +/- 3e-14]
+  [ok] E_A decreases: degree 2: 2.000000000 < [15.67364820 +/- 2.61e-9]
+  [ok] beta/k < B*: [1.542339315 +/- 3.51e-10] < [3.889500000 +/- 3e-14]
+  [ok] E_A decreases: degree 2: 2.000000000 < [16.68787133 +/- 1.70e-9]
+  [ok] top large-sieve term: degree 2: 2.000000000 < [21.83700414 +/- 9.12e-10]
+  [ok] middle large-sieve term: degree 4: 4.000000000 < [117.0000000 +/- 1e-12]
+  [ok] middle large-sieve term: degree 4 (n side): 4.000000000 < [156.0000000 +/- 1e-12]
+  [ok] 1/R_j term: degree 3: 3.000000000 < [36.56250000 +/- 1e-13]
+  [ok] small conductors: degree 4: 4.000000000 < [39.00000000 +/- 1e-13]
+  [ok] centering: degree 3: 3.000000000 < [78.00000000 +/- 1e-12]
+  [ok] prime measures: degree 2: 2.000000000 < [39.00000000 +/- 1e-13]
+  [ok] prime powers: degree 3: 3.000000000 < 390.0000000
+    O = [2.963107842210122 +/- 3.17e-16]
+    H1 = [1.525748229451731 +/- 6.78e-17]
+    dH1 = [5.133891607682273 +/- 6.78e-17]
+    mu = [0.004987559540142928 +/- 2.09e-19]
+    xi = [1.007580491540194 +/- 1.41e-16]
+    A0 = [2.015037687737882 +/- 3.32e-17]
+    V = [1.005050569007368 +/- 5.58e-17]
+    Om = [2.015012624769119 +/- 3.30e-16]
+    width = [0.02010167849124865 +/- 2.22e-18]
+    mq = [1.386294361119891 +/- 1.67e-16]
+    mr = [0.6931471805599453 +/- 9.42e-18]
+    d1 = [0.0003063007956624311 +/- 1.09e-20]
+    d2 = [0.04448583327312561 +/- 3.84e-18]
+    sumAB = [0.6570220796167370 +/- 3.66e-17]
+    slope = [0.06199709313193082 +/- 3.79e-18]
+margins K(L), L = log X + log(2.03/1.01):
+  log X = 780  K = [0.0210921474330 +/- 1.10e-14] {'main': '2.90111', 'measure': '5.94397e-11', 'E_A': '0.0311312', 'top': '0.00977307', 'mid': '4.10213e-40', 'inv': '3.14923e-7', 'small': '3.18690e-7', 'center': '1.34706e-22', 'elementary': '8.32383e-26'}
+  log X = 790  K = [0.0286261585539 +/- 4.72e-14] {'main': '2.90111', 'measure': '3.69815e-11', 'E_A': '0.0257935', 'top': '0.00757705', 'mid': '9.60288e-41', 'inv': '2.03098e-7', 'small': '2.01664e-7', 'center': '5.14845e-23', 'elementary': '3.14111e-26'}
+  log X = 800  K = [0.0347599704041 +/- 3.10e-14] {'main': '2.90111', 'measure': '2.30013e-11', 'E_A': '0.0213643', 'top': '0.00587260', 'mid': '2.24677e-41', 'inv': '1.30937e-7', 'small': '1.27550e-7', 'center': '1.96678e-23', 'elementary': '1.18496e-26'}
+  log X = 900  K = [0.0583482083953 +/- 2.34e-14] {'main': '2.90111', 'measure': '1.96111e-13', 'E_A': '0.00319682', 'top': '0.000452058', 'mid': '1.07469e-47', 'inv': '1.59735e-9', 'small': '1.27570e-9', 'center': '1.27099e-27', 'elementary': '6.80740e-31'}
+  log X = 1000  K = [0.0614961279708 +/- 2.35e-14] {'main': '2.90111', 'measure': '1.63109e-15', 'E_A': '0.000467020', 'top': '3.39456e-5', 'mid': '4.92453e-54', 'inv': '1.89874e-11', 'small': '1.22890e-11', 'center': '7.91351e-32', 'elementary': '3.81491e-35'}
+  log X = 2000  K = [0.0619970931309 +/- 4.35e-14] {'main': '2.90111', 'measure': '1.25751e-36', 'E_A': '1.07421e-12', 'top': '9.41810e-17', 'mid': '5.40507e-118', 'inv': '4.94412e-31', 'small': '2.77681e-32', 'center': '2.35265e-74', 'elementary': '5.67274e-78'}
+  log X = 10000  K = [0.0619970931319 +/- 3.09e-14] {'main': '2.90111', 'measure': '6.01748e-209', 'E_A': '6.43623e-82', 'top': '1.26777e-112', 'mid': '2.36396e-636', 'inv': '7.46527e-192', 'small': '2.89843e-203', 'center': '1.07775e-419', 'elementary': '5.19883e-424'}
+  [ok] K at log X = 780: [0.02080000000 +/- 1e-16] < [0.02109214743 +/- 2.99e-12]
+  [ok] count constant, in units of S(h) X/(log X)^2: [7.700000000e-5 +/- 1e-18] < [7.707338896e-5 +/- 3.12e-15]
+primes below 10^8:
+  [ok] u0 < (1-eps) C_*: [0.7413000000 +/- 3e-15] < [0.7413081506 +/- 4.38e-11]
+  [ok] k < tail ratio at 10^8: [0.9997800000 +/- 1e-15] < [0.9997800193 +/- 4.24e-11]
+  [ok] 5,761,454 odd primes below 10^8; C_* in [[0.741308217361 +/- 4.72e-13], [0.741308224775 +/- 4.47e-13]]
+ALL CHECKS PASSED: certified for every real X with log X >= 780 and every nonzero even h with -X/2 <= h <= X, assuming GRH and the written proof

@@ -1,0 +1,27 @@
+Sieve polynomials (Section 5.1) with deleted primes, brute force:
+  A <= J <= U, coefficients and support: no violation
+Expectation comparison (Section 5.4) with deleted primes, floating point, cutoffs 300 and 1000:
+  cutoff 300: least admissible final coordinate 5.75811 (log of the cutoff: 5.70378)
+  cutoff 1000: least admissible final coordinate 6.93361 (log of the cutoff: 6.90776)
+  2240 pairs (deleted set, budget): no violation, smallest slack 0.0152
+Pointwise inequality (Section 6.1) and transfer inequality (Section 6.2), ratios 1.01 and 1.3:
+  61393 rough n = p+h with p prime, 44213 equalities; no violation; the transfer inequality holds in every case
+Class -h mod d (Section 4.4), ratio 1.01, gcd(d, 2h) = 1, d < 300:
+  largest |error|/bound: 0.0164
+Exact sum over zeros (Section 4.3) for a narrow tent, against zeros; the tail uses the mean zero density:
+  ell=0.00995 zeta: sum+tail 3.89695, formula 3.89690, difference +4.7e-05 (allowed 2.1e-03)
+  ell=0.00995 mod 3 no. 2: sum+tail 4.98927, formula 4.98805, difference +1.2e-03 (allowed 1.7e-02)
+  ell=0.00995 mod 5 no. 4: sum+tail 5.49569, formula 5.49639, difference -7.0e-04 (allowed 1.7e-02)
+  ell=0.00995 mod 7 no. 2: sum+tail 5.83273, formula 5.83286, difference -1.3e-04 (allowed 1.7e-02)
+  ell=0.00995 mod 13 no. 2: sum+tail 6.45498, formula 6.45439, difference +5.9e-04 (allowed 1.8e-02)
+  ell=0.10000 zeta: sum+tail 1.66817, formula 1.66816, difference +3.5e-06 (allowed 2.0e-03)
+  ell=0.10000 mod 3 no. 2: sum+tail 2.69182, formula 2.69177, difference +4.9e-05 (allowed 5.1e-02)
+  ell=0.10000 mod 5 no. 4: sum+tail 3.17757, formula 3.17759, difference -2.2e-05 (allowed 5.1e-02)
+  ell=0.10000 mod 7 no. 2: sum+tail 3.51406, formula 3.51407, difference -4.2e-06 (allowed 5.1e-02)
+  ell=0.10000 mod 13 no. 2: sum+tail 4.15821, formula 4.15810, difference +1.0e-04 (allowed 5.3e-02)
+  ell=0.50000 zeta: sum+tail 0.40987, formula 0.40987, difference -2.8e-07 (allowed 2.0e-03)
+  ell=0.50000 mod 3 no. 2: sum+tail 1.13267, formula 1.13267, difference +1.2e-06 (allowed 2.5e-01)
+  ell=0.50000 mod 5 no. 4: sum+tail 1.51865, formula 1.51865, difference -7.9e-06 (allowed 2.5e-01)
+  ell=0.50000 mod 7 no. 2: sum+tail 1.85512, formula 1.85513, difference -2.3e-06 (allowed 2.5e-01)
+  ell=0.50000 mod 13 no. 2: sum+tail 2.59902, formula 2.59900, difference +1.3e-05 (allowed 2.5e-01)
+ALL NUMERICAL TESTS PASSED
