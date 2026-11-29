@@ -2,6 +2,8 @@
 
 **Yi Yu**, New York University
 
+Zenodo: [doi:10.5281/zenodo.24655336](https://doi.org/10.5281/zenodo.24655336) (version 1.0; all versions: [doi:10.5281/zenodo.24655335](https://doi.org/10.5281/zenodo.24655335))
+
 Let P2 be the set of primes and products of two primes, which may be equal. A *Chen prime* is a prime p with p + 2 in P2. **All theorems assume GRH for Dirichlet L-functions**, including RH for zeta. The paper proves nothing about GRH and uses no proof of it.
 
 1. **Main theorem.** Let log X >= 780, and let h be a nonzero even integer with -X/2 <= h <= X. Then at least (3/40000) S(h) X/(log X)^2 primes p with X/1.01 < p < X have this property: p + h is a prime or a product of two distinct primes, and every prime factor of p + h is larger than p^(1/10). Here S(h) >= 1 is the product of (p - 1)/(p - 2) over the odd primes p that divide h.
