@@ -2,7 +2,7 @@
 
 **Yi Yu**, New York University
 
-Zenodo: [doi:10.5281/zenodo.24655336](https://doi.org/10.5281/zenodo.24655336) (version 1.0; all versions: [doi:10.5281/zenodo.24655335](https://doi.org/10.5281/zenodo.24655335))
+Zenodo: [doi:10.5281/zenodo.24658304](https://doi.org/10.5281/zenodo.24658304) (version 1.1; all versions: [doi:10.5281/zenodo.24655335](https://doi.org/10.5281/zenodo.24655335))
 
 Version 1.1 (2026-11-29): wording of the novelty statement only; mathematics, programs and certificates unchanged.
 
