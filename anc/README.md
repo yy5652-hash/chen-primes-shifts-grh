@@ -4,7 +4,12 @@ All theorems of the paper are conditional on GRH for Dirichlet L-functions, incl
 
 | File | Purpose | Kind |
 |---|---|---|
-| `ext_certificate.py` | constants, heads and final signs for Theorem 1; primes below 10^8 | certified: Arb balls (160 bits) and exact fractions |
+| `check.py`, `parameters.json` | all five version 2 profiles, analytic tails, contiguous closed slabs and manuscript margins | certified: Arb balls (160 bits), exact integers and rationals |
+| `adaptive.py`, `lee.py` | ordinary Buchstab sweep and switched bound on the slabs | certified |
+| `slab.c` | optional exact-integer acceleration with overflow detection | certified with Python fallback on overflow |
+| `out/v2_certificate.log` | recomputed tail and slab enclosures, including the published lower bounds | recorded checker output |
+| `finite.py`, `search.py` | lower-threshold diagnostics and exploratory level selection | auxiliary calculations |
+| `ext_certificate.py` | version 1 constants, heads and final signs from log X = 780 | certified: Arb balls (160 bits) and exact fractions |
 | `ext_independent_check.py` | second calculation of the same formulas | numerical, not outward-rounded |
 | `ext_tests.py` | tests of the lemmas on examples | numerical; not used in the proof |
 | `chain/chain.txt.gz` | 77,386 twin prime pairs with ratio at most 1.01 | data |
@@ -21,11 +26,15 @@ All theorems of the paper are conditional on GRH for Dirichlet L-functions, incl
 Each line of a chain file has the form `p cert(p) cert(p+g)`, with p in hexadecimal (g = 2 for the main chain). A certificate is a list
 `q:w,q:w,...` of prime factors q of n-1 and witnesses w for the cube-root form of the Brillhart-Lehmer-Selfridge N-1 test.
 
-Run `PYTHON=/path/to/python ./run_all.sh`. The script refuses a Python that skips assertions or does not have python-flint 0.9.0.
-It compares the sources and the chains with `SHA256SUMS` (made with SHA-256), runs the six checks one after the other, and writes
-their outputs to `out/`. It stops with nonzero status at the first failure. A full run takes about 8 minutes. The three checkers in
-`chain/` stop with an error, also without assertions, if any condition or any value stated in the paper fails. The search programs
-are not run. They write their files to the current folder, and need numba as well.
+Run both versions offline from the directory containing `main.tex`.
+
+```sh
+PYTHON=/path/to/python3.12 sh anc/run_all.sh
+```
+
+Use `--v2-only` to replay the revised thresholds and `--v1-only` to replay the inherited checks. The runner checks the source and chain SHA-256 digests and requires assertions and python-flint 0.9.0. It regenerates the selected outputs in `out/` and exits nonzero if a check fails. The version 2 log must end in `ALL REQUESTED CHECKS PASSED`. Each version 2 profile shows the tail coefficient, the bounds and charges for every closed slab, and the minimum finite count coefficient.
+
+If a compatible C compiler is available, the runner builds `slab.c` in a temporary directory and removes the binary on exit. The checker uses exact Python integers when the native code is unavailable or reports overflow. The version 1 numerical cross-checks additionally use mpmath, numpy and scipy. The chain checkers use exact integers and rationals from the standard library. The chain generators and parameter search are outside the replay.
 
 Versions used: Python 3.12.15, python-flint 0.9.0, mpmath 1.3.0, numpy 2.5.5, scipy 1.18.1 (and numba 0.68.1 for the searches).
 `proving.py` and the three checkers need only the standard library.
@@ -35,3 +44,5 @@ version 1.0 (2026), doi:10.5281/zenodo.24653112. Through them, the head recursio
 numbers, the delay integrals and the triple integral in `ext_certificate.py` come from the scripts published with: Y. Yu, "Chen's
 theorem for every even N >= 4 via a deterministic recursion on integer moduli", Zenodo, version 1.1 (2026),
 doi:10.5281/zenodo.24650028. The paper lists all sources.
+The programs and data in this directory are covered by the [MIT license](LICENSE),
+which includes Yi Yu's copyright notice.

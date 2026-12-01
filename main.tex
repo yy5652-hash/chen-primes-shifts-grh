@@ -4,7 +4,8 @@
 \usepackage{array,booktabs}
 \usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Chen primes in short intervals and for every even shift, under GRH},pdfauthor={Yi Yu}}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\hypersetup{pdftitle={Chen primes in short intervals and for every even shift, under GRH},pdfauthor={Yi Yu, New York University}}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -51,19 +52,20 @@
 \allowdisplaybreaks
 
 \title[Chen primes in short intervals and for every even shift]{Chen primes in short intervals and for every even shift, under GRH}
-\author{Yi Yu}
+\author[Yi Yu]{Yi Yu, New York University}
 \address{New York University, New York, NY, USA}
+\date{Version 2}
 \subjclass[2020]{Primary 11N05; Secondary 11N36, 11N13, 11P32, 11Y11}
 \keywords{Chen primes, Chen's theorem, short intervals, linear sieve, generalized Riemann hypothesis, sums of distinct primes, primality certificates, interval arithmetic}
 
 \begin{document}
 
 \begin{abstract}
-All our theorems assume the generalized Riemann hypothesis (GRH) for Dirichlet $L$-functions. Let $\cP$ be the set of primes and products of two primes, which may be equal. We prove that for every real $X$ with $\log X\ge780$ and every nonzero even integer $h$ with $-X/2\le h\le X$, there are at least
+All our theorems assume the generalized Riemann hypothesis (GRH) for Dirichlet $L$-functions. Let $\cP$ be the set of primes and products of two primes, which may be equal. We prove that for every real $X$ with $\log X\ge399$ and every nonzero even integer $h$ with $-X/2\le h\le X$, there are at least
 \[
  \frac3{40000}\prod_{\substack{p\mid h\\p>2}}\frac{p-1}{p-2}\cdot\frac X{(\log X)^2}
 \]
-primes $p$ with $X/1.01<p<X$ such that $p+h$ is a prime or a product of two distinct primes and every prime factor of $p+h$ is larger than $p^{1/10}$. It follows that for every even integer $h$ there is a prime $p\le\max(e^{780},h,-2h)$ with $p+h\in\cP$. Together with a chain of $77{,}386$ twin prime pairs, with both primes of every pair proved prime, the theorem shows that for every integer $n\ge5584$ the interval $(n,1.01n]$ contains a prime $p$ with $p+2\in\cP$ and a prime $p$ with $p-2\in\cP$. For both shifts, $n=5583$ fails. We also prove, for every even $h$ with $0<|h|\le100$, that $(n,2n]$ contains a prime $p$ with $p+h\in\cP$ for every integer $n\ge|h|$, except for $h=-2$, $n=2$. We deduce results on sums of distinct primes of these kinds. The proof extends that of our earlier paper on Chen primes in $(n,2n]$, and we give it in full. The constants and the conditions of the sieve are certified with outward-rounded ball arithmetic and exact rational arithmetic. The finite parts are checked in exact integer and rational arithmetic.
+primes $p$ with $X/1.01<p<X$ such that $p+h$ is a prime or a product of two distinct primes and every prime factor of $p+h$ is larger than both $p^{1/10}$ and $(p+h)^{1/10}$. The same coefficient holds on $(X/1.001,X)$ for $\log X\ge615$. Smaller positive coefficients apply from $\log X=388$ and $491$ in the two fixed windows, respectively. On $(X-X/\log X,X)$ we obtain a coefficient of $1/2000$ in units of $\fS(h)X/(\log X)^3$ for $\log X\ge457$. It follows that for every even integer $h$ there is a prime $p\le\max(e^{780},h,-2h)$ with $p+h\in\cP$. Together with a chain of $77{,}386$ twin prime pairs, with both primes of every pair proved prime, the theorem shows that for every integer $n\ge5584$ the interval $(n,1.01n]$ contains a prime $p$ with $p+2\in\cP$ and a prime $p$ with $p-2\in\cP$. For both shifts, $n=5583$ fails. We also prove, for every even $h$ with $0<|h|\le100$, that $(n,2n]$ contains a prime $p$ with $p+h\in\cP$ for every integer $n\ge|h|$, except for $h=-2$, $n=2$. We deduce results on sums of distinct primes of these kinds. The proof extends that of our earlier paper on Chen primes in $(n,2n]$, and we give it in full. The constants and the conditions of the sieve are certified with outward-rounded ball arithmetic and exact rational arithmetic. The finite parts are checked in exact integer and rational arithmetic.
 \end{abstract}
 
 \maketitle
@@ -84,12 +86,27 @@ For a nonzero integer $h$ put
 \end{equation}
 
 \begin{theorem}\label{thm:window}
-Assume GRH. Let $X$ be a real number with $\log X\ge780$, and let $h$ be a nonzero even integer with $-X/2\le h\le X$. Then there are at least
-\[
- \frac3{40000}\,\fS(h)\,\frac X{(\log X)^2}
-\]
-primes $p$ with $X/1.01<p<X$ such that $p+h$ is a prime or a product of two distinct primes, and every prime factor of $p+h$ is larger than $p^{1/10}$ and larger than $(p+h)^{1/10}$.
+Assume GRH. Let $U=\log X$ for real $X$ and let $h$ be any nonzero even integer with $-X/2\le h\le X$. In each row of Table~\ref{tab:v2-results}, if $U$ is at least the indicated threshold, the number of primes $p$ in the indicated open interval for which $p+h$ is prime or a product of two distinct primes is at least the stated lower bound, with every prime factor of $p+h$ larger than both $p^{1/10}$ and $(p+h)^{1/10}$.
 \end{theorem}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Interval for $p$ & Minimum $U$ & Lower bound\\
+\midrule
+$(X/1.01,X)$  & $399$ & $(3/40000)\,\fS(h)X/U^2$\\
+$(X/1.01,X)$  & $388$ & $(1/400000)\,\fS(h)X/U^2$\\
+$(X/1.001,X)$ & $615$ & $(3/40000)\,\fS(h)X/U^2$\\
+$(X/1.001,X)$ & $491$ & $(1/20000000)\,\fS(h)X/U^2$\\
+$(X-X/U,X)$ & $457$ & $(1/2000)\,\fS(h)X/U^3$\\
+\bottomrule
+\end{tabular}
+\caption{Quantitative bounds under GRH, uniform over the stated shifts.}
+\label{tab:v2-results}
+\end{table}
+
+Version~1 of this paper~\cite{YuVOne} proves the bound for $(X/1.01,X)$ with coefficient $3/40000$ from $U=780$. Its proof, retained below, gives the stronger coefficient $0.000077$ from that threshold.
 
 \begin{theorem}\label{thm:shift}
 Assume GRH.
@@ -150,21 +167,21 @@ Assume GRH.
 \end{enumerate}
 \end{theorem}
 
-Theorem~\ref{thm:window} is the main result, and Theorems~\ref{thm:shift}--\ref{thm:sums} and Corollary~\ref{cor:many} follow from it and finite computations. Sections~\ref{sec:inputs}--\ref{sec:concl} prove Theorem~\ref{thm:window}. Section~\ref{sec:finite} proves Theorem~\ref{thm:shift}, describes the chains of certified primes, and proves Theorem~\ref{thm:short}, Corollary~\ref{cor:many} and Theorem~\ref{thm:double}. Section~\ref{sec:sums} proves Theorem~\ref{thm:sums}.
+Theorem~\ref{thm:window} is the main result, and Theorems~\ref{thm:shift}--\ref{thm:sums} and Corollary~\ref{cor:many} follow from it and finite computations. Sections~\ref{sec:inputs}--\ref{sec:concl} give the version~1 bound and the lemmas reused in Section~\ref{sec:v2}, which proves Theorem~\ref{thm:window}. Section~\ref{sec:finite} proves Theorem~\ref{thm:shift}, describes the chains of certified primes, and proves Theorem~\ref{thm:short}, Corollary~\ref{cor:many} and Theorem~\ref{thm:double}. Section~\ref{sec:sums} proves Theorem~\ref{thm:sums}.
 
 \begin{remark}[The hypothesis]\label{rem:grh}
 On 20 November 2026, Levent Alp\"oge, with Claude, announced a proof of GRH in the proof assistant Lean~\cite{Alp,Sernau,Community}. Our theorems do not use that proof. We have not audited it, and we make no claim here that it is correct. If it is correct and proves GRH as stated above, combining it with our theorems would remove the hypothesis. We make no unconditional claim.
 \end{remark}
 
-\subsection{Relation to the first paper}\label{sec:first}
-This paper extends our earlier paper~\cite{YuA}, which we call the first paper. We refer to its published version~1.0 and to the numbering of its file \texttt{main.tex}. Its Theorem~1 treats the shift $h=2$ and the intervals $(x,2x)$. It gives a lower bound for the number of primes if $\log x\ge500$, and at least one prime if $\log x\ge476$. Its Theorem~2 says that, under GRH, $(n,2n]$ contains a Chen prime for every integer $n\ge1$. Its Theorem~3 says that, under GRH, a positive integer is a sum of distinct Chen primes if and only if it is not $1$, $4$ or $6$. The results here are related to these theorems as follows.
+\subsection{Relation to the Bertrand-postulate paper}\label{sec:bertrand}
+This paper extends our earlier paper~\cite{YuA}. We refer to its published version~1.0 and to the numbering of its file \texttt{main.tex}. Its Theorem~1 treats the shift $h=2$ and the intervals $(x,2x)$. It gives a lower bound for the number of primes if $\log x\ge500$, and at least one prime if $\log x\ge476$. Its Theorem~2 says that, under GRH, $(n,2n]$ contains a Chen prime for every integer $n\ge1$. Its Theorem~3 says that, under GRH, a positive integer is a sum of distinct Chen primes if and only if it is not $1$, $4$ or $6$. The results here are related to these theorems as follows.
 \begin{itemize}
-\item Theorem~\ref{thm:short} gives a much shorter interval than Theorem~2 of~\cite{YuA}, but for ratios below $2$ only when $n$ is large enough: $(n,1.01n]$ for $n\ge5584$. Theorem~2 of~\cite{YuA} covers every $n\ge1$, with the ratio $2$. The first column of Table~\ref{tab:ratios} with $h=2$ is the same statement. The argument here proves it again, but this proof is not independent, because it uses the same method. The threshold in~\cite{YuA} is lower ($\log x\ge476$ or $500$ instead of $\log X\ge780$), and its chain has only $725$ entries.
-\item Theorem~\ref{thm:window} has shorter intervals than Theorem~1 of~\cite{YuA}, and it covers every nonzero even shift in its range. It also has the condition on large prime factors. In exchange, its threshold is higher, its constant is smaller, and it takes the sieve exponent $a=\frac1{10}$.
+\item Theorem~\ref{thm:short} gives a much shorter interval than Theorem~2 of~\cite{YuA}, but for ratios below $2$ only when $n$ is large enough: $(n,1.01n]$ for $n\ge5584$. Theorem~2 of~\cite{YuA} covers every $n\ge1$, with the ratio $2$. The ratio-$2$ column of Table~\ref{tab:ratios} with $h=2$ is the same statement. The argument here proves it again, but this proof is not independent, because it uses the same method. The thresholds $\log x\ge476$ and $500$ in~\cite{YuA} apply to the ratio-$2$ interval, and its chain has $725$ entries.
+\item Theorem~\ref{thm:window} has shorter intervals than Theorem~1 of~\cite{YuA}, and it covers every nonzero even shift in its range. It also has the condition on large prime factors. Its count coefficient is smaller, and it takes the sieve exponent $a=\frac1{10}$.
 \item Theorem~\ref{thm:sums}(ii) adds a bound on the number of summands to Theorem~3 of~\cite{YuA}.
 \end{itemize}
 
-\emph{What comes from the first paper.} The method is that of~\cite{YuA}, and large parts of the text below are taken from there, so that the proof is complete here. The following are taken from~\cite{YuA} unchanged, or changed only in the constants: the explicit inputs (Section~\ref{sec:inputs}), Lemmas~\ref{lem:heights}, \ref{lem:massrec}--\ref{lem:onestep}, \ref{lem:cake}, \ref{lem:H}, \ref{lem:bls} and~\ref{lem:richert}, the delay formulas (\ref{eq:delay}), and the count of smooth moduli (Section~\ref{sec:smooth}). Table~\ref{tab:changes} lists the steps that change.
+\emph{What comes from the Bertrand-postulate paper.} The method is that of~\cite{YuA}, and large parts of the text below are taken from there, so that the proof is complete here. The following are taken from~\cite{YuA} unchanged, or changed only in the constants: the explicit inputs (Section~\ref{sec:inputs}), Lemmas~\ref{lem:heights}, \ref{lem:massrec}--\ref{lem:onestep}, \ref{lem:cake}, \ref{lem:H}, \ref{lem:bls} and~\ref{lem:richert}, the delay formulas (\ref{eq:delay}), and the count of smooth moduli (Section~\ref{sec:smooth}). Table~\ref{tab:changes} lists the steps that change.
 
 \begin{table}[ht]
 \centering\small
@@ -209,7 +226,7 @@ Green and Tao~\cite[Theorem~6.1]{GT} state that, for an absolute constant $c>0$ 
 \emph{Sums.} Richert~\cite{Richert50} determined the sums of distinct primes. His exceptions are $1$, $4$ and $6$. We use his completeness criterion~\cite{Richert49}; see also Kl\o ve~\cite[Lemma~2.1 and Theorem~2.1]{Klove}. We include a full proof. For sums of distinct Chen primes and large integers, see~\cite[Section~1.2]{YuA}. That discussion uses~\cite{GT} and a theorem of Folkman~\cite[Theorem~1.2, p.~643]{Folkman}. For another completeness theorem, see Cassels~\cite{Cassels}. Matom\"aki and Shao~\cite[Theorem~1.2]{MS} prove that every sufficiently large integer $N\equiv3\pmod6$ is a sum $p_1+p_2+p_3$ of three primes such that each $p_i+2$ has at most two prime factors. GPT-6 Pro's review (Section~\ref{sec:reviews}) sketched a deduction, from their quantitative proof, that every sufficiently large integer is a sum of at most five distinct Chen primes. We have not checked this deduction, and we do not use it. Grimmelt and Ter\"av\"ainen~\cite{GTe}, in a preprint, study sums of two Chen primes outside an exceptional set. In comparison, Theorem~\ref{thm:sums} is conditional on GRH, and its bounds in (ii) and (iii) grow with $n$. It covers every integer and gives the exceptions exactly.
 In the OEIS, sequence A109611~\cite{OEISa} lists the Chen primes, and A112022~\cite{OEISb} counts the partitions of $n$ into distinct Chen primes.
 
-We did not find the exact statements of Theorems~\ref{thm:window}--\ref{thm:sums} and Corollary~\ref{cor:many} in these sources. The search was not exhaustive; to the best of our knowledge, these statements have not appeared before.
+We did not find the exact statements of Theorems~\ref{thm:window}--\ref{thm:sums} and Corollary~\ref{cor:many} in these sources. The search was not exhaustive, and we make no claim of priority.
 
 \subsection{Sources and credits}\label{sec:credits}
 Most of the steps below come from other work, through~\cite{YuA}. The credits follow those of~\cite[Section~1.4]{YuA}, adapted to this paper. Most of them also appear in the subsection ``Contributions and sources'' of~\cite{Yu}, items (B1)--(B6). That subsection also describes how the materials of Li and Shen were used for the proof in~\cite{Yu}: their documents were studied, and, during an earlier audit of their certificate, parts of its source code were read, and its command list and run logs were used as data. Their documents, code and repositories were not opened again to write the proofs, programs or text of~\cite{YuA} or of the present paper. During the review of~\cite{YuA}, GPT-6 Pro consulted their two documents to check the credits, and some of the page references come from that review. We prove the versions of these steps that we use.
@@ -223,22 +240,23 @@ Most of the steps below come from other work, through~\cite{YuA}. The credits fo
 \item \emph{Replacement of prime sums.} Successive prime-sum replacement follows the organization of~\cite[Section~2.2, pp.~10--12]{LS}. Here it is implemented through the interval-superlevel-set layer-cake argument proved in Lemma~\ref{lem:cake}; see also~\cite[Section~1.13]{LiebLoss}. The convolution kernel $2\log((X-b)/b)/X$ is classical. It is the kernel denoted by $H(w)$ in~\cite[p.~11, after (2.8)]{LS}.
 \item \emph{Half-line argument.} The endpoint-and-continuation strategy follows~\cite[(3.11), Section~3.3, pp.~23--24]{LS}. In~\cite{YuA}, it was implemented by proving that $L\,K(L)$ increases. Here $K(L)$ itself increases (Lemma~\ref{lem:tail}).
 \item \emph{Smooth numbers.} The recursion for the smooth numbers is of Chebyshev--Hildebrand type (cf.~\cite{Hildebrand}). The version for odd squarefree moduli is from~\cite{Yu}.
-\item \emph{Explicit inputs.} These are due to Lee and Nosal~\cite{LN}, to Ernvall-Hyt\"onen and Paloj\"arvi~\cite{EP} through~\cite[Lemma~3]{BS}, to Bordignon and Starichkova~\cite[Lemma~5]{BS}, and to Iwaniec and Kowalski~\cite[Proposition~5.7 and Theorem~7.13]{IK}. They are the same as in~\cite{YuA} and~\cite{Yu}. Unlike the half-line argument of~\cite{Yu}, this proof does not use the bounds of Schoenfeld and Lee.
+\item \emph{Explicit inputs.} These are due to Lee and Nosal~\cite{LN}, to Ernvall-Hyt\"onen and Paloj\"arvi~\cite{EP} through~\cite[Lemma~3]{BS}, to Bordignon and Starichkova~\cite[Lemma~5]{BS}, and to Iwaniec and Kowalski~\cite[Proposition~5.7 and Theorem~7.13]{IK}. The half-line estimates use these inputs. On the finite slabs the small-conductor estimate also uses E.~S.~Lee's GRH bound for $\vartheta(x,\chi)$~\cite[Cor.~4.4]{Lee}.
 \item \emph{Classical tools.} These are Weil's explicit formula, the Fej\'er kernel and Gauss's integral for the digamma function. The primality test of Section~\ref{sec:bls} is due to Brillhart, Lehmer and Selfridge~\cite{BLS}. The induction in Section~\ref{sec:sums} is Richert's~\cite{Richert49}.
 \item \emph{Deleted primes.} The deletion of primes is from~\cite{Yu}. The comparison with $F$ and $f$ in its section on deterministic sieve weights has $\log X'$ as the final coordinate. It allows any primes that divide the even number $N$ to be missing, and it uses the same values of $k$, $\beta$, $u_0$ and $X_0$ and the same $65$ checks for the $16$ heads. Proposition~\ref{prop:comparison} states this for any set of deleted primes and any admissible final coordinate, and we prove it in the form of~\cite{YuA}.
 \end{itemize}
 
 \subsection{What was read}\label{sec:reading}
-\emph{For the first paper.} The statements in Section~\ref{sec:related} about~\cite{GT}, \cite[Theorem~5]{Wu}, \cite[Theorem~1.2]{MS}, \cite{Richert50}, \cite{Klove}, \cite{Folkman} and the OEIS are taken from~\cite{YuA}. The exceptions are the remark on the exponent $\frac1{10}$ and the consequences for this paper. For~\cite{YuA}, we read the statements of~\cite[Theorem~6.1]{GT} with its footnote, \cite[Theorem~5]{Wu} and~\cite[Theorem~1.2]{MS}, Folkman's Theorem~1.2, and the text of the two OEIS entries. What is said about~\cite{Klove} relies on GPT-6 Pro's review of~\cite{YuA}. GPT-6 Pro read the text of~\cite{Klove}, and it knew Richert's criterion~\cite{Richert49} from there. For~\cite{Richert50} it found only the publisher's data. We did not read these sources again for this paper. For~\cite{YuA}, the statements of the explicit inputs in~\cite{LN} and~\cite{BS} were compared with the arXiv versions (Section~\ref{sec:status}). For the present paper, we checked the description of~\cite{Yu} in Section~\ref{sec:credits} against the text of~\cite{Yu}.
+In the earlier version~2 check, the hypothesis on $x_0$, the nonprincipal-character bound and the constants for $\log x_0=90$ were compared with arXiv:2301.13457v2. GPT-6 Pro's subsequent review identified a missing main term in the preprint derivation. The finite slabs now use Theorem~4.2, Corollary~4.4 and the corrected Table~5 of the published paper~\cite{Lee}. Lemma~\ref{lem:v2-sweep} gives the proof of the finite-slab sweep. The remaining source checks in this subsection concern version~1.
+\emph{For the Bertrand-postulate paper.} The statements in Section~\ref{sec:related} about~\cite{GT}, \cite[Theorem~5]{Wu}, \cite[Theorem~1.2]{MS}, \cite{Richert50}, \cite{Klove}, \cite{Folkman} and the OEIS are taken from~\cite{YuA}. The exceptions are the remark on the exponent $\frac1{10}$ and the consequences for this paper. For~\cite{YuA}, we read the statements of~\cite[Theorem~6.1]{GT} with its footnote, \cite[Theorem~5]{Wu} and~\cite[Theorem~1.2]{MS}, Folkman's Theorem~1.2, and the text of the two OEIS entries. What is said about~\cite{Klove} relies on GPT-6 Pro's review of~\cite{YuA}. GPT-6 Pro read the text of~\cite{Klove}, and it knew Richert's criterion~\cite{Richert49} from there. For~\cite{Richert50} it found only the publisher's data. We did not read these sources again for this paper. For~\cite{YuA}, the statements of the explicit inputs in~\cite{LN} and~\cite{BS} were compared with the arXiv versions (Section~\ref{sec:status}). For the present paper, we checked the description of~\cite{Yu} in Section~\ref{sec:credits} against the text of~\cite{Yu}.
 
 \emph{Read by GPT-6 Pro during its review of this work.} GPT-6 Pro reported that it read the parts listed below. We did not check these readings. For~\cite{Ross}, \cite{Cai}, \cite{Kan56}, \cite{Lewulis}, \cite{BJS}, \cite{GTe}, \cite{Ratliff} and~\cite{BinChen}, our descriptions rely on this report alone. This also applies to the remark on the exponent $\frac1{10}$ in~\cite{GT}, to the exponent in~\cite{CL}, and to what we say about fixed even shifts in~\cite{Chen}.
 \begin{itemize}
 \item \emph{Publications.}
  \begin{itemize}
  \item Chen~\cite{Chen}: the theorem statements on pp.~157--158, in a machine-read scan of the English version. They include the one on even shifts (Theorem~II).
- \item Cai and Lu~\cite{CL}: the first two pages. Wu~\cite{Wu}: the introduction, Theorem~5 and the reduction in Section~10.
+ \item Cai and Lu~\cite{CL}: the opening two pages. Wu~\cite{Wu}: the introduction, Theorem~5 and the reduction in Section~10.
  \item Ross~\cite{Ross}: the theorem statements. The machine-read text was unreliable, so we give no exponent.
- \item Kan~\cite{Kan56}: the first page and the two theorem statements. For another paper, Kan~\cite{Kan203}, it found only the bibliographic data. That paper was not obtained, which is a limit of this search.
+ \item Kan~\cite{Kan56}: the opening page and the two theorem statements. For another paper, Kan~\cite{Kan203}, it found only the bibliographic data. That paper was not obtained, which is a limit of this search.
  \item Cai~\cite{Cai}: the opening theorem (fixed shift $2$). Lewulis~\cite{Lewulis}: Theorem~1.3 and Corollary~1.4. Runbo Li~\cite{RLi}: the definitions and opening theorems of Part~II. According to the report, its result on twin primes has the fixed shift $2$ and no numerical starting point.
  \item Green and Tao~\cite{GT}: Section~6. Matom\"aki and Shao~\cite{MS}: Theorem~1.2 and its proof in Section~5.
  \end{itemize}
@@ -264,7 +282,7 @@ So the interval in Theorem~\ref{thm:window} is $(x,c_0x)$, and $e^{2\lambda}=c_0
 \begin{equation}\label{eq:hrange}
  -\tfrac{c_0}2x\le h\le c_0x .
 \end{equation}
-\textbf{In Sections~\ref{sec:weight}--\ref{sec:concl} we always assume that $L\ge780$.} This holds when $\log X\ge780$. The letters $p,q,r,s$ denote primes, with the following exceptions: $s$ is also a complex variable in Sections~\ref{sec:weight} and~\ref{sec:zeros}, the argument of $F$ and $f$, and $j/512$ in Section~\ref{sec:smooth}; and $q$ is a modulus in the statement of GRH. A nontrivial zero of an $L$-function is written $\vr=\frac12+i\gamma$. Euler's constant is $\gE$, and the conductor of a character is $\ff$. The parity of $\chi$ is $\kappa\in\{0,1\}$, with $\chi(-1)=(-1)^\kappa$ and $\kappa=0$ for $\zeta$. The digamma function is $\psi=\Gamma'/\Gamma$. We fix the following exact decimals:
+We use a lower bound $L\ge L_B$. In the version~1 estimates of Sections~\ref{sec:weight}--\ref{sec:concl}, $L_B=780$, which holds when $\log X\ge780$. Section~\ref{sec:v2} uses $L_B=U_-$ on each slab and $L_B=U_{\rm join}$ on each half-line. The letters $p,q,r,s$ denote primes, with the following exceptions: $s$ is also a complex variable in Sections~\ref{sec:weight} and~\ref{sec:zeros}, the argument of $F$ and $f$, and $j/512$ in Section~\ref{sec:smooth}; and $q$ is a modulus in the statement of GRH. A nontrivial zero of an $L$-function is written $\vr=\frac12+i\gamma$. Euler's constant is $\gE$, and the conductor of a character is $\ff$. The parity of $\chi$ is $\kappa\in\{0,1\}$, with $\chi(-1)=(-1)^\kappa$ and $\kappa=0$ for $\zeta$. The digamma function is $\psi=\Gamma'/\Gamma$. We fix the following exact decimals:
 \begin{equation}\label{eq:params}
 \begin{gathered}
  a=\tfrac1{10},\quad b=\tfrac3{10},\quad c=1-2b=\tfrac4{10},\quad \eta=\tfrac12,\\
@@ -300,7 +318,7 @@ $\sum^*_{\chi\bmod\ff}$ & sum over the primitive characters modulo $\ff$\\
 \label{tab:notation}
 \end{table}
 
-The following facts are certified at $L=780$, or directly if they do not involve $L$. They hold for every $L\ge780$.
+The following are the version~1 conditions for (\ref{eq:params}), checked at $L_B=780$ or directly for constants. The corresponding profile conditions are given in Lemmas~\ref{lem:hyp} and~\ref{lem:norms}, Proposition~\ref{prop:remainder} and Section~\ref{sec:v2}.
 \begin{enumerate}
 \item[(P1)] $0<a<b<c<1-b$, $a>\frac1{12}$, $b>\frac14$ and $3b<1-1.5/780$. Moreover $a+3b=1$ exactly, so
 \begin{equation}\label{eq:cutoff}
@@ -318,7 +336,7 @@ The shift $h$ enters the proof in five places.
 \begin{equation}\label{eq:nrange}
  1<0.495x<n<2.02x<N .
 \end{equation}
-Indeed, $n>x-\frac{c_0}2x=0.495x$ and $n<2c_0x=2.02x$. The first inequality holds because $x$ is large. The lower bound $n>0.495x$ also holds for every real $v>x$ in place of $p$. So both signs of $h$ give a positive $n$ of size at most $N$. Moreover,
+Indeed, $n>x-\frac{c_0}2x=0.495x$ and $n<2c_0x=2.02x$. The bound $1<0.495x$ holds because $x$ is large. The lower bound $n>0.495x$ also holds for every real $v>x$ in place of $p$. So both signs of $h$ give a positive $n$ of size at most $N$. Moreover,
 \begin{equation}\label{eq:coprime}
  \text{no prime }p>x\text{ divides }h .
 \end{equation}
@@ -334,7 +352,7 @@ Such a $p$ is odd. If it divided the nonzero even integer $h$, then so would $2p
 
 \section{Explicit inputs}\label{sec:inputs}
 
-The cited inputs are theorems from published papers or preprints and from two books. We use them in the ranges stated here. They are the same inputs as in~\cite{YuA}. The cutoffs $z$, $y$ and $H_i$ are larger here than in~\cite{YuA}. No input is needed in a range beyond those stated below.
+The explicit inputs for the version~1 estimates and the half-lines are those used in~\cite{YuA}. The finite slabs also use the character bound of Lee~\cite{Lee} listed below.
 
 \begin{lemma}[Lee--Nosal {\cite[Cor.~1.3, (4)--(7)]{LN}}]\label{lem:LN}
 Assume RH. Then
@@ -347,7 +365,7 @@ Assume RH. Then
 Here $c_{\mathrm{I}}=0.26149\ldots$ and $c_{\mathrm{II}}=-1.33258\ldots$ are constants. Taking limits from below, the same bounds hold for sums and products over $p<t$ when $t$ is larger than the stated endpoint.
 \end{lemma}
 
-So, for $t\ge24.4$, each of the last three bounds is exactly $e(\log t)=3\log t/(8\pi\sqrt t)$. We use these three bounds only for $t\ge z$ and for $t\ge10^8$, and $z>10^8$ by (P4). We use the first bound only for $t\ge44$. The constant in $e$ matters: at $t=10^8$, the comparison (\ref{eq:tailratio}) exceeds $k$ by only about $1.93\cdot10^{-8}$.
+So, for $t\ge24.4$, each of the last three bounds is exactly $e(\log t)=3\log t/(8\pi\sqrt t)$. We use these three bounds only for $t\ge z$ and for $t\ge10^8$, and $z>10^8$ by (P4). We use the bound for $\sum(\log p)/p$ only for $t\ge44$. The constant in $e$ matters: at $t=10^8$, the comparison (\ref{eq:tailratio}) exceeds $k$ by only about $1.93\cdot10^{-8}$.
 
 \begin{lemma}[{\cite[Lemma~3]{BS}}, from~\cite{EP}]\label{lem:BS3}
 Assume GRH. If $X_2\ge4\cdot10^{18}$, $3\le d\le\sqrt{X_2}$, $t\ge X_2$ and $(\mathsf c,d)=1$, then
@@ -388,6 +406,14 @@ For complex $a_n$ and real $X,Q\ge1$,
  \sum_{\ff\le Q}\frac \ff{\varphi(\ff)}\sumstar_{\chi\bmod \ff}\Big|\sum_{n\le X}a_n\chi(n)\Big|^2\le(X+Q^2)\sum_{n\le X}|a_n|^2 .
 \]
 \end{lemma}
+
+Under GRH, for $q\ge3$, $\chi\ne\chi_0\pmod q$ and $x\ge x_0\ge\max\{e^{10},q\}$, the nonprincipal case of Corollary~4.4 in the published version of~\cite{Lee} gives
+\[
+ |\vartheta(x,\chi)|\le
+ \left(\frac{\log x}{8\pi}+\frac{\log q}{2\pi}+1.44270+\Omega_0(x_0)\right)
+ \sqrt x\log x+\Omega_1(x_0)\sqrt x+\Omega_2(x_0).
+\]
+The condition on $x_0$ comes from Theorem~4.2 of~\cite{Lee}. The constants are those of the published Table~5, whose caption identifies its entries as admissible for Theorems~4.1 and~4.2. Theorem~4.3 carries these constants into Corollary~4.4, whose printed hypothesis is $x\ge\max\{e^{10},q\}$. We use the specialization in Lemma~\ref{lem:v2-lee} for the weighted prime columns on the finite slabs.
 
 We also use the following.
 \begin{itemize}
@@ -457,6 +483,21 @@ The script compares this formula with a direct integral.
 \end{equation}
 This bound includes all three corners of the tent (the two ends and the peak). They are the three point masses of $T_\lambda''$.
 
+\emph{Prime columns on the finite slabs.} Section~\ref{sec:v2-switch} sums a translated weight over primes against a nonprincipal character. Partial summation there uses the following specialization of the input from Section~\ref{sec:inputs}.
+
+\begin{lemma}[Lee, finite-slab specialization]\label{lem:v2-lee}
+Assume GRH. Let $3\le q\le e^{90}$ and let $\chi\ne\chi_0$ be a Dirichlet character modulo $q$. If $\log v\ge119$, then $|\vartheta(v,\chi)|<\sqrt v\log^2 v/4$.
+\end{lemma}
+
+\begin{proof}
+Apply Corollary~4.4 of the published paper~\cite{Lee} with the Table~5 constants under the hypotheses of Theorem~4.2, as stated in Section~\ref{sec:inputs}. Take $x=v$ and $x_0=e^{90}$. Since $3\le q\le e^{90}$ and $\log v\ge119$, we have $v\ge x_0\ge\max\{e^{10},q\}$. The row $\log x_0=90$ gives $\Omega_0=4.24089$, $\Omega_1=2.60976\cdot10^{-16}$ and $\Omega_2=-2.7664\cdot10^{22}$. Discard the negative term $\Omega_2$ and use $\log q\le\log v$. After division by $\sqrt v\log^2 v$, the result is at most
+\[
+ \frac1{8\pi}+\frac1{2\pi}+\frac{1.44270+4.24089}{119}
+       +\frac{2.60976\cdot10^{-16}}{119^2}<0.246704939369071<\frac14 .
+\]
+The last summand bounds $\Omega_1/\log^2 v$. The strict inequality is checked by \texttt{lee.slab}.
+\end{proof}
+
 \section{Zeros and primes in progressions}\label{sec:zeros}
 
 \subsection{Heights of the horizontal edges}\label{sec:heights}
@@ -500,11 +541,11 @@ Since $\chi$ is primitive, $\delta_\chi=1$ exactly if $\ff=1$, that is, if $L(s,
  \sum_n\Lambda(n)\chi(n)W(n)=\frac1{2\pi i}\int_{(2)}\Big(-\frac{L'}L(s,\chi)\Big)\Phi(s)\,ds .
 \end{equation}
 
-\emph{The horizontal edges.} Fix an integer $n\ge0$ and put $\varsigma_n=-(\kappa+2n+1)$. We shift the line of integration to $\Re s=\varsigma_n$. The horizontal edges are at the heights $\pm T_j$ of Lemma~\ref{lem:heights}, and we first let $j\to\infty$. For $-\frac12\le\Re s\le2$ on these edges, $L'/L=O(\log^2(\ff(T_j+2)))$. For $\varsigma_n\le\Re s<-\frac12$ we use the functional equation
+\emph{The horizontal edges.} Fix an integer $n\ge0$ and put $\varsigma_n=-(\kappa+2n+1)$. We shift the line of integration to $\Re s=\varsigma_n$. The horizontal edges are at the heights $\pm T_j$ of Lemma~\ref{lem:heights}, and we let $j\to\infty$. For $-\frac12\le\Re s\le2$ on these edges, $L'/L=O(\log^2(\ff(T_j+2)))$. For $\varsigma_n\le\Re s<-\frac12$ we use the functional equation
 \begin{equation}\label{eq:fe}
  \frac{L'}L(s,\chi)=-\frac{L'}L(1-s,\bar\chi)-\log\frac \ff\pi-\frac12\psi\Big(\frac{s+\kappa}2\Big)-\frac12\psi\Big(\frac{1-s+\kappa}2\Big).
 \end{equation}
-Here $\Re(1-s)>\frac32$, so the first term on the right is bounded. The two digamma terms are $O(\log(|s|+2))$. For the first of them we use $\psi(w)=\psi(1-w)-\pi\cot(\pi w)$; the cotangent is bounded for $|\Im w|\ge1$. By (\ref{eq:Phigen}) with $n$ fixed, $\Phi(s)=O_{x,n}(T_j^{-2})$ on the edges. So the horizontal integrals tend to $0$.
+Here $\Re(1-s)>\frac32$, so the logarithmic derivative on the right is bounded. The two digamma terms are $O(\log(|s|+2))$. For $w=(s+\kappa)/2$ we use $\psi(w)=\psi(1-w)-\pi\cot(\pi w)$; the cotangent is bounded for $|\Im w|\ge1$. By (\ref{eq:Phigen}) with $n$ fixed, $\Phi(s)=O_{x,n}(T_j^{-2})$ on the edges. So the horizontal integrals tend to $0$.
 
 \emph{The new line.} On $\Re s=\varsigma_n$ we have $\Re((s+\kappa)/2)=-n-\frac12$, a half-integer. So the cotangent is bounded there, because $|\cot(\pi(-n-\frac12+iv))|=|\tanh(\pi v)|$. Also $\Re(1-s)\ge2$. Hence $L'/L=O(\log(\ff(|s|+2)))$ on this line. By (\ref{eq:Phigen}), $|\Phi(s)|\le\frac4{\lambda|s-1/2|^2}x^{\varsigma_n}$, since $\varsigma_n-\frac12<0$. So the integral over $\Re s=\varsigma_n$ is $O_{\ff,\lambda}(x^{\varsigma_n}\log(n+3))$. It tends to $0$ as $n\to\infty$, because $x>1$.
 
@@ -513,7 +554,7 @@ Here $\Re(1-s)>\frac32$, so the first term on the right is bounded. The two diga
 \item[(R1)] \emph{Nontrivial zeros, for every $\chi$.} The residue at $\vr$, counted with multiplicity, is $-\Phi(\vr)$. Its absolute value is $x^{1/2}\cQ_\lambda(\gamma)$, by (\ref{eq:Phicrit}).
 \item[(R2)] \emph{Trivial zeros, for $\ff>1$.} They are $s=-\kappa-2n$ with $n\ge0$, and they are simple. The residue is $-\Phi(-\kappa-2n)$. If $\chi$ is even, these zeros include $s=0$. There is no other pole: in particular, there is none at $s=1$.
 \item[(R3)] \emph{$\zeta$, that is, $\ff=1$: the pole of $\zeta$ at $s=1$.} The residue is $+\Phi(1)=M$.
-\item[(R4)] \emph{$\zeta$: trivial zeros.} They are $s=-2n$ with $n\ge1$, and they are simple. The residue is $-\Phi(-2n)$. The first one is at $-2$. Nothing arises at $s=0$, because $\zeta'/\zeta$ is regular there and $\Phi$ is entire.
+\item[(R4)] \emph{$\zeta$: trivial zeros.} They are $s=-2n$ with $n\ge1$, and they are simple. The residue is $-\Phi(-2n)$. The largest is $-2$. Nothing arises at $s=0$, because $\zeta'/\zeta$ is regular there and $\Phi$ is entire.
 \end{enumerate}
 By (\ref{eq:Phireal}), all the trivial zeros in (R2) or (R4) together contribute at most $\lambda\sum_{n\ge0}x^{-2n}\le\frac43\lambda<1$ in absolute value, because $x\ge2$. This proves (\ref{eq:explicit}).
 \end{proof}
@@ -564,7 +605,7 @@ After a shift to $\Re s=\frac12$, (\ref{eq:inversion}) shows that $\frac1{2\pi i
 
 \emph{Gamma factor.} This part is $\frac1{2\pi i}\int_{(3/2)}\cT_\lambda(s)\psi((s+\kappa)/2)\,ds$. Shift the line to $\Re s=\frac12$. No pole of $\psi((s+\kappa)/2)$ has $\Re s>0$, and the horizontal parts vanish because the integrand is $O(|s|^{-2}\log|s|)$. The result is $\frac1{2\pi}\int\cQ_\lambda(\xi)\psi(\frac14+\frac\kappa2+\frac{i\xi}2)\,d\xi$. It is real, because $\cQ_\lambda$ is even and $\psi(\bar w)=\overline{\psi(w)}$. So it equals $\frac1{2\pi}\int\cQ_\lambda(\xi)\Re\psi(\frac14+\frac\kappa2+\frac{i\xi}2)\,d\xi$.
 
-The left side of (\ref{eq:twolines}) is $\sum_\vr\cQ_\lambda(\gamma)-2\delta_\chi\cT_\lambda(1)$. This proves (\ref{eq:zerosum}) with the first form (\ref{eq:Z1}) of $Z_\kappa$.
+The left side of (\ref{eq:twolines}) is $\sum_\vr\cQ_\lambda(\gamma)-2\delta_\chi\cT_\lambda(1)$. This proves (\ref{eq:zerosum}) with the form (\ref{eq:Z1}) of $Z_\kappa$.
 
 \emph{The second form.} Gauss's integral says that, for $\Re w>0$,
 \begin{equation}\label{eq:gauss}
@@ -762,7 +803,7 @@ where $p'$ runs over primes. For a listed prime $p$, we call $X_p$ the \emph{coo
 \[
  \Lam\prod_{\substack{13\le p'<X'\\p'\notin\cD}}(1-g_{p'}).
 \]
-It is $X_p$ for the first listed prime $p\ge13$, and it is $\Lam$ if there is no such prime. Deleting primes removes factors that are smaller than $1$. So, for every prime $p$ with $13\le p<X'$,
+It is $X_p$ for the least listed prime $p\ge13$, and it is $\Lam$ if there is no such prime. Deleting primes removes factors that are smaller than $1$. So, for every prime $p$ with $13\le p<X'$,
 \begin{equation}\label{eq:monotone}
  X_p\ge\Lam\prod_{p\le p'<X'}(1-g_{p'})=\frac{\cV(X')\Lam}{\cV(p)} ,
 \end{equation}
@@ -776,7 +817,7 @@ Let $X'\ge13$, let $\cD$ be any set of odd primes, and let $\Lam$ be admissible 
 \end{proposition}
 
 \begin{proof}
-\emph{Start.} By (\ref{eq:monotone}) and the first part of (\ref{eq:hyp}), the coordinate after the head is at least $\cV(X')\Lam/\cV(13)\ge X_0$. As $X$ increases, $F(T/X)$ increases, $f(T/X)$ decreases, and the condition $T\ge X$ becomes more restrictive. So (\ref{eq:comparison}) after the head follows from Lemma~\ref{lem:head}. The number $X_0$ there is the same for all $16$ heads.
+\emph{Start.} By (\ref{eq:monotone}) and the inequality $\cV(X')\Lam\ge u_0$, the coordinate after the head is at least $\cV(X')\Lam/\cV(13)\ge X_0$. As $X$ increases, $F(T/X)$ increases, $f(T/X)$ decreases, and the condition $T\ge X$ becomes more restrictive. So (\ref{eq:comparison}) after the head follows from Lemma~\ref{lem:head}. The number $X_0$ there is the same for all $16$ heads.
 
 \emph{Induction over the listed primes $p\ge13$.} Let $X=X_p$ and $X_{\mathrm n}=X/(1-g_p)$. Let $V$ be the mass before $p$, and let $U_{\mathrm{new}}$, $A_{\mathrm{new}}$ and $V_{\mathrm{new}}$ refer to the list with $p$. Suppose that (\ref{eq:comparison}) holds before $p$. The coordinates increase along the list, so $X\ge X_0>\beta$. By (\ref{eq:monotone}) and (\ref{eq:hyp}), also $X\ge k\log p$. The rest of the proof uses no other properties of the coordinates. We use Lemma~\ref{lem:massrec} throughout, and we call the polynomials at the cap $d=\lfloor e^{B-\log p}\rfloor$ the \emph{child}.
 \begin{itemize}
@@ -808,7 +849,13 @@ If $X'=13$, the inner maximum is omitted. The numerical tests in Section~\ref{se
 From now on, $\cD$ is the set of odd primes that divide $h$, and $\cV_h=\cV_\cD$.
 
 \begin{lemma}\label{lem:hyp}
-Assume RH. Let $L\ge780$ and let $X'$ be $z$ or $y$. Then $\log X'$ is admissible for $X'$, and
+Assume RH. Let $L\ge L_B$, $N=e^L$, $0<|h|<N$, $a=1/10<b$, $z=N^a$ and $y=N^b$. Retain $k,\epsilon,u_0$ from (\ref{eq:params}). Put $z_B=e^{aL_B}$ and suppose
+\[
+ z_B>10^8,\quad e(aL_B)<\epsilon,\quad
+ \frac{1+e(aL_B)}{1-1/(z_B-2)}<1+\epsilon,\quad
+ (1+1/(z_B-2))^{10}<1+\epsilon .
+\]
+For $X'=z$ or $y$, $\log X'$ is admissible for $X'$, and
 \begin{equation}\label{eq:VC}
  1-\epsilon<\frac{\cV(X')\log X'}{C_*}<1+\epsilon,\qquad(1-\epsilon)C_*>u_0 .
 \end{equation}
@@ -829,9 +876,9 @@ Put $P_\infty=\prod_{p>2}(1-(p-1)^{-2})$. The second product in (\ref{eq:Vt}) li
  (1-e(\log t))\,C_*\le\cV(t)\log t&\le\frac{(1+e(\log t))\,C_*}{1-1/(t-2)},\label{eq:Vlog}\\
  \frac1{\cV(t)\log t}&\ge\frac{1-e(\log t)}{C_*}\Big(1-\frac1{t-2}\Big).\label{eq:Vinv}
 \end{align}
-The bound (\ref{eq:Vinv}) comes from the inverse Mertens product. At $t=X'\ge z$ the corrections in (\ref{eq:Vlog}) are largest at $t=N^a$ with $L=780$, and the script checks them there. This gives the first part of (\ref{eq:VC}). The script also bounds $C_*$ from below, by its partial product over the primes below $10^8$ times $1-1/(10^8-2)$. With this bound it checks that $(1-\epsilon)C_*>u_0$. The two parts of (\ref{eq:VC}) give the first part of (\ref{eq:hyp}) with $\Lam=\log X'$.
+The bound (\ref{eq:Vinv}) comes from the inverse Mertens product. At $t=X'\ge z$ the corrections in (\ref{eq:Vlog}) are largest at $t=z_B$. The base comparisons are made in \texttt{ext\_certificate.fixed} or \texttt{check.fixed}, which also check $1/z_B<\epsilon$ and $1-e(aL_B)>1-\epsilon$. This gives the two-sided bound in (\ref{eq:VC}). The script also bounds $C_*$ from below, by its partial product over the primes below $10^8$ times $1-1/(10^8-2)$. With this bound it checks that $(1-\epsilon)C_*>u_0$. The two parts of (\ref{eq:VC}) give the inequality $\cV(X')\Lam\ge u_0$ with $\Lam=\log X'$.
 
-\emph{Primes $13\le p<10^8$.} Such a prime can occur in (\ref{eq:hyp}) only if it is smaller than $X'$; here $X'\ge z>10^8$. By the first part of (\ref{eq:hyp}), $\cV(X')\log X'/\cV(p)\ge u_0/\cV(p)$. The script enumerates all $5{,}761{,}454$ odd primes below $10^8$ and checks that $u_0/\cV(p)>k\log p$ for every prime $p$ with $13\le p<10^8$ (certified).
+\emph{Primes $13\le p<10^8$.} Such a prime can occur in (\ref{eq:hyp}) only if it is smaller than $X'$; here $X'\ge z>10^8$. By the inequality $\cV(X')\Lam\ge u_0$, $\cV(X')\log X'/\cV(p)\ge u_0/\cV(p)$. The script enumerates all $5{,}761{,}454$ odd primes below $10^8$ and checks that $u_0/\cV(p)>k\log p$ for every prime $p$ with $13\le p<10^8$ (certified).
 
 \emph{Primes $p\ge10^8$.} By (\ref{eq:VC}) and (\ref{eq:Vinv}) at $t=p$,
 \begin{equation}\label{eq:tailratio}
@@ -839,7 +886,7 @@ The bound (\ref{eq:Vinv}) comes from the inverse Mertens product. At $t=X'\ge z$
 \end{equation}
 The right side increases for $p\ge10^8$. At $10^8$ it is larger than $k$ (certified). So $\log X'$ is admissible.
 
-\emph{The primes that divide $h$.} By definition, $\cV_h(z)=\fS_z(h)\,\cV(z)$, because $(1-g_p)^{-1}=(p-1)/(p-2)$. This and (\ref{eq:VC}) give the first part of (\ref{eq:Vh}). Let $i$ be the number of primes $p\ge z$ that divide $h$. Then $z^i\le|h|\le c_0x<N$, so $i<1/a=10$. Each of these primes contributes a factor $(p-1)/(p-2)\le1+1/(z-2)$ to $\fS(h)/\fS_z(h)$. If $p<y$, then it contributes the same factor to $\cV_h(y)/(\fS_z(h)\cV(y))$. These ratios have no other factors. So both are between $1$ and $(1+1/(z-2))^{10}<1+\epsilon$, by (P4). With (\ref{eq:VC}), this proves the rest.
+\emph{The primes that divide $h$.} By definition, $\cV_h(z)=\fS_z(h)\,\cV(z)$, because $(1-g_p)^{-1}=(p-1)/(p-2)$. This and (\ref{eq:VC}) give the lower bound at $z$ in (\ref{eq:Vh}). Let $i$ be the number of primes $p\ge z$ that divide $h$. Then $z^i\le|h|<N$, so $i<1/a=10$. Each of these primes contributes a factor $(p-1)/(p-2)\le1+1/(z-2)$ to $\fS(h)/\fS_z(h)$. If $p<y$, then it contributes the same factor to $\cV_h(y)/(\fS_z(h)\cV(y))$. These ratios have no other factors. So both are between $1$ and $(1+1/(z-2))^{10}<1+\epsilon$, by the last base condition. With (\ref{eq:VC}), this proves the rest.
 \end{proof}
 
 \section{The weighted count and the ordinary sum}\label{sec:count}
@@ -862,7 +909,7 @@ Let $p$ be a prime with $x<p<c_0x$, put $n=p+h$, and suppose that $J_z(n)=1$. Th
 \end{lemma}
 
 \begin{proof}
-By Section~\ref{sec:shift}, $n$ is odd and coprime to $h$. So none of its prime factors divides $2h$. Since $J_z(n)=1$, all of them are at least $z$. For the same reason, $k_n$ is the number of all distinct medium primes that divide $n$. By (\ref{eq:nrange}) and (\ref{eq:cutoff}), $1<n<N=zy^3$. The right side of (\ref{eq:chen}) is at least $0$, so we may assume that $k_n\le1$. If $n$ is not squarefree, then the right side is at least $1$. This covers squares of primes and $n=q^2r$, for example. So let $n$ be squarefree; its prime factors are then distinct. Since $n>1$, there is at least one. If there are one or two, then the first indicator is $1$. Suppose that there are at least three.
+By Section~\ref{sec:shift}, $n$ is odd and coprime to $h$. So none of its prime factors divides $2h$. Since $J_z(n)=1$, all of them are at least $z$. For the same reason, $k_n$ is the number of all distinct medium primes that divide $n$. By (\ref{eq:nrange}) and (\ref{eq:cutoff}), $1<n<N=zy^3$. The right side of (\ref{eq:chen}) is at least $0$, so we may assume that $k_n\le1$. If $n$ is not squarefree, then the right side is at least $1$. This covers squares of primes and $n=q^2r$, for example. So let $n$ be squarefree; its prime factors are then distinct. Since $n>1$, there is at least one. If there are one or two, then the prime-or-semiprime indicator is $1$. Suppose that there are at least three.
 \begin{itemize}
 \item \emph{At least four prime factors.} At most one of them is medium. If exactly one is medium, then at least three others are large, and $n\ge zy^3$. If none is medium, then $n\ge y^4\ge zy^3$. Both contradict $n<zy^3$.
 \item \emph{Three prime factors and $k_n=1$.} Only the medium factor can be $q$, because $r,s\ge y$ and the medium factor is less than $y$. The two large factors are distinct, so they can be ordered in $2$ ways. So $\frac14\Tri(n)=\frac24=\frac12$, which equals the left side.
@@ -899,7 +946,7 @@ For the ordinary sum we use the polynomials of Section~\ref{sec:recursion} with 
  &\ge\sum_vw_v\,A(H_1)(n_v)-\frac12\sum_{\substack{z\le q<y\\q\nmid h}}\ \sum_{v:\,q\mid n_v}w_v\,U(H_2/q)(n_v).
 \end{aligned}
 \end{equation}
-The caps are $\lfloor H_1\rfloor$ and $\lfloor H_2/q\rfloor$, and Lemma~\ref{lem:pointwise} gives $A\le J_z\le U$. The moduli are squarefree products of listed primes and, for $q$, numbers $qd'$, where $d'$ is such a product. Since $d'$ has only prime factors smaller than $z\le q$, we have $q\nmid d'$. Also $qd'\le H_2$. So every modulus $d$ is squarefree, satisfies $\gcd(d,2h)=1$, and is at most $H_1$ or $H_2$. The event $d\mid n_v$ means that $v\equiv-h\pmod d$. So Lemma~\ref{lem:progression} applies to every modulus, with $H=H_1$ in the first sum and $H=H_2$ in the second.
+The caps are $\lfloor H_1\rfloor$ and $\lfloor H_2/q\rfloor$, and Lemma~\ref{lem:pointwise} gives $A\le J_z\le U$. The moduli are squarefree products of listed primes and, for $q$, numbers $qd'$, where $d'$ is such a product. Since $d'$ has only prime factors smaller than $z\le q$, we have $q\nmid d'$. Also $qd'\le H_2$. So every modulus $d$ is squarefree, satisfies $\gcd(d,2h)=1$, and is at most $H_1$ or $H_2$. The event $d\mid n_v$ means that $v\equiv-h\pmod d$. So Lemma~\ref{lem:progression} applies to every modulus, with $H=H_1$ in the initial sum and $H=H_2$ in the second.
 
 \subsection{The main term of the ordinary sum}\label{sec:ordmain}
 By Lemma~\ref{lem:progression}, the main term is
@@ -946,7 +993,7 @@ Next, $(sf)'=F(s-1)$. So for $4\le s\le6$,
  &=2G\log(s-1)+2G\int_0^{s-4}\frac{\log(1+v)}{2+v}\int_{v+3}^{s-1}\frac{dw}w\,dv\\
  &=2G\{\log(s-1)+\cI_0(s)\}.
 \end{align*}
-Put $s=t_1/a$ and divide by $sa=t_1$. This is the first formula.
+Put $s=t_1/a$ and divide by $sa=t_1$. This proves the formula for $f(t_1/a)/a$.
 
 For the second formula, put $s_*=t_*/a$ and substitute $u=t_*-aw=a(s_*-w)$, $du=-a\,dw$. Then
 \[
@@ -1023,7 +1070,7 @@ If rounding makes the result larger than $D_{j-1}$, we keep $D_{j-1}$. So the se
 \begin{equation}\label{eq:037}
  \sum_{\substack{w\le p<z\\p\ge3}}\frac{\log p}p\le\log\frac zw+0.37 .
 \end{equation}
-For $w\ge44$ this follows from the first bound in Lemma~\ref{lem:LN}. The error at $z$ is at most $0.001$, and the error at $w$ is at most $0.26$. Indeed, $3t^2e^{-t/2}/(8\pi)$ has its maximum over $t\ge0$ at $t=4$ and decreases for $t\ge4$. For $w<44$ we use this bound from $44$ on, and add the finite bound $\sum_{w\le p<44}(\log p)/p\le\log(44/w)+0.108$. It is enough to check the finite bound at the primes $w=p$, and the script does so. Finally, $0.26+0.001+0.108<0.37$. Integrating (\ref{eq:037}) over the levels of the step function bounds the sum over $p$ in (\ref{eq:logcount}) by
+For $w\ge44$ this follows from the bound for $\sum(\log p)/p$ in Lemma~\ref{lem:LN}. The error at $z$ is at most $0.001$, and the error at $w$ is at most $0.26$. Indeed, $3t^2e^{-t/2}/(8\pi)$ has its maximum over $t\ge0$ at $t=4$ and decreases for $t\ge4$. For $w<44$ we use this bound from $44$ on, and add the finite bound $\sum_{w\le p<44}(\log p)/p\le\log(44/w)+0.108$. It is enough to check the finite bound at the primes $w=p$, and the script does so. Finally, $0.26+0.001+0.108<0.37$. Integrating (\ref{eq:037}) over the levels of the step function bounds the sum over $p$ in (\ref{eq:logcount}) by
 \[
  X\Big\{\frac{\log z}{512}\sum_{i=1}^{512}D_{j-i}+0.37\,D_{j-512}\Big\}.
 \]
@@ -1240,11 +1287,11 @@ since $w-2b\ge b$. The integrals of $g''$ are at most $0$.
 \end{proof}
 
 \begin{lemma}\label{lem:Hmax}
-Let $L\ge780$. Then $\cH(w)\le\cH(1)$ for $1-1.5/L\le w\le1$.
+With $\cH$ as in Lemma~\ref{lem:H}, suppose $3b<1-1.5/L_B$ and $1.5/(L_Bb^3)<\cH'(1)$. If $L\ge L_B$, then $\cH(w)\le\cH(1)$ for $1-1.5/L\le w\le1$.
 \end{lemma}
 
 \begin{proof}
-These $w$ satisfy $w>3b$. By Lemma~\ref{lem:H}, $\cH'(w)\ge\cH'(1)-(1-w)/b^3\ge\cH'(1)-1.5/(780b^3)$. The script checks that $1.5/(780b^3)<\cH'(1)$, where the left side is $0.0712\ldots$ and the right side is $5.1338\ldots$. So $\cH$ increases on this interval.
+These $w$ satisfy $w>3b$. By Lemma~\ref{lem:H}, $\cH'(w)\ge\cH'(1)-(1-w)/b^3\ge\cH'(1)-1.5/(L_Bb^3)>0$. This proves the assertion. For version~1, \texttt{ext\_certificate.fixed} checks both hypotheses at $L_B=780$, with $1.5/(L_Bb^3)=0.0712\ldots$ and $\cH'(1)=5.1338\ldots$.
 \end{proof}
 
 With $n=N^w$ we have $dw=dn/(nL)$. Hence, by Lemmas~\ref{lem:Hmax} and~\ref{lem:majorant}(ii),
@@ -1304,27 +1351,27 @@ So $\Pi_\omega(t)$ is the integral of $w_\omega(u)/(uv)$ over $u\ge a$, $v\ge b$
 \begin{aligned}
  \nA_j^2&=\Pi_{8/9}(\theta_j)-\Pi_{8/9}(\theta_{j-1})+2e(bL)m_q+2e(aL),\\
  \nA_j^{(1)}&=\Pi_{2/3}(\theta_j)-\Pi_{2/3}(\theta_{j-1})+2e(bL)m_q+2e(aL),\\
- \nB_j^2&=\log\Big(1+\frac{\Delta+2\lambda_+/L}{\max(b,\,1-\theta_j-1.5/L)}\Big)+2e(bL).
+ \nB_j^2&=\log\Big(1+\frac{\Delta+\omega/L}{\max(b,\,1-\theta_j-1.5/L)}\Big)+2e(bL).
 \end{aligned}
 \end{equation}
-These expressions decrease with $L$. From now on $\nA_j,\nB_j>0$ and $\nA_j^{(1)}$ denote their values at $L=780$, and $m_q$ is also taken at $L=780$.
+Here $\omega$ bounds the logarithmic width of the support of the switched weight ($2\lambda_+$ in version~1). For fixed $a,b,\omega$, all three upper bounds decrease with $L$. Evaluate them and $m_q=\log((1-2b)/a)+2e(aL_B)$ at the lower endpoint $L_B$.
 
 \begin{lemma}\label{lem:norms}
-Assume RH, and let $L\ge780$. The three sums in (\ref{eq:normdef}) are at most $\nA_j^2$, $\nA_j^{(1)}$ and $\nB_j^2$, respectively. These bounds also hold if the sums are restricted to $(n,m)=1$ or $(s,m)=1$.
+Assume RH and $L\ge L_B$. Take $z=N^a$, $y=N^b$, $c=1-2b$, $0<a<b<c<1-b$, $e^{aL_B}>10^8$, and the blocks of (\ref{eq:blocks}) with $\Delta/b<1$. Let the switched weight have support in an interval inside $[Ne^{-1.5},N]$ of logarithmic width at most $\omega$. In (\ref{eq:normdef}) take the prime column over $s\ge y$ in the interval obtained by dividing these support endpoints by $N^{\theta_j}$ and $N^{\theta_{j-1}}$, respectively. The three sums in (\ref{eq:normdef}) are at most $\nA_j^2$, $\nA_j^{(1)}$ and $\nB_j^2$, respectively. These bounds also hold if the sums are restricted to $(n,m)=1$ or $(s,m)=1$.
 \end{lemma}
 
 \begin{proof}
-In (\ref{eq:normpairs}) we first replace $r$ at fixed $q$. The cost is $2e(bL)$, and the weights are at most $1$, so the total cost is at most $2e(bL)m_q$. Here $q\le N^{\theta_j-b}\le N^c$, so $m_q$ applies. Then we replace $q$. As a function of $u$, the inner integral is
+In (\ref{eq:normpairs}) we replace $r$ before $q$ at fixed $q$. The cost is $2e(bL)$, and the weights are at most $1$, so the total cost is at most $2e(bL)m_q$. Here $q\le N^{\theta_j-b}\le N^c$, so $m_q$ applies. Then we replace $q$. As a function of $u$, the inner integral is
 \[
  \log\frac{\theta_j-u}{\max(b,\,\theta_{j-1}-u)}\qquad(a\le u\le\theta_j-b).
 \]
-It increases while $\theta_{j-1}-u\ge b$ and decreases after that, so its superlevel sets are intervals. Its maximum is $\log((b+\Delta)/b)<1$ (certified). Split $w=\frac89+\frac19\ind[u<b]$ for the first sum and $\rho=\frac23+\frac13\ind[u<b]$ for the second. Then Lemma~\ref{lem:cake}, applied to each part, costs at most $2e(aL)$ in total. This gives the first two bounds.
+It increases while $\theta_{j-1}-u\ge b$ and decreases after that, so its superlevel sets are intervals. Its maximum is $\log((b+\Delta)/b)<1$ (certified). Split $w=\frac89+\frac19\ind[u<b]$ for the squared norm and $\rho=\frac23+\frac13\ind[u<b]$ for the second. Then Lemma~\ref{lem:cake}, applied to each part, costs at most $2e(aL)$ in total. This gives the two pair bounds.
 
-For the third bound, write $l$ and $l+l'$ for the exponents of the two ends of the interval (\ref{eq:srange}). Then $l'=\Delta+2\lambda_h/L\le\Delta+2\lambda_+/L$, and $l>1-\theta_j-1.5/L$ by Lemma~\ref{lem:majorant}(iv). Let $\hat l=\max(b,\,1-\theta_j-1.5/L)$. The sum is over primes whose exponents lie in $[b,\infty)\cap(l,l+l')$. If $l\ge b$, then $l\ge\hat l$, and the integral of $dv/v$ over this set is $\log(1+l'/l)\le\log(1+l'/\hat l)$. If $l<b$, then $\hat l=b$, and the set is empty or contained in $[b,b+l')$. In both cases the integral is at most $\log(1+l'/\hat l)$. By Lemma~\ref{lem:LN} at both ends, with limits from below at left ends, the sum of $1/s$ is at most this integral plus $2e(bL)$. This gives the third bound. The restrictions only remove nonnegative terms.
+For the third bound, write $l$ and $l+l'$ for the exponents of the two ends of the enclosing column interval. Its width satisfies $l'\le\Delta+\omega/L$ and its lower endpoint satisfies $l\ge1-\theta_j-1.5/L$ by the support hypotheses. Let $\hat l=\max(b,\,1-\theta_j-1.5/L)$. The sum is over primes whose exponents lie in $[b,\infty)\cap(l,l+l')$. If $l\ge b$, then $l\ge\hat l$, and the integral of $dv/v$ over this set is $\log(1+l'/l)\le\log(1+l'/\hat l)$. If $l<b$, then $\hat l=b$, and the set is empty or contained in $[b,b+l')$. In both cases the integral is at most $\log(1+l'/\hat l)$. By Lemma~\ref{lem:LN} at both ends, with limits from below at left ends, the sum of $1/s$ is at most this integral plus $2e(bL)$. This gives the third bound. The restrictions only remove nonnegative terms.
 \end{proof}
 
 \begin{proposition}[Switched remainder]\label{prop:remainder}
-Assume GRH. Use the notation (\ref{eq:window}) with $L\ge780$, and let $h$ satisfy (\ref{eq:hrange}). Let the parameters be as in (\ref{eq:params}), let $z=N^a$, $y=N^b$ and $H_3=\exp((t_3L-\beta)/k)$, and let $\Wp$ be the majorant (\ref{eq:majorant}). Let $\rho(q)=1$ for $z\le q<y$ and $\rho(q)=\frac23$ for $q\ge y$. Define $\NP$ by (\ref{eq:NP}), where the triples $(q,r,s)$ are ordered triples of primes with $q\ge z$ and $r,s\ge y$. Use the notation (\ref{eq:blocks}) and the values at $L=780$ of $\nA_j$, $\nB_j$, $\nA_j^{(1)}$ in (\ref{eq:norms}). The following conditions hold for every $L\ge780$; each one is certified at $L=780$ or, where it does not involve $L$, directly.
+Assume GRH and $L\ge L_B$. Write $N=c_1x=e^L$, $X=c_0x$, and take $h$ as in (\ref{eq:hrange}). Use $z=N^a$, $y=N^b$, $c=1-2b$, $H_3=\exp((t_3L-\beta)/k)$, $1<t_3/b<3$, and $R_j=\eta N^{(1-\theta_j)/6}$ from (\ref{eq:blocks}). Use the hypotheses and frozen norms of Lemma~\ref{lem:norms} with width $\omega$. In (\ref{eq:NP}) sum over ordered prime triples $q\ge z$, $r,s\ge y$, with $\rho(q)=1$ below $y$ and $2/3$ above or at $y$. For the two weights used here write $V(n)$ for the switched weight. Suppose $0\le V\le V_+$ with interval superlevel sets, and $\sqrt{n/x}\,V(n)$ has a Fourier representation in $\log n$ whose measure has total absolute mass at most $\sqrt{A_+}$. The majorant (\ref{eq:majorant}) satisfies these conditions with $\omega=2\lambda_+$ by Lemma~\ref{lem:majorant}. Section~\ref{sec:v2-switch} verifies them for $W_h$ with $V_+=1$, $c_1=\nu$ and the width from Section~\ref{sec:v2-triples}. Assume the following conditions:
 \begin{enumerate}
 \item[(i)] $0<a<b<c<1-b$, $b>\frac14$ and $\log((b+\Delta)/b)<1$.
 \item[(ii)] $\log10^9<\log H_3<L/2$.
@@ -1346,12 +1393,17 @@ where
 The terms $\mathcal L_j$ and $\mathcal C_j$ bound the contributions of the conductors $\ff>R_j$ and $3\le\ff\le R_j$, respectively. GRH is used only through Lemmas~\ref{lem:LN} and~\ref{lem:BS3}. The bound does not depend on $h$.
 \end{proposition}
 
-We first check that the conditions extend from $L=780$ to all $L\ge780$. For (i) and (vi) there is nothing to do, and (ii) is (P2). For (iii), see the text after (\ref{eq:qplusformula}). Condition (v) holds for larger $L$ because $y$ increases. For (iv), the smallest $R_j$ is $\eta N^{b/6}$, and every $R_j$ increases with $L$. So it is enough that $\eta N^{b/6}\ge7$ at $L=780$, and the script checks this. For the upper bound, $\log R_j\le\log\eta+(1-a-b)L/6$. The script checks that $\log\eta+(1-a-b)\frac{780}6<\frac12(780b-\log2)$. This stays true for larger $L$, because $(1-a-b)/6<b/2$ (also checked).
+In version~1 the following base tests are in \texttt{ext\_certificate.fixed}, and on the half-lines of Section~\ref{sec:v2} they are in \texttt{check.fixed}. For (i) the code checks the exponent ordering, $b>1/4$ and $\Delta/b<1$. For (ii) it checks $(t_3L_B-\beta)/k>\log10^9$ and $t_3/k<1/2$. For (iii) take $y_B=e^{bL_B}$: the tests are $y_B/2>4\cdot10^{18}$ and $\qp(y_B/2)<0.64$. The monotonicity after (\ref{eq:qplusformula}) extends the latter bound. For (iv) the tests are
+\[
+ 7<\eta e^{bL_B/6},\qquad
+ \log\eta+(1-a-b)L_B/6<(bL_B-\log2)/2,\qquad (1-a-b)/6<b/2 .
+\]
+The exponents $1-\theta_j$ lie between $b$ and $1-a-b$, so the lower limit increases with $L$ and the upper comparison persists by the slope test. For (v) the right side increases with $y$ and is checked at $y_B$. Condition (vi) is checked directly. On a finite slab the large-conductor proof below uses the chosen $R_j>3$ in (\ref{eq:partial}); the substitute for (iii)--(v) in the small-conductor proof is given in Section~\ref{sec:v2-switch}.
 
 The next two subsections prove the two parts of (\ref{eq:NPbound}).
 
 \subsection{Large conductors \texorpdfstring{$\ff>R_j$}{f > R\_j}}\label{sec:large}
-By Lemma~\ref{lem:majorant}(iii), $\Wp(ns)=\fa_h(ns)^{-1/2}\,T_{\lambda_h}(\log(ns/n_0))$. We use (\ref{eq:inversion}) with the half-width $\lambda_h$. In block $j$ and for $s\ge y$ outside the range (\ref{eq:srange}), $\Wp(ns)=0$. So we may restrict $s$ to this range, and
+For the general weight, write $\sqrt{v/x}\,V(v)=\int e^{i\xi\log v}\,d\sigma(\xi)$ with $\int|d\sigma|\le\sqrt{A_+}$. At $v=ns$ this separates the two variables with a factor $\sqrt{x}$ and the coefficients $n^{-1/2+i\xi},s^{-1/2+i\xi}$. Taking absolute values before the large sieve gives (\ref{eq:Gj}) with $\sqrt{xA_+}$ in place of $\fa_h$. The rest of the argument uses only this bound and, for small conductors, the interval superlevel sets and $V_+$. For the version~1 majorant, Lemma~\ref{lem:majorant}(iii) gives $\Wp(ns)=\fa_h(ns)^{-1/2}\,T_{\lambda_h}(\log(ns/n_0))$. We use (\ref{eq:inversion}) with the half-width $\lambda_h$. In block $j$ and for $s\ge y$ outside the range (\ref{eq:srange}), $\Wp(ns)=0$. So we may restrict $s$ to this range, and
 \begin{equation}\label{eq:separation}
 \begin{aligned}
  \mathcal B_j(\chi,m)&=\fa_h\,\frac1{2\pi}\int\cQ_{\lambda_h}(\xi)\,n_0^{-i\xi}\,\mathcal A_\xi(\chi)\mathcal D_\xi(\chi)\,d\xi,\\
@@ -1380,7 +1432,7 @@ To see the second step, note that
 \]
 Take this at $t=Q$ and divide by $Q$, then add its integral against $dt/t^2$. The terms $-(X_jY_j)^{1/2}/Q$ and $+(X_jY_j)^{1/2}/Q$ cancel, and $Q+(Q-R_j)\le2Q$. This gives (\ref{eq:partial}). Moreover $R_j\ge1$, so $\log(Q/R_j)\le\log H_3<L/2$.
 
-Now sum over the odd $m\le H_3$ with weight $\mu^2(m)/\varphi(m)$. For the first term in (\ref{eq:partial}) we use
+Now sum over the odd $m\le H_3$ with weight $\mu^2(m)/\varphi(m)$. For the $2Q$ term in (\ref{eq:partial}) we use
 \begin{equation}\label{eq:C1}
  \sum_{m\text{ odd}}\frac{\mu^2(m)}{m\varphi(m)}=\prod_{p>2}\Big(1+\frac1{p(p-1)}\Big)=\frac23\cdot\frac{\zeta(2)\zeta(3)}{\zeta(6)}=C_1<1.2958 .
 \end{equation}
@@ -1429,7 +1481,7 @@ By (\ref{eq:Theta}), $\Theta\ge u_0\mu_0x/L^2$. By Proposition~\ref{prop:remaind
 \end{equation}
 in units of $\Theta$.
 
-\section{Conclusion: proof of Theorem~\ref{thm:window}}\label{sec:concl}
+\section{The version 1 count bound}\label{sec:concl}
 
 In units of $\Theta\ge u_0\mu_0N/(c_1L^2)$, the charges $S_{\mathrm{pow}}$ and $S_{\mathrm{sq}}$ in (\ref{eq:transfer}) together cost at most
 \begin{equation}\label{eq:Eel}
@@ -1486,7 +1538,7 @@ $K(L)$, (\ref{eq:K}) & \texttt{K} & $0.0210921474\ldots$ & $0.0347599704\ldots$ 
 \label{tab:errors}
 \end{table}
 
-\begin{proof}[Proof of Theorem~\ref{thm:window}]
+\begin{proof}[Proof of the version~1 count bound]
 Let $L_0=780+\log(2.03/1.01)$. The script certifies that $K(L_0)>0.0208$. Let $\log X\ge780$, so $L\ge L_0$. By Lemma~\ref{lem:tail} and (\ref{eq:K}), $S\ge K(L_0)\,\Theta$. By Section~\ref{sec:weighted}, at least $S$ primes $p$ with $X/1.01<p<X$ satisfy the conclusion of the theorem. By (\ref{eq:Theta}) and (\ref{eq:Scompare}), $C_*>u_0$, $x=X/1.01$, and $\log X/L\ge780/L_0$,
 \[\begin{aligned}
  S&\ge K(L_0)\,u_0\mu_0\,\fS_z(h)\,\frac x{L^2}\\
@@ -1495,7 +1547,7 @@ Let $L_0=780+\log(2.03/1.01)$. The script certifies that $K(L_0)>0.0208$. Let $\
 The script certifies the last inequality, and $0.000077>3/40000$.
 \end{proof}
 
-Table~\ref{tab:errors} lists all terms of $K(L)$ at three points. As $L\to\infty$, $K(L)$ tends to $O-\EP=0.0619970\ldots$. We do not claim that $780$ is the smallest threshold that this method can give.
+Table~\ref{tab:errors} lists all terms of $K(L)$ at three points. As $L\to\infty$, $K(L)$ tends to $O-\EP=0.0619970\ldots$.
 
 \section{Shifts, chains and short intervals}\label{sec:finite}
 
@@ -1553,11 +1605,11 @@ where $2^i$ and $2q^j$ are larger than the cube root of $p+g$. After sieving by 
 \item[(C1)] $n\ge5$ is odd. Every $q$ satisfies $1<q<2^{24}$, is proved prime by trial division, and divides $n-1$. Moreover, $1<w<n$.
 \item[(C2)] With $\mathsf F$ equal to the product of the full powers of these $q$ in $n-1$, the conditions (\ref{eq:witness}) hold. The program computes $w^{(n-1)/q}$ modulo $n$ and then its $q$-th power. It also checks that $\mathsf F^3\ge n$ and that the condition in (i) or (ii) holds.
 \end{enumerate}
-For every entry of a chain, the programs use this routine to prove both numbers prime. They also check the inequalities (\ref{eq:mainchain}) or (\ref{eq:pairchain}) in integers. (The first entry of the main chain is only required to satisfy $\pi_0+2<1025000$.) For the powers of $2$ in (\ref{eq:mainchain}) and (\ref{eq:pairchain}), note that $2\,\mathrm{artanh}(1/3)=\log2$, and the series of the left side has only positive terms. So
+For every entry of a chain, the programs use this routine to prove both numbers prime. They also check the inequalities (\ref{eq:mainchain}) or (\ref{eq:pairchain}) in integers. (The initial entry of the main chain is only required to satisfy $\pi_0+2<1025000$.) For the powers of $2$ in (\ref{eq:mainchain}) and (\ref{eq:pairchain}), note that $2\,\mathrm{artanh}(1/3)=\log2$, and the series of the left side has only positive terms. So
 \[
  \log2>2\sum_{j=0}^3\frac1{(2j+1)3^{2j+1}},
 \]
-and the programs check in exact rationals that $1130$ and $1126$ times the right side are larger than $780$. Before this, they test their routine on the odd integers $n$ from $5$ to $5999$. For each $n$, they use the witnesses $2,\dots,7$ that are smaller than $n$, with each single prime divisor of $n-1$ and with the first three of them together. The routine must not accept a composite number, and it must accept more than $400$ numbers. This test is not part of the proof.
+and the programs check in exact rationals that $1130$ and $1126$ times the right side are larger than $780$. Before this, they test their routine on the odd integers $n$ from $5$ to $5999$. For each $n$, they use the witnesses $2,\dots,7$ that are smaller than $n$, with each single prime divisor of $n-1$ and with the three smallest together. The routine must not accept a composite number, and it must accept more than $400$ numbers. This test is not part of the proof.
 
 \subsection{Proof of Theorem~\ref{thm:short} and Corollary~\ref{cor:many}}\label{sec:shortproof}
 Let $h$ be $2$ or $-2$. If $h=2$, put $\pi_i'=\pi_i$, and if $h=-2$, put $\pi_i'=\pi_i+2$. Then $\pi_i'$ and $\pi_i'+h$ are primes. In both cases, (\ref{eq:mainchain}) gives $\pi'_{i+1}\le1.01\,\pi'_i$: for $h=-2$, $\pi_{i+1}+2\le1.01\pi_i+2<1.01(\pi_i+2)$. Let $P$ be the last of the numbers $\pi_i'$, so $P>e^{780}$.
@@ -1630,17 +1682,378 @@ distinct Chen primes. The last inequality holds because $70000>100^2$. This prov
 Hence, for every $j\ge0$, every integer $n$ with $28\le n<280000\cdot100^j$ is a sum of at most $4+j$ of these primes. If $n>280000$, then we may take $j\le1+\log(n/280000)/\log100$. This gives at most $5+\log(n/280000)/\log100<3+\log n/\log100$ primes, because $280000>100^2$.
 \end{proof}
 
+\section{The version 2 bounds}\label{sec:v2}
+
+We use the pointwise Chen inequality and the upper and lower sieve polynomials from the preceding sections. The changes are a log-trapezoid, exact translation of the weight in the switched sum, and separate estimates on closed finite slabs and on a half-line. The parameters of the half-lines and slabs are specified below. The explicit inputs appear in Section~\ref{sec:inputs}. Only the slabs use Lee's character bound (Lemma~\ref{lem:v2-lee}).
+
+\subsection{Windows and progressions}\label{sec:v2-weight}
+
+Write $U=\log X$, $x=X/\mathsf r$, $N=\nu x$, $\nu=2.03$ and $L=\log N$. For the fixed windows take $\mathsf r=1.01$ or $1.001$. For the moving window take $\mathsf r=1+1/L$, where
+\[
+ U=L+\log\big((1+1/L)/\nu\big).
+\]
+On $L>1$ the right side has derivative $1-1/(L(L+1))>0$. It is less than $U$ at $L=U$ and greater than $U$ at $L=U+\log\nu$, so there is one solution in that interval. The window $(x,X)$ lies inside the requested window because $X-x=X/(L+1)<X/U$.
+
+The certified parameters satisfy $\mathsf r<2$, $2\mathsf r<\nu$ and $(1-\mathsf r/2)x>1$. Thus $1<v+h<N$ on the support $x<v<X$. A prime $p$ in this support is odd and coprime to $h$: otherwise $2p\mid h$ and $2p>X\ge |h|$. Use $a=1/10$, $z=N^a$, $y=N^b$ with $a+3b\ge1$. Lemma~\ref{lem:chen} and (\ref{eq:transfer}) now apply with $N\le zy^3$ and $c_0$ replaced by $\mathsf r$. The proof uses this inequality to exclude four factors when at most one is medium. Any prime counted on the left of (\ref{eq:transfer}) has all complementary prime factors at least $N^a$, which exceeds both $p^a$ and $(p+h)^a$. When we discard proper prime powers from the ordinary source, the same transfer applies with the proper-power charge for just the powers that remain.
+
+Take $g\ge1$ and $A/B=g$, $A+B=\log\mathsf r$, and let $T$ be the convolution of the indicators of $[0,A]$ and $[0,B]$, divided by $B$. It rises with slope $1/B$ on $[0,B]$, equals one on $[B,A]$, and falls with slope $-1/B$ on $[A,A+B]$. Set $W(v)=(v/x)^{-1/2}T(\log(v/x))$ and $M=\mu x=\int W(v)\,dv$. With $\lambda=(A+B)/2$, the two box integrals give
+\begin{equation}\label{eq:v2-weight}
+ \mu=e^{\lambda/2} A\shc(A/4)\shc(B/4),\qquad
+ |\Phi(\tfrac12+i\xi)|=\sqrt{xg}\,\sqrt{\cQ_A(\xi)\cQ_B(\xi)}.
+\end{equation}
+For the moving window $\mu\ge A\ge g/((1+g)(L+1))$, by $\log(1+t)\ge t/(1+t)$. In either window $0\le\Lambda(v)W(v)/L\le1$.
+
+The proof of Lemma~\ref{lem:explicit} applies to this Mellin transform. The two box transforms give $O(|\Im s|^{-2})$ on a fixed vertical strip, with the bound on left sides given by a constant times $x^{\Re s}|s-1/2|^{-2}$ for $\Re s\le0$. This follows by expanding $(e^{A(s-1/2)}-1)(e^{B(s-1/2)}-1)/(B(s-1/2)^2)$. Also $0\le\Phi(\sigma)\le Ax^\sigma$ for real $\sigma\le0$, since $\int T=A$. The trivial zeros therefore cost at most $A/(1-x^{-2})\le4A/3<1$. At a nontrivial zero the kernel is given by (\ref{eq:v2-weight}). Cauchy--Schwarz over the zeros and Lemma~\ref{lem:zerosum} at widths $A,B<\log2$ bound the zero contribution for a primitive character by $\sqrt{xg}(\log\ff+\log3+Z)$, where
+\[
+ Z=\log(1/(2B))+2.
+\]
+For a nonprincipal primitive character one can omit $\log3$. For $\zeta$ this term bounds the correction $2\cT_w(1)$ for each $w=A,B$. Indeed, $\phi_\kappa(t)\le3/4+1/(2w)$ as in Section~\ref{sec:zerosum}, and
+$\int_{2w}^\infty e^{-t}dt/t\le-\log(2w)+e^{-1}$ for $2w<1$. The inequalities $1+3(2w)/4+e^{-1}-\log\pi<2$ and $2w\shc(w/4)^2<\log3$ are certified at the largest widths. They apply to smaller widths by monotonicity. For a fixed window the certificate also encloses the specified upper quantities in the integral formula (\ref{eq:Z2}) and checks the same envelope. In the moving window we use the larger envelope
+\[
+ Z(L)=\log((1+g)(L+1)/2)+2.
+\]
+On a reduced progression of squarefree odd modulus $d\le H$ with $H\ge3$, orthogonality as in Lemma~\ref{lem:progression} yields the error
+\begin{equation}\label{eq:v2-prog}
+ \mathcal E(H)=\sqrt{xg}(\log H+Z)+\log H+1 .
+\end{equation}
+Here the zeta term uses $\log H\ge\log3$. The imprimitive correction costs at most $\log d$ because each prime dividing $d$ has at most one power in $(x,X)$.
+
+Take $L_B=U_-$ on a slab and $L_B=U_{\rm join}$ on a half-line. In \texttt{check.fixed} the exponents satisfy $a=1/10$, $a+3b\ge1$, $a>1/12$, $b>1/4$, $0<a<b<1-2b<1-b$ and $3b<1-1.5/L_B$. At $z_B=e^{aL_B}$ it tests the four hypotheses of Lemma~\ref{lem:hyp}. The functions \texttt{check.check\_head} and \texttt{check.check\_primes} verify the head comparisons and the prime bounds in its proof, including (\ref{eq:tailratio}) at $10^8$. Thus (\ref{eq:Vh})--(\ref{eq:Scompare}) hold. At each smaller cutoff $t=N^v$ on a half-line, \texttt{check.ordinary\_terms} tests $vL_B>\log10^8$, $e(vL_B)<\epsilon$ and the upper Mertens comparison with $e^{vL_B}$ in place of $z_B$. The proof of admissibility in Lemma~\ref{lem:hyp} then applies to $t$. The lower bound with $1-e(aL)$ in place of $1-\epsilon$ also follows from (\ref{eq:Vlog}).
+
+\subsection{The shifted weight and the triple integral}\label{sec:v2-triples}
+
+Write $W_h(n)=W(n-h)$ with zero extension. Its mass is $M$ and its supremum is at most one. Its support has $Ne^{-1.5}<n<N$ and logarithmic width at most $\omega=\log\mathsf r/(1-\mathsf r/2)$. Indeed, $v+h\ge(1-\mathsf r/2)x$ on the support and $ds/dt=v/(v+h)$ for $s=\log(v+h)$ and $t=\log(v/x)$. The certificate checks $\log(\nu/(1-\mathsf r/2))<1.5$. Also $nW_h(n)\le2\mathsf r x$. The superlevel sets of $W_h$ are intervals because $e^{-t/2}T(t)$ increases on its rising ramp ($B<2$), and decreases on the plateau and falling ramp. The function $nW_h(n)$ on a ramp is $(xe^{t/2}+he^{-t/2})T(t)$. The logarithmic derivative of its positive factor is $1/R-1/2$, with $R=(v+h)/v\ge1-\mathsf r/2$. The inequality $B((1-\mathsf r/2)^{-1}+1/2)<1$ ensures that the rising and falling ramps are monotone. On the plateau the derivative has at most one zero, a minimum. Thus $nW_h(n)$ has superlevel sets with at most $m_*=2$ interval components, or at most $m_*=1$ for $g=1$.
+
+Let
+\[
+ k_b(s)=\begin{cases}2\log((s-b)/b)/s,&s\ge2b,\\0,&s<2b,\end{cases}
+ \qquad
+ \cH(1)=\int_a^{1-2b}\rho(u)k_b(1-u)\,\frac{du}{u}.
+\]
+Here $\rho(u)=1$ below $b$ and $2/3$ from $b$ onwards. The identity for $k_b$ follows by integrating $1/(v(s-v))$ over $b\le v\le s-b$. The function is increasing up to $1-a$: writing $s-b>0$, the derivative there has sign given by $s/(s-b)-\log((s-b)/b)>0$, using $\log((1-a-b)/b)<1$, tested in \texttt{check.fixed}. This monotonicity supplies the bound $\cH(w)\le\cH(1)$ throughout Section~\ref{sec:v2}. Lemma~\ref{lem:Hmax} is used only in version~1.
+
+As in (\ref{eq:R1})--(\ref{eq:R3}), use the upper polynomial at cutoff $y$ with cap $H_3=\exp((t_3L-\beta)/k)$ on $qrs-h$. Each prime $qrs-h>x$ survives this sieve, since $y<x$. With $W_h$ in place of $\Wp$ the inequality bounds $R$ by the corresponding polynomial sum. Its principal part uses (\ref{eq:EU}) with the new parameters; $1<t_3/b<3$. If the prime weight $\log p/L$ is retained in bounding $R$, every term in the original $R$ is at most the term with $W_h$ times $\log X/L$. We apply this factor to all the switched charges below.
+
+For the sum $\mathcal S=\sum_{q,r,s}\rho(q)W_h(qrs)$, let $\Omega(w)=N^w W_h(N^w)$. Write the sum as in (\ref{eq:triplesum}) with this $\Omega$. Replacing each of the $r,s$ measures costs at most $2e(bL)m_*(2\mathsf r x)m_qm_r$, where
+\[
+ m_q=\log((1-2b)/a)+2e(aL),\qquad
+ m_r=\log((1-a-b)/b)+2e(bL).
+\]
+The cutoffs $q<N^{1-2b}$ and $r,s<N^{1-a-b}$ follow from $qrs<N$. For two interval components the discrepancy bound in Lemma~\ref{lem:cake} doubles by summing over the components. After these replacements, the test function for $q=N^u$ is $\int\Omega(w)k_b(w-u)\,dw$. It decreases in $u\ge a$, because $w\le1$ on the support. Its maximum is at most $Mk_b(1-a)/L$, since $\int\Omega(w)\,dw=M/L$. Splitting $\rho=2/3+(1/3)\ind[u<b]$ and applying Lemma~\ref{lem:cake} costs at most $2e(aL)Mk_b(1-a)/L$. The resulting integral over all three exponent measures is bounded by $M\cH(1)/L$, again by monotonicity of $k_b$. Thus with $\Theta_z=\fS_z(h)C_*M/L^2$, $P=c_P\cH(1)$ and $c_P=(1+\epsilon)^2G/(2t_3)$, the main switched charge in units of $\Theta_z$ is at most
+\begin{equation}\label{eq:v2-P}
+ P+E_{\rm meas},\qquad
+ E_{\rm meas}=c_P\left(\frac{4m_*(2\mathsf r)L e(bL)m_qm_r}{\mu}
+                        +2e(aL)k_b(1-a)\right).
+\end{equation}
+Unlike a bound by the maximum of $\Omega$ at the last replacement, the integral of $\Omega$ here cancels the factor $1/M$ in that discrepancy term.
+
+\subsection{Switched error on both ranges}\label{sec:v2-switch}
+
+Use the blocks $[l_j,h_j]=[\theta_{j-1},\theta_j]$ from (\ref{eq:blocks}), with half-open membership at the right endpoint. The variables in a block are $n=qr$ and the prime $s$ with $ns$ in the support of $W_h$. Lemma~\ref{lem:norms} applies with $L_B$ from Section~\ref{sec:v2-weight} and $\omega=\log\mathsf r_* /(1-\mathsf r_*/2)$ at the largest permitted ratio $\mathsf r_*$. The support and width were proved in Section~\ref{sec:v2-triples}. The routine \texttt{check.weight\_constants} tests $2\mathsf r_*<\nu$, $\log(\nu/(1-\mathsf r_*/2))<1.5$ and the ramp condition there. The routine \texttt{check.fixed} tests $\Delta/b<1$ and positivity of the three norm bounds on each of the 48 blocks. It uses (\ref{eq:norms}), $m_q$ and $m_r$ frozen at $L_B$ throughout the range.
+
+For large conductors use $F_h(s)=\sqrt{n/x}W_h(n)=\sqrt R\,T(t)$ as a function of $s=\log n$, with $n=v+h$. The two identities $dt/ds=R$ and $dR/ds=R(1-R)$ give
+\[
+ F_h'=\sqrt R\big((1-R)T/2+RT'\big),\quad
+ \|F_h\|_2^2=A-B/3,\quad
+ \|F_h'\|_2\le(\mathsf r/2)\sqrt{A-B/3}+(1+\mathsf r)\sqrt{2/B}.
+\]
+For the norm bounds use $ds=dt/R$, $|1-R|\le\mathsf r$ and $R\le1+\mathsf r$. For the Fourier transform with phase $e^{-i\xi s}$, Cauchy--Schwarz with $\tau^2+\xi^2$ and Plancherel give
+\[
+ \left(\frac{\|\widehat F_h\|_1}{2\pi}\right)^2
+ \le\frac{\tau^2\|F_h\|_2^2+\|F_h'\|_2^2}{2\tau}.
+\]
+Taking $\tau=\|F_h'\|_2/\|F_h\|_2$ shows that the left side is at most
+\begin{equation}\label{eq:v2-A}
+ A_+=\mathsf r(A-B/3)/2+(1+\mathsf r)\sqrt{2(g-1/3)}.
+\end{equation}
+All expressions bound the compactly supported continuous extension, whose weak derivative is the displayed derivative off the corners. Fourier inversion now gives (\ref{eq:separation}) with factor $\sqrt x$ and Fourier mass $\widehat F_h(\xi)d\xi/(2\pi)$ replacing the old coefficients. The triangle inequality with the absolute Fourier mass is valid for each primitive character. The Cauchy--Schwarz and large-sieve argument of (\ref{eq:Gj}) gives the same bound there with amplitude $\sqrt{xA_+}$. Partial summation (\ref{eq:partial}) and the two cofactor sums (\ref{eq:055}), (\ref{eq:C1}) therefore give $x\mathcal L_j$ with
+\begin{equation}\label{eq:v2-large}
+ \begin{split}
+ \mathcal L_j=\sqrt{\nu A_+}\nA_j\nB_j\bigg[
+ &2C_1H_3e^{-L/2}+0.55L(1+L/2)
+             \big(e^{-(1-h_j)L/2}+e^{-l_j L/2}\big)\\
+ &+0.55L\,e^{\Delta L/2}/R_j\bigg].
+ \end{split}
+\end{equation}
+Use the largest allowed $\mathsf r$ also in (\ref{eq:v2-A}). The centering bound (\ref{eq:centbound}) holds with $V_+=1$, $c_1=\nu$, since at most five prime factors of the modulus are at least $z$ and an integer has at most six ordered representations as a product of three primes.
+
+On the half-line use $R_j=\eta N^{(1-h_j)/6}$, $\eta=1/2$. The base tests (i)--(vi) following Proposition~\ref{prop:remainder} apply with the tail $b,t_3$ from Tables~\ref{tab:v2-profile}--\ref{tab:v2-levels} and $L_B=U_{\rm join}$. The routine \texttt{check.fixed} also tests $1<t_3/b<3$. Section~\ref{sec:small} applies with $V_+=1$ since the translated weight has interval superlevel sets. Its small-conductor term divided by $x$ becomes
+\begin{equation}\label{eq:v2-small-tail}
+ \mathcal C_j=\frac{0.55\cdot1.29}{3}\nu\eta^2 L^2
+                 (1-l_j)\nA_j^{(1)}e^{-(1-h_j)L/6}.
+\end{equation}
+
+On a finite slab $\ell\le L\le H$, set $\gamma_j=\min((1-h_j)/4,89/H)$ and $R_j=\eta e^{\gamma_jL}$. In \texttt{lee.slab} the checks $\eta\le1$, $\eta e^{\gamma_j\ell}>3$, $\gamma_j H<90$ and $b\ell>119$ give $3<R_j<e^{90}$ and $\log y>119$. Hence every primitive character of conductor $3\le f\le R_j$ is nonprincipal and satisfies Lemma~\ref{lem:v2-lee} at $v\ge y$, including left limits at $y$. For a fixed $n$ in block $j$, put $Y=N/n$ and $C=\sqrt Y\log^2Y/4$. On any prime interval with endpoints $d_1,d_2$ in $[y,Y]$, partial summation against $1/\log v$ bounds the character sum over primes by
+\[
+ C\left(\frac1{\log d_1}+\frac1{\log d_2}
+                     +\int_{d_1}^{d_2}\frac{dv}{v\log^2 v}\right)
+ =\frac{2C}{\log d_1}\le\frac{2C}{bL}.
+\]
+The same bounds hold with one-sided limits at the endpoints. Integrating over the superlevel sets of $W_h(ns)$ yields this bound for the weighted column. At most one prime $s\ge y$ divides the cofactor $m$, as $m<N^{1/2}$ and $b>1/4$. Its contribution is at most one, paid by $0.01L\sqrt Y$, since \texttt{lee.slab} checks $0.01\ell e^{b\ell/2}>1$ and $Y\ge y$. The column is thus bounded by $\sqrt YL\big((1-l_j)^2/(2b)+0.01\big)$. Use at most $\varphi(f)$ primitive characters per conductor, which cancels the $1/\varphi(f)$ in (\ref{eq:NPsplit}), and at most $R_j/2$ odd integers $3\le f\le R_j$. Since
+\[
+ \sum_{n\text{ in block }j}b_n\sqrt{N/n}\le N^{(1+h_j)/2}\nA_j^{(1)},
+\]
+the small-conductor contribution divided by $x$ is at most
+\begin{equation}\label{eq:v2-small-finite}
+ \mathcal C_j=\frac{0.55\nu\eta}2 L^2\nA_j^{(1)}
+ \big((1-l_j)^2/(2b)+0.01\big)e^{(\gamma_j-(1-h_j)/2)L}.
+\end{equation}
+In (\ref{eq:v2-large}) the modified inverse-conductor term is $0.55L\eta^{-1}e^{(\Delta/2-\gamma_j)L}$. This uses the same partial summation bound for $f>R_j$ on the slabs.
+
+In both ranges, dividing the centering and character sums by $4\Theta_z$ and using $C_*>u_0$ bounds their total by
+\begin{equation}\label{eq:v2-char}
+ E_{\rm char}=\frac{L^2}{4u_0\mu}
+   \left(\sum_j (\mathcal L_j+\mathcal C_j)+16.5\nu L e^{-aL}\right).
+\end{equation}
+All switched bounds in units of $\Theta_z$ also apply as upper bounds in units of $\Theta_h=\fS(h)C_*M/L^2$, as $\Theta_h\ge\Theta_z$. The weight factor $\log X/L=1-\log(\nu/\mathsf r)/L$ may be applied to the sum of (\ref{eq:v2-P}) and (\ref{eq:v2-char}).
+
+\subsection{The ordinary sum on closed slabs}\label{sec:v2-slabs}
+
+For $U\in[U_-,U_+]$ let $\mathsf r_*=\mathsf r$ in a fixed window and $1+1/U_-$ in the moving window. The certificate encloses $L$ by $[\ell,H]$ using
+\[
+ \ell\le U_-+\log(\nu/\mathsf r_*),\qquad
+ H\ge
+ \begin{cases}
+ U_++\log(\nu/\mathsf r_*),&\text{fixed},\\
+ U_++\log\nu,&\text{moving}.
+ \end{cases}
+\]
+The endpoints here are rounded outwards. Let $\mu_{\min}$ be the exact fixed mass or the lower bound $g/((1+g)(H+1))$ for the moving mass.
+
+Remove from the source the powers of the odd primes through $43$. All wanted primes remain. For an outer reduced class $-h$ modulo $m$ and a prefix $P$ of eligible primes coprime to $m$, let $T_m(P)$ be the actual sifted sum of $\Lambda(v)W(v)$ in that class after this removal. Its reference value is $B_m(P)=MV_P/\varphi(m)$, where $V_P=\prod_{p\in P}(1-g_p)$. Write $U_m(P)$ for a nonnegative upper bound for $T_m(P)/B_m(P)-1$ and $D_m(P)\in[0,1]$ for a bound for $1-T_m(P)/B_m(P)$. For a listed prime $p$ to be added, the new count is $T_m(P)-T_{mp}(P)$, and the new reference is $B_m(P)/R_p$ with $R_p=(p-1)/(p-2)$. Hence valid updates are
+\begin{equation}\label{eq:v2-dev}
+ U_m'=R_p U_m+(R_p-1)D_{mp},\qquad
+ D_m'=\min\{1,R_pD_m+(R_p-1)U_{mp}\}.
+\end{equation}
+Clipping is valid since the actual sift is nonnegative. If $p\mid h$ the sift is unchanged. In the sweep, the envelope still increases across that prime, so it covers all sets of deletions.
+
+We describe the initial bounds, including how the code handles reduced residues. Before any inner sifting, a character from modulus $m$ has an error at most $\sqrt{xg}(\log m+\log3+Z)+\log m+1+\log P_H$, with $P_H$ the product of all odd primes through $43$. The last term covers deleting at most one power of each head prime. For a further head character of conductor dividing a product of head primes, add its log conductor inside the archimedean term. For the imprimitive and removal costs it suffices to add $2\log P_H$ to $\log m+1$ instead. In the character expansion the factor $1/\varphi(m)$ cancels against the denominator $M/\varphi(m)$. Summing the absolute errors for the $\varphi(m)$ outer characters therefore costs at most $\varphi(m)$ times the individual error divided by $M$. With $\varphi(m)\le m$, a bound proportional to $m e^{-L/2}$ uses the price
+\begin{equation}\label{eq:v2-price}
+ Q(d)=\frac{\sqrt\nu}{\mu_{\min}}
+ \big[\sqrt g(d+Z_{\max})+(d+1+2\log P_H)\sqrt\nu e^{-\ell/2}\big],
+\end{equation}
+where $d=\log m+\log3$ plus any needed head conductor allowance, and $Z_{\max}$ is the fixed envelope or $Z(H)$ from Section~\ref{sec:v2-weight}. If $m\le e^{iL/G_0}$ with grid $G_0$, then $m e^{-L/2}\le e^{(i/G_0-1/2)\ell}$ for $0\le i\le G_0/2$ and $\log m\le iH/G_0$.
+
+On the units modulo a head prime $p$, the indicator of the excluded reduced class has a Fourier coefficient of absolute value $1/(p-1)$ for every character. Its complement has principal coefficient $(p-2)/(p-1)$ and $p-2$ nonprincipal coefficients each of size $1/(p-1)$. Dividing these coefficients by the principal mass gives an absolute sum of two, with half from the principal part. For a product of eligible head primes the characters factor, so the absolute sum is $2^{|P|}$. The average added log conductor in that absolute sum is $\tfrac12\sum_{p\in P}\log p$. Because (\ref{eq:v2-price}) is affine, the exact head bound is $2^{|P|}$ times the price evaluated with that allowance. Using all primes of the prefix instead of only the eligible ones increases the bound. This expansion is valid on the source after the removal, even for primes deleted from the sieve. A character on head primes is independent of the outer class expansion since the eligible head primes are coprime to $m$.
+
+At the end of the head consisting of $3,5,7,11,13$, the code also uses the polynomials of Section~\ref{sec:recursion}. For every deletion pattern, write a polynomial as $\sum_e \lambda_e I_e$. The characters with conductor $f$ have coefficients of common phase, because every $I_e$ uses the residue $-h$. Their normalized absolute mass summed over conductors is
+\begin{equation}\label{eq:v2-mult}
+ \frac1{V_P}\sum_{f\mid\prod_{p\in P}p}
+ \prod_{p\mid f}(p-2)\left|\sum_{f\mid e}\frac{\lambda_e}{\varphi(e)}\right|.
+\end{equation}
+This follows by expanding each $I_e$ on the unit groups and counting the $p-2$ nonprincipal characters at $p$. For the main term use the gap between $\E U$ or $\E A$ and $V_P$, divided by $V_P$. The character errors include the conductor $f=1$ in (\ref{eq:v2-mult}). To bound them, apply (\ref{eq:v2-price}) with the maximum possible head log conductor and multiply by (\ref{eq:v2-mult}). It is enough to test all divisor caps of the undeleted head product, since between consecutive such divisors the allowable divisors do not change. For each cap the code checks the polynomial's pointwise bound on every divisibility pattern and takes separate maxima of its gap and Fourier multiplier over the deletions. Every such pair gives a bound; componentwise dominated pairs can be discarded. At each explicit prime the code uses the old children with offset $\lceil G_0\log p/\ell\rceil$. Through $43$ it can also use an exact head bound and takes the minimum of the available bounds for each sign. This proves the initial arrays after the explicit prefix.
+
+For the rest of the primes use the coordinate $s=u_0/(L\cV(p))$ immediately before $p$, including the deleted primes in $\cV(p)$. The coordinate jumps from $s$ to $R_p s$ whether or not the prime is deleted. The checker verifies
+\[
+ u_0/\cV(p)\ge 0.9997\log p
+\]
+beyond the explicit prefix: below $10^8$ it verifies the stronger inequality with $k$, and above $10^8$ it uses (\ref{eq:Vinv}) with the certified upper bound for $C_*$. At cutoff $N^\theta$ the coordinate is at most $\theta/(1-e(\theta\ell))$ by (\ref{eq:Vlog}) and $u_0<C_*$. Start the numerical mesh at the full-prefix coordinate for $H$, rounded down, which is at most the true starting coordinate throughout the slab.
+
+\begin{lemma}[Uniform Buchstab sweep]\label{lem:v2-sweep}
+Fix a slab $[\ell,H]$, an even grid size $G_0$ and $D_*>0$. Write $I=G_0/2$, $r_0=1+1/D_*$ and $\sigma=0.9997$. Scan the odd primes in increasing order. For a full scanned prefix $C$ let $P=\{p\in C:p\nmid h\}$, and put
+\[
+ s(C;L)=\frac{u_0}{L}\prod_{p\in C}R_p .
+\]
+Here the coordinate refers to the full scanned prefix even when two prefixes have the same eligible set. Start at or before the coordinate just after the last explicit prime, with nondecreasing arrays $U(i)\ge0$, $0\le D(i)\le1$ bounding the two deviations there as above. For $i>I$ extend by $U(i)=+\infty$, $D(i)=1$.
+
+On each mesh cell $[a_0,a_1]$ of ratio at most $r_0$, put $j=\lceil G_0 a_1/\sigma\rceil$ (an outward upper bound suffices, with nondecreasing offsets). Update indices from $I$ down to zero by (\ref{eq:v2-dev}) with factor $r_0$ and the updated child at $i+j$, rounding increments upward. At every mesh endpoint $s$ the output satisfies
+\begin{equation*}
+ -D_s(i)\ \le\ T_m(P)/B_m(P)-1\ \le\ U_s(i) .
+\end{equation*}
+This holds simultaneously for $\ell\le L\le H$, every prefix at or beyond the explicit prefix with $s(C;L)\le s$, and every odd squarefree $m\le e^{iL/G_0}$ coprime to $h$ and all scanned primes. In particular it holds at the first endpoint covering the cutoff coordinate.
+\end{lemma}
+
+\begin{proof}
+Fix $L,h$. Put $u_m=T_m/B_m-1$ for each eligible outer class. When the next prime $p\nmid h$ is scanned, a modulus $m$ allowed after this step has $p\nmid m$. Before the step, both $m$ and $mp$ are allowed. The removed terms in the class modulo $m$ are precisely those in the class $-h$ modulo $mp$. Since $B_{mp}=B_m/(p-1)$ and $B'_m=B_m/R_p$, subtraction gives
+\[
+ u'_m=R_p u_m-(R_p-1)u_{mp}.
+\]
+Taking opposite sides for parent and child gives (\ref{eq:v2-dev}). The lower deficit may always be clipped at one since $T_m\ge0$. If $p\mid h$, both $T_m$ and $B_m$ stay fixed, and the full-prefix coordinate still increases by $R_p$.
+
+At an explicit prime the child index is bounded by $i+\lceil G_0\log p/\ell\rceil$, since $\log(mp)\le iL/G_0+\log p$. Ascending index order uses the child before the prime was scanned. Equation~(\ref{eq:v2-price}) bounds the empty prefix, and the exact head estimates and the polynomial estimates (\ref{eq:v2-mult}) proved above hold for each deletion pattern. Taking the smaller of valid upper bounds for each sign preserves validity. Each initial price is nondecreasing in $i$, as are these updates, their upward roundings and their componentwise minima. This gives the required starting arrays after the explicit primes. An out-of-range child needs only the bounds $u_{mp}\le+\infty$ and $-u_{mp}\le1$.
+
+For a bulk cell let $U,D$ denote its input and $U^+,D^+$ its output. Descending index order makes the child at $i+j$ available because $j\ge1$. By descending induction the output is nondecreasing in $i$: the old parent and the new opposite-sign child are each nondecreasing, and the update, upward rounding and clipping preserve order. Each output also dominates its input, since $r_0\ge1$ and all entries are nonnegative. This includes the extension past $I$.
+
+For $a_0\le t\le a_1$ interpolate the two bounds by
+\[
+ \begin{aligned}
+ \mathcal U_t(i)&=(t/a_0)U(i)+(t/a_0-1)D^+(i+j),\\
+ \mathcal D_t(i)&=\min\{1,(t/a_0)D(i)+(t/a_0-1)U^+(i+j)\}.
+ \end{aligned}
+\]
+At $t=a_0$ use the old entry, including when the child is infinite. Both interpolants increase weakly with $t$ and $i$. At $a_1$ they are bounded by the rounded output since $a_1/a_0\le r_0$. Use that output at the boundary. Thus the interpolated bounds across cells never decrease and dominate the explicit bounds at the true starting coordinate, which can exceed the rounded mesh start.
+
+To follow one prime, write $s$ for its starting coordinate and $t=R_ps$ for its end. The speed bound above gives $G_0\log p/L\le G_0s/\sigma$. Thus if $s$ lies in $[a_0,a_1]$, the child $mp$ is covered at $s$ by the bound at $i+j$. At a mesh endpoint use the cell to its right. Fix, for each sign, the corresponding opposite-sign child bound at $s$ as a constant $c$. The frozen child used by the first interpolant dominates $c$ by the endpoint bound. In later cells the endpoint arrays and the offsets are nondecreasing, so every frozen child on the jump also dominates $c$.
+
+For $s'\le t'$ the map with fixed child $c$ is
+\[
+ A_{t'/s'}(v)=(t'/s')v+(t'/s'-1)c .
+\]
+It satisfies $A_{r_2}(A_{r_1}(v))=A_{r_2r_1}(v)$ because $r_2(r_1-1)+(r_2-1)=r_2r_1-1$. For the deficit one can clip after each map: once the unclipped value is at least one, later maps with ratios at least one keep it there. An infinite child gives deficit one on every positive-length piece. These facts also show that the interpolants advance by this same rule between any two points of a single cell with its own frozen child. Split $[s,t]$ at every intervening endpoint. Monotonicity in the child and the upward boundary roundings show that the final bounds dominate the maps with the fixed $c$ on all pieces. Their ratios multiply to $t/s=R_p$, giving exactly the two required majorants for $u'_m$ above. A deleted prime is covered by monotonicity alone. Induction now bounds each prefix at its own coordinate, and monotonicity bounds every earlier bulk prefix at every subsequent endpoint. All initial estimates, mesh choices and offsets were uniform for $L\in[\ell,H]$, as asserted.
+\end{proof}
+
+The code takes $s_1$ by rounding $s_0r_0$ down, the offset by rounding up, and represents the deviations in units of $2^{-32}$. The increment is an exact integer ceiling of the sum of the old entry and the opposite-sign child divided by $D_*$ (or by $p-2$ in a single-prime update). The boundary values make the lower deficit one and supply the upper update with lower child one. The C implementation checks for overflow in storing an upper entry, and a sweep that overflows is computed using Python integers.
+
+Apply the resulting envelope at $z$ to the root with modulus $1$ and to each medium prime $q\nmid h$ at $i=\lceil G_0\log q/L\rceil$. With $D_0=D(0)$ define
+\begin{equation}\label{eq:v2-J}
+ J=\frac{\displaystyle\int_a^b(1+U(\lceil G_0u\rceil))\,\frac{du}{u}
+          +2e(a\ell)(1+U(\lceil G_0b\rceil))}{2(1-e^{-a\ell})}.
+\end{equation}
+In the charge we sum over all medium primes. Adding $q\mid h$ to the upper sum only enlarges the subtraction, since each added majorant is nonnegative. The step function is nondecreasing, so Lemma~\ref{lem:cake} gives the discrepancy term. The denominator uses $1/(q-1)\le(1/q)/(1-e^{-a\ell})$. The root and medium terms, taken together in the ordinary weighted sum, are at least $M\cV_h(z)(1-D_0-J)/L$. The bracket is certified positive. Since $|h|<N$, there are at most $\lceil1/a\rceil-1=9$ prime divisors of $h$ at least $z$. The checker uses the conservative bound $(1+1/(e^{a\ell}-2))^{\lceil1/a\rceil}$ for their product. Mertens' lower bound therefore gives the ordinary term in units of $\Theta_h$ at least
+\begin{equation}\label{eq:v2-O-finite}
+ O_{\rm slab}=\frac{(1-e(a\ell))(1-D_0-J)}
+ {a(1+1/(e^{a\ell}-2))^{\lceil1/a\rceil}}.
+\end{equation}
+The quadrature in (\ref{eq:v2-J}) is the exact sum of logarithmic integrals over grid subintervals, with the logarithms computed in Arb. There is no separate ordinary progression charge here, because the fees were included in the deviations.
+
+\subsection{The ordinary sum on the half-lines}\label{sec:v2-tail-ordinary}
+
+Set $w_0=0.092$ and $H_T=\exp((TL-\beta)/k)$. For each profile the parameters $t_1$ and the band levels $T$ are in Table~\ref{tab:v2-levels}. The endpoints of the six bands are $w_0,a,0.15,0.2,0.25,0.275,b$, with $b=0.3$. Buchstab's exact identity over eligible primes gives
+\begin{equation}\label{eq:v2-buchstab}
+ J_z=J_{N^{w_0}}-\sum_{N^{w_0}\le q<z} I_qJ_{<q}.
+\end{equation}
+Indeed, among the primes in this range that divide a survivor at $N^{w_0}$, precisely the least one is counted by $I_qJ_{<q}$, where $J_{<q}$ sifts primes strictly below $q$. The medium terms from (\ref{eq:S0}) use $I_q J_z$ with multiplicity one-half. Use the lower polynomial at $N^{w_0}$ with cap $H_{t_1}$, and in a subtracted band $[l,d)$ use the upper polynomial with cap $H_T/q$. At low $q=N^u$ ($u<a$) use cutoff $q$, so its exponent is $v=u$. In a medium subcell starting at $l'$ use cutoff exponent $v'=\min(a,(T-kl')/3)$. Dropping primes enlarges the sift. If $v'<a$, then for $u\ge l'$ both $(T-ku)/v'$ and $(T-ku)/a$ are at most three and at least one. Consequently $F((T-ku)/v')/v'=F((T-ku)/a)/a$, since both equal $2G/(T-ku)$. If $v'=a$ this identity is immediate. All cap and admissibility conditions hold throughout each band: the checker uses the largest possible cutoff exponent to test that the scaled budget exceeds the cutoff and the smallest possible exponent to test the Mertens conditions. It also checks $T-kd>\beta/L$ at the base. These conditions persist with $L$.
+
+The initial lower expectation in units of $\Theta_z$ is at least
+\begin{equation}\label{eq:v2-tail-lower}
+ \frac{1-\epsilon}{(1+\epsilon)w_0}f(\min(6,t_1/w_0)).
+\end{equation}
+The numerator comes from (\ref{eq:Vlog}), and the denominator $1+\epsilon$ bounds the singular factors missing from primes in $[N^{w_0},z)$ that divide $h$. There are fewer than $1/w_0$ such primes, and the certificate checks $(1+1/(e^{w_0 L}-2))^{\lceil1/w_0\rceil}<1+\epsilon$ at the base. The use of $\min(6,t_1/w_0)$ is valid by monotonicity of $f$. Formula (\ref{eq:delay}) for $f$ applies with $a$ replaced by $w_0$.
+
+In an upper band put $v(u)=u$ below $a$ and $v(u)=a$ above $a$, so the density is $F((T-ku)/v(u))/v(u)$ prior to multiplication by the reciprocal-prime measure. Because the actual cutoff is at most $z$, its deleted-prime product is at most $\fS_z(h)$. Thus a band costs at most
+\begin{equation}\label{eq:v2-tail-band}
+ \frac{\omega_{l,d}(1+\epsilon)}{1-e^{-lL_B}}
+ \left[
+ I_{l,d,T}+2e(lL_B)\frac{2G}{v_{\min}}
+ \right],\qquad
+ I_{l,d,T}=\int_l^d\frac{F((T-ku)/v(u))}{v(u)}\,\frac{du}{u},
+\end{equation}
+where $L_B$ is the certified base bound, $\omega_{l,d}=1$ below $a$ and $1/2$ above, and $v_{\min}=l$ below $a$ or $\min(a,(T-kd)/3)$ above. For the integral and discrepancy one may replace $F(s)$ by $F(\min(s,5))$, an upper bound. Since $F$ is decreasing and $F(1)=2G$, we have $F(s)\le2G$ for $s\ge1$. In the low band this replacement factor increases in $u$, while $1/u$ decreases. Applying the interval discrepancy to the intersection of their separate superlevel sets and integrating over both levels gives the same estimate as Lemma~\ref{lem:cake}, with maximum product bound $2G/l$. In the medium bands the factor $1/v(u)$ is constant and $2G/v_{\min}$ bounds the maximum. The Mertens factor and the inequality $1/(q-1)\le(1/q)/(1-e^{-lL_B})$ give the prefactor.
+
+For clarity, the one-dimensional integration used in the certificate is as follows. On the part with $s(u)=(T-ku)/v(u)>5$ use the constant $F(5)$ and integrate $1/(u v(u))$. On the remaining interval, relabel its left endpoint $l$, put $s_l=s(l)$, $s_d=s(d)$, and write $J(t)=\int_0^t\log(1+w)\,dw/(2+w)$. From (\ref{eq:delay}) and the delay equation for $F$,
+\[
+ F(s)=\frac{2G}{s}\big(1+J((s-3)_+)\big)
+ \quad(1\le s\le5).
+\]
+Put $B_T(u)=\log(u(T-kl)/(l(T-ku)))$, so $B_T'(u)=T/[u(T-ku)]$. Integrating in the delay variable $w$ gives the integral on this part as
+\begin{equation}\label{eq:v2-quadrature}
+ \frac{2G}{T}\left[
+ B_T(d)\big(1+J((s_d-3)_+)\big)
+ +\int_{(s_d-3)_+}^{(s_l-3)_+}\frac{\log(1+w)}{2+w}B_T(u_w)\,dw
+ \right],
+\end{equation}
+where $u_w=T/(k+3+w)$ below $a$ and $u_w=(T-a(3+w))/k$ above $a$. This follows by integrating $B_T'(u)$ only up to the inverse threshold $s(u)\ge3+w$. The checker integrates (\ref{eq:v2-quadrature}) with real and complex balls and also brackets the result with monotone sums using $96$ subintervals and exact integrals of $du/(u v(u))$. Denote (\ref{eq:v2-tail-lower}) minus the six costs (\ref{eq:v2-tail-band}) by $O_{\rm tail}$.
+
+To charge progression errors, use Section~\ref{sec:smooth} at the different cutoff exponents. Its proof holds for any $T_0$ with the two bounds on $3t^2e^{-t/2}/(8\pi)$ used there ($T_0>30$ and the error at $T_0$ below $0.001$), and the finite checks below $44$. The checker recomputes (\ref{eq:five})--(\ref{eq:Dj}) for each $T_0$, with upward ball rounding and the retreat index rounded up. Write $D_{T_0}(w)$ for the resulting table at $\max(0,\lfloor512w\rfloor)$, capped at the last table index. At cutoff $N^{w_0}$ use
+\[
+ d_1=D_{w_0 L_B}((t_1-\beta/L_B)/(kw_0)).
+\]
+Then the number of relevant moduli is at most $d_1 H_{t_1}$. In each band split into eight equal parts to pick a common dominating exponent $v'$, then round it up to a multiple of $1/1000$. Below $a$ use the upper endpoint of the part, and above $a$ use the shrunken exponent from its left endpoint before rounding. Split the band into $512$ equal cells refining these parts. At a cell $[l',d']$ the allowed inner moduli for a given $q$ are odd squarefree, have prime factors below $N^{v'}$, and are at most $H_T/q$. Since $\log(H_T/q)\ge((T-\beta/L_B)/k-d')L$, Section~\ref{sec:smooth} bounds their number by
+\[
+ D_{v'L_B}\big(((T-\beta/L_B)/k-d')/v'\big)\,H_T/q .
+\]
+The reciprocal sum over the outer primes in that cell costs at most $\log(d'/l')+2e(l'L_B)$. Summing over the cells and multiplying by $\omega_{l,d}$ gives a coefficient $d_T$ for that band. The resulting progression charge in units of $\Theta_z$ is at most
+\begin{equation}\label{eq:v2-EA}
+ E_{\rm ord}=\frac{L}{u_0\mu}\left[d_1 H_{t_1}\frac{\mathcal E(H_{t_1})}{x}
+                     +\sum_{\rm bands} d_T H_T\frac{\mathcal E(H_T)}x\right].
+\end{equation}
+Lemma~\ref{lem:support} bounds each polynomial coefficient by one in absolute value. So these are sums of absolute errors, with no cancellation required. The use of different cutoffs to count the moduli and to bound their main terms is valid because the rounded cutoff only enlarges the set counted.
+
+\subsection{Conversion to counts and numerical verification}\label{sec:v2-combine}
+
+On a finite slab, the square-divisor charge is at most $(\mathsf r-1)x/(z-1)+\sqrt N$: for each integer $j\ge z$ up to $\sqrt N$, there are at most $(\mathsf r-1)x/j^2+1$ integers $p+h$ in the support divisible by $j^2$. The proper-power charge is at most $L\sqrt N/\log2$ as in Section~\ref{sec:weighted}. In units of $\Theta_h$, these give a total at most
+\begin{equation}\label{eq:v2-Eel-finite}
+ E_{\rm el,slab}=\frac{H^2}{u_0\mu_{\min}}\left[
+ \frac{\mathsf r_*-1}{e^{a\ell}-1}+\nu(1+H/\log2)e^{-\ell/2}\right].
+\end{equation}
+On a half-line use the bound $S_{\rm sq}\le2N/z$ from Section~\ref{sec:weighted}. In units of $\Theta_z$ the resulting charge is
+\begin{equation}\label{eq:v2-Eel-tail}
+ E_{\rm el,tail}(L)=\frac{\nu L^2}{u_0\mu}
+             \left[2e^{-aL}+\frac L{\log2}e^{-L/2}\right].
+\end{equation}
+
+For the slab losses (\ref{eq:v2-P}) and (\ref{eq:v2-char}) use the frozen norms and width bounds of Section~\ref{sec:v2-switch}, the value $L=\ell$, and in place of $\mu$ the fixed mass or $g/((1+g)(L+1))$. Ignoring positive constant factors, the top, middle, inverse-conductor and small-conductor losses are bounded by products $L^j e^{-\sigma L}$ with maximum degrees $2,4,3,4$, respectively, in a fixed window. For example the middle term contains $L^2(1+L/2)L$. In the moving window the bound $1/\mu\le(1+g)(L+1)/g$ contributes one further degree. Both \texttt{check.fixed} and \texttt{lee.slab} include this extra degree in every decay test, even when a term permits a smaller degree. The corresponding decay rates are $1/2-t_3/k$, $\min(l_j,1-h_j)/2$, $\gamma_j-\Delta/2$ and $(1-h_j)/2-\gamma_j$. The centering term has degree $3$ and rate $a$, and the two terms of $E_{\rm meas}$ have degrees at most $2$ and rates at least $a/2$. For $d=\ind[\text{moving window}]$, \texttt{lee.slab} tests $(\gamma_j-\Delta/2)\ell>3+d$, $((1-h_j)/2-\gamma_j)\ell>4+d$ and $(1/2-t_3/k)\ell>2+d$ for each trial level. For the other terms \texttt{check.fixed} tests the degree against the rate times $U_-\le\ell$. Thus each bound decreases for $L\ge\ell$. Use $\log X/L\le 1-\log(\nu/\mathsf r_*)/H$ throughout. To choose $t_3$, the code tests the finite grid $i/10000$ for $4200\le i<4900$, certifying $1<t_3/b<3$, $H_3>10^9$, and the decay rate for the top term on the whole slab. It selects one value by comparing the resulting enclosures of $P$, $E_{\rm meas}$ and the top term summed together. The certificate requires a positive final bound for the selected value. It uses only that value in the proof of the slab, irrespective of the quality of the search.
+
+Let $K_{\rm slab}$ be $O_{\rm slab}$ minus the switched charges with this weight factor and the elementary charge (\ref{eq:v2-Eel-finite}). All charges are now bounds in units of $\Theta_h$. The resulting count is at least $K_{\rm slab}\Theta_h$. Since $U<L<U+\log\nu$ and $x\ge X/\mathsf r_*$, the certified count coefficient in units of $\fS(h)X/U^2$ is at least
+\begin{equation}\label{eq:v2-coef-slab}
+ K_{\rm slab}\frac{u_0\mu_{\min}}{\mathsf r_*}
+       \left(\frac{U_-}{U_-+\log\nu}\right)^2.
+\end{equation}
+Multiply this coefficient by $U_-$ for the moving-window unit $\fS(h)X/U^3$.
+
+For the half-lines set $D=U_{\rm join}$, the corresponding value in Table~\ref{tab:v2-profile}. Use $L_B=D$ in the frozen quantities and $L_0=D+\log(\nu/\mathsf r)$ for the fixed base of the actual $L$ range, or $L_0=D$ for the moving window. Use $\mathsf r_*=1+1/D$ in the moving case and the fixed ratio otherwise. Let
+\[
+ K_0(L)=O_{\rm tail}-P-E_{\rm meas}(L)-E_{\rm char}(L)-E_{\rm ord}(L)-E_{\rm el,tail}(L)
+\]
+with (\ref{eq:v2-small-tail}) and the sixth-exponent split in (\ref{eq:v2-char}). In the moving case use $1/\mu\le(1+g)(L+1)/g$ and $Z(L)\le Z(D)L/D$. The latter holds because $Z(L)/L$ is decreasing: the numerator of its derivative is $L/(L+1)-Z(L)<0$ for $L\ge D$. In (\ref{eq:v2-EA}) the archimedean bracket is bounded by $\sqrt g(T/k+Z(D)/D)L$ and the imprimitive bracket by $TL/k$, using $\beta/k>1$. In the fixed case the archimedean factor is $\sqrt g((T/k)L+Z-\beta/k)$ with positive constant term. The fixed imprimitive contribution is proportional to $L((T/k)L+1-\beta/k)e^{-(1-T/k)L}$. Its logarithmic derivative is at most $3/L-1/2$ by $TL/k>2$, $\beta/k<2$ and $T/k<1/2$. The checker verifies these inequalities at the base or directly.
+
+For the other half-line terms the preceding degree bounds apply, with the inverse-conductor decay rate at least $b/6-\Delta/2$ and the small-conductor rate at least $b/6$. The ordinary charge with the imprimitive term treated as above has degree at most two (three when moving) and its slowest rate is $1/2-T/k$. The square-divisor and prime-power charges in (\ref{eq:v2-Eel-tail}) have degrees two and three, respectively, and rates $a$ and $1/2$, with the extra degree as before in the moving case. The script certifies each required $\sigma D>j$; the degree-three centering test also covers the smaller square-divisor test with rate $a$. Thus $K_0(L)$ is nondecreasing for $L\ge L_0$. Multiplying all switched charges by $\log X/L$ improves the bound by at least $P\log(\nu/\mathsf r_*)/L$. On $[L_0,L_0+12]$ retain this gain with denominator $L_0+12$; for $L\ge L_0+12$ use $K_0(L_0+12)$. A uniform certified bound is therefore
+\begin{equation}\label{eq:v2-Ktail}
+ K_{\rm tail}=\min\big(K_0(L_0)+P\log(\nu/\mathsf r_*)/(L_0+12),\ K_0(L_0+12)\big).
+\end{equation}
+By (\ref{eq:Scompare}) and $C_*>u_0$, the fixed-window count coefficient in the stated unit is at least
+\begin{equation}\label{eq:v2-coef-tail}
+ \frac{K_{\rm tail}u_0\mu}{(1+\epsilon)\mathsf r_*}\left(\frac{D}{L_0}\right)^2.
+\end{equation}
+Here $U/L$ is increasing in $U$. For the moving version replace $\mu$ by $g/(1+g)$, $(D/L_0)^2$ by $(D/(D+\log\nu))^2$, and multiply by $D/(D+\log\nu+1)$, using the lower bound for $U/(L+1)$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Profile & $U_{\min}$ & $U_{\rm join}$ & $g_{\rm slab}$ & $g_{\rm tail}$ & $b$ (slab) & Finite & Tail\\
+\midrule
+$1.01$, $3/40000$   & 399 & 718 & $1.8$ & $1.8$ & .308 & $7.6799\cdot10^{-5}$ & $1.0178\cdot10^{-4}$\\
+$1.01$, $1/400000$  & 388 & 697 & $1$ & $1$     & .308 & $2.7669\cdot10^{-6}$ & $1.5967\cdot10^{-5}$\\
+$1.001$, $3/40000$  & 615 & 1004 & $7$ & $9$    & .304 & $7.5499\cdot10^{-5}$ & $7.9397\cdot10^{-5}$\\
+$1.001$, $1/20000000$ & 491 & 803 & $1$ & $1$   & .304 & $5.7264\cdot10^{-8}$ & $1.4808\cdot10^{-6}$\\
+Moving & 457 & 794 & $1$ & $1$                & .305 & $6.2595\cdot10^{-4}$ & $1.6826\cdot10^{-3}$\\
+\bottomrule
+\end{tabular}
+\caption{Finite and half-line choices, and strict lower bounds for the count coefficients from (\ref{eq:v2-coef-slab}) and (\ref{eq:v2-coef-tail}). The moving row uses the unit $\fS(h)X/U^3$. All tail profiles use $b=0.3$.}
+\label{tab:v2-profile}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Profile & $t_1$ & $t_3$ & $T_1$ & $T_2$ & $T_3$ & $T_4$ & $T_5$ & $T_6$\\
+\midrule
+$1.01$, $3/40000$ & .47835 & .46921 & .47800 & .47782 & .47773 & .47803 & .47831 & .47883\\
+$1.01$, $1/400000$ & .47778 & .46832 & .47742 & .47722 & .47713 & .47744 & .47794 & .47828\\
+$1.001$, $3/40000$ & .48109 & .47446 & .48075 & .48062 & .48053 & .48069 & .48106 & .48130\\
+$1.001$, $1/20000000$ & .47736 & .46907 & .47699 & .47683 & .47673 & .47695 & .47746 & .47771\\
+Moving & .47765 & .46932 & .47725 & .47703 & .47702 & .47728 & .47772 & .47797\\
+\bottomrule
+\end{tabular}
+\caption{Exact decimal levels for the half-line estimates. The six upper bands are in increasing order of exponent.}
+\label{tab:v2-levels}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:window}]
+Use the profiles in Tables~\ref{tab:v2-profile} and~\ref{tab:v2-levels}. The exact inputs are in \texttt{parameters.json}. In the finite range the sweep triples $(G_0,D_*,\text{explicit prime limit})$ are $(64000,6144,701)$ on the initial edge slabs, $(48000,4096,499)$ for the next $28$ units in $U$, and $(24000,2048,199)$ thereafter, with the choice made at the left endpoint of each tested slab. The unit-width edge slabs end at $400$, $390$, $618$, $494$ and $460$, respectively in table order. The checker then proposes successive widths
+\[ 1,1,2,3,5,8,12,20,30,50,70,100,160,240, \]
+truncating the final slab at $U_{\rm join}$ and bisecting any unsuccessful slab. The printed intervals are closed and contiguous from $U_{\min}$ to $U_{\rm join}$. Each coefficient comparison uses a strict Arb inequality on the whole enclosure. The half-line comparison applies from $U_{\rm join}$ inclusive and extends to arbitrarily large $U$ by (\ref{eq:v2-Ktail}). Every finite and half-line lower bound in Table~\ref{tab:v2-profile} exceeds the coefficient in Table~\ref{tab:v2-results}. The transfer inequality and $\Lambda(p)W(p)/L\le1$ yield the count, with the stated prime-factor conditions from Section~\ref{sec:v2-weight}.
+\end{proof}
+
+The version~2 checker is \texttt{anc/check.py}. It computes the head comparisons, the prime products, the mass and archimedean constants, the convolutions, the norm and smooth-modulus tables, and the sign margins at $160$ bits using Arb. The finite ordinary and switched estimates are in \texttt{adaptive.py} and \texttt{lee.py}. The exact rational or integer operations include the polynomial comparisons, grid indices and recurrence increments. The replay command from the directory containing this paper is
+\begin{verbatim}
+PYTHON=/path/to/python3.12 sh anc/run_all.sh
+\end{verbatim}
+The Python environment requires python-flint~0.9.0. The version~1 numerical cross-checks also use the dependencies listed in \texttt{anc/README.md}. The new certificate ends in \texttt{ALL REQUESTED CHECKS PASSED}. Its output is in \texttt{anc/out/v2\_certificate.log}. For each row its \texttt{SLAB} and \texttt{FINITE COVER PASSED} lines record the finite coverage and enclosures, and its \texttt{K} line records (\ref{eq:v2-Ktail}) and the resulting count coefficient.
+
 \section{Verification}\label{sec:verification}
 
 \subsection{What is proved, certified, cited and tested}\label{sec:status}
 We distinguish four kinds of steps.
 \begin{itemize}
 \item \emph{Proved:} the argument is written out in this paper.
-\item \emph{Cited:} the theorems of Section~\ref{sec:inputs} come from published papers or preprints and from two books. They are used in the stated ranges, which are checked in the text or by the certificate. Their statements are those of~\cite{YuA}. For~\cite{YuA}, Lemmas~\ref{lem:LN}, \ref{lem:BS3} and~\ref{lem:BS5} were compared with the arXiv versions of~\cite{LN} and~\cite{BS}. We did not check whether the corresponding lemmas in~\cite{BSj} are the same. For~\cite{YuA}, the other inputs were not compared with their original sources. For this paper, we did not read any of the originals again. GPT-6 Pro compared the bounds of~\cite{LN} and the lemmas of~\cite{BS}, in the cases used here, with the originals (Section~\ref{sec:reviews}).
+\item \emph{Cited:} the theorems of Section~\ref{sec:inputs} come from published papers or preprints and from two books. They are used in the stated ranges, which are checked in the text or by the certificate. The version~1 statements follow~\cite{YuA}. For~\cite{YuA}, Lemmas~\ref{lem:LN}, \ref{lem:BS3} and~\ref{lem:BS5} were compared with the arXiv versions of~\cite{LN} and~\cite{BS}. We did not check whether the corresponding lemmas in~\cite{BSj} are the same. For~\cite{YuA}, the other inputs were not compared with their original sources. Lemma~\ref{lem:v2-lee} uses the hypotheses and the corrected row of the published paper~\cite{Lee}, as recorded in Section~\ref{sec:reading}. GPT-6 Pro compared the bounds of~\cite{LN} and the lemmas of~\cite{BS}, in the cases used here, with the originals (Section~\ref{sec:reviews}).
 \item \emph{Certified:} these are finite computations in outward-rounded Arb ball arithmetic ($160$ bits), or in exact integer or rational arithmetic. Every inequality used in the proof is an assertion, or it follows at once from the printed enclosures and the assertions. The quoted decimals are read from the printed Arb balls. An assertion about balls holds only if it holds for all points of the balls.
 \item \emph{Numerical:} these are tests in ordinary floating-point or multiprecision arithmetic without outward rounding. The proof does not use them.
 \end{itemize}
-Table~\ref{tab:status} gives the status of each step, and Table~\ref{tab:certificate} maps each numerical claim to its check. In the certificate script, $Z_0$, $Z_1$, $Z_*$ and $\cT_\lambda(1)$ are \texttt{B[0]}, \texttt{B[1]}, \texttt{BSTAR} and \texttt{F1}. The numbers $\mu_0$, $\mu_+$, $A_+$, $V_+$, $\Omega_+$, $\lambda_+$ and $2\lambda_+$ are \texttt{mu}, \texttt{xi}, \texttt{A0}, \texttt{V}, \texttt{Om}, \texttt{l1} and \texttt{width}. The numbers $c_0$, $c_1$, $C_1$, $\cH(1)$, $\cH'(1)$, $b^{-3}$ and $t_*$ are \texttt{RATIO}, \texttt{NU}, \texttt{kappa1}, \texttt{H1}, \texttt{dH1}, \texttt{C2} and \texttt{te}. All results are conditional on GRH for Dirichlet $L$-functions, including RH for $\zeta$. No proof of GRH is used here.
+Table~\ref{tab:status} gives the status of each step. Tables~\ref{tab:certificate} and~\ref{tab:v2-map} identify the checks for versions~1 and~2. In the version~1 certificate script, $Z_0$, $Z_1$, $Z_*$ and $\cT_\lambda(1)$ are \texttt{B[0]}, \texttt{B[1]}, \texttt{BSTAR} and \texttt{F1}. The numbers $\mu_0$, $\mu_+$, $A_+$, $V_+$, $\Omega_+$, $\lambda_+$ and $2\lambda_+$ are \texttt{mu}, \texttt{xi}, \texttt{A0}, \texttt{V}, \texttt{Om}, \texttt{l1} and \texttt{width}. The numbers $c_0$, $c_1$, $C_1$, $\cH(1)$, $\cH'(1)$, $b^{-3}$ and $t_*$ are \texttt{RATIO}, \texttt{NU}, \texttt{kappa1}, \texttt{H1}, \texttt{dH1}, \texttt{C2} and \texttt{te}. All results are conditional on GRH for Dirichlet $L$-functions, including RH for $\zeta$. No proof of GRH is used here.
 
 \begin{table}[ht]
 \centering\small
@@ -1648,8 +2061,8 @@ Table~\ref{tab:status} gives the status of each step, and Table~\ref{tab:certifi
 \toprule
 Step & Status\\
 \midrule
-Section~\ref{sec:inputs} & cited; the ranges are checked by the script or in the text\\
-Section~\ref{sec:weight} & proved; constants certified\\
+Section~\ref{sec:inputs} and Lemma~\ref{lem:v2-lee} & cited inputs; published Corollary~4.4 and Table~5 of Lee on the slabs, with the specialization proved and its range and arithmetic checked\\
+Weight formulas of Section~\ref{sec:weight} & proved; constants certified\\
 Lemmas~\ref{lem:heights} and~\ref{lem:explicit} & proved from the cited local formula and zero count\\
 Lemma~\ref{lem:zerosum}, (\ref{eq:Zbounds}) and (\ref{eq:zerobound}) & proved; constants certified; the formula tested against zeros\\
 Lemma~\ref{lem:progression} & proved; tested numerically for eight shifts\\
@@ -1662,7 +2075,11 @@ Sections~\ref{sec:ordmain}--\ref{sec:smooth} & proved; $O$, $d_1$ and $d_2$ cert
 Lemma~\ref{lem:majorant} & proved; the constants (\ref{eq:plus}) certified; part (i) and the constants tested numerically\\
 Sections~\ref{sec:reduction} and~\ref{sec:swmain}, Lemmas~\ref{lem:H} and~\ref{lem:Hmax} & proved; $\cH(1)$ and $\cH'(1)$ certified\\
 Section~\ref{sec:characters}, Proposition~\ref{prop:remainder} & proved, with Lemmas~\ref{lem:LN}--\ref{lem:LS} cited; norms and constants certified\\
-Lemma~\ref{lem:tail}, Theorem~\ref{thm:window} & proved from GRH and the cited inputs; numerical conditions and final signs certified\\
+Section~\ref{sec:concl}, Lemma~\ref{lem:tail} & version~1 bound from GRH; conditions and final signs certified\\
+Sections~\ref{sec:v2-weight}--\ref{sec:v2-switch} & progression estimate, translated-weight bounds and Fourier estimate (\ref{eq:v2-A}) proved; constants certified\\
+Lemma~\ref{lem:v2-sweep}, (\ref{eq:v2-O-finite}) & uniform domination proved; rounded sweep certified in exact integers\\
+Section~\ref{sec:v2-tail-ordinary} & Buchstab identity, band bounds and quadrature formula proved; numerical enclosures certified\\
+Section~\ref{sec:v2-combine}, Theorem~\ref{thm:window} & count conversion and half-line continuation proved under GRH; slab coverage and all coefficient comparisons certified\\
 Theorem~\ref{thm:shift} & proved from Theorem~\ref{thm:window}\\
 Lemma~\ref{lem:bls} and the $51$ chains & lemma proved; chains certified in exact arithmetic\\
 Theorem~\ref{thm:short}, Corollary~\ref{cor:many}, Theorem~\ref{thm:double} & proved from Theorem~\ref{thm:window} or~\ref{thm:shift} and the chains; finite parts certified\\
@@ -1692,7 +2109,7 @@ $\lambda<\log2$ & \texttt{weight\_\allowbreak constants} & ``lam < log 2: \ldots
 (\ref{eq:pluscert}) & \texttt{weight\_\allowbreak constants} & ``xi \ldots'', ``sup of the majorant'', ``A\_0'', ``sup n V(n) / x'', ``1/lam' > 1/2: \ldots''\\
 Lemma~\ref{lem:majorant}(iv) & \texttt{weight\_\allowbreak constants} & ``the support lies below N'', ``log(N/n) on the support''\\
 Lemma~\ref{lem:head}, Table~\ref{tab:heads}, $X_0>\beta$ & \texttt{check\_head} & assertions in exact rationals and balls; one printed line for each head; ``all 16 heads \ldots''\\
-(\ref{eq:VC}), first part & \texttt{fixed} & ``lower Mertens bound at z'', ``upper Mertens bound at z''\\
+(\ref{eq:VC}), two-sided bound & \texttt{fixed} & ``lower Mertens bound at z'', ``upper Mertens bound at z''\\
 $(1-\epsilon)C_*>u_0$ & \texttt{check\_primes} & ``u0 < (1-eps) C\_*''\\
 $u_0/\cV(p)>k\log p$ for $13\le p<10^8$ & \texttt{check\_primes} & one assertion for each prime; the count $5{,}761{,}454$ is asserted\\
 (\ref{eq:tailratio}) at $10^8$ & \texttt{check\_primes} & ``k < tail ratio at 10\textasciicircum8''\\
@@ -1716,15 +2133,50 @@ The constant $0.000077$ & \texttt{main} & ``count constant, \ldots''\\
 Theorem~\ref{thm:sums}(ii), (iii) for $n\le280000$ & \texttt{check\_sums.py} & both results tested; stops on failure\\
 \bottomrule
 \end{tabular}
-\caption{Numerical claims and their checks. Except in the last three rows, the functions are in the file \texttt{ext\_certificate.py}.}
+\caption{Version~1 numerical claims and their checks. The first group uses \texttt{ext\_certificate.py}. The last three rows name the exact chain checkers.}
 \label{tab:certificate}
 \end{table}
 
+\begin{table}[p]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.37\textwidth}>{\raggedright\arraybackslash}p{.57\textwidth}@{}}
+\toprule
+Version~2 quantity & Function and scope of computation\\
+\midrule
+Table~\ref{tab:v2-profile}, profile and endpoints &
+\texttt{check.configure} reads the ratio and $U_{\rm join}$ (\texttt{base}). \texttt{evaluate} and \texttt{cover} read the target coefficient. \texttt{check.cover} starts at \texttt{finite.edge\_floor} and checks coverage to \texttt{base}.\\
+Tables~\ref{tab:v2-profile}--\ref{tab:v2-levels}, shapes, $b$ and levels &
+\texttt{check.verify\_cell} passes \texttt{finite.shape}, \texttt{finite.b} to \texttt{lee.slab}. \texttt{check.configure} selects the half-line shape, common $b$, $t_1,t_3$ and band levels from \texttt{parameters.json}.\\
+(\ref{eq:v2-weight})--(\ref{eq:v2-prog}), support and zeros &
+\texttt{check.weight\_constants}, \texttt{mass\_bound} and \texttt{configure} enclose the width, mass and zero envelope. \texttt{check.fixed}, \texttt{check\_primes} and \texttt{check\_head} check the sieve ranges.\\
+(\ref{eq:v2-P}), (\ref{eq:v2-A}), block norms &
+\texttt{check.triple}, \texttt{pair\_mass}, \texttt{fixed}, \texttt{weight\_constants} and \texttt{budget} compute the kernel integral, norms, Fourier bound and measure charge.\\
+(\ref{eq:v2-large})--(\ref{eq:v2-char}), Lee specialization &
+\texttt{check.budget} sums the large-conductor, centering and tail small-conductor bounds. \texttt{lee.slab} checks Lee's row and conductor range, replaces the inverse and small terms, and tests each trial $t_3$.\\
+(\ref{eq:v2-dev})--(\ref{eq:v2-mult}), Lemma~\ref{lem:v2-sweep} &
+\texttt{adaptive.ordinary\_main} prices the initial errors. \texttt{adaptive.head\_options} checks the head polynomials. \texttt{adaptive.sweep}, \texttt{step} and \texttt{run\_steps} apply the ceilings (native \texttt{sweep\_steps} in \texttt{slab.c} or Python integers).\\
+(\ref{eq:v2-J})--(\ref{eq:v2-O-finite}) &
+\texttt{adaptive.ordinary\_main} integrates the step bound, checks the positive bracket and charges the deleted primes.\\
+(\ref{eq:v2-buchstab})--(\ref{eq:v2-quadrature}) &
+The identity is proved in Section~\ref{sec:v2-tail-ordinary}. \texttt{check.ordinary\_terms} prices its bands with \texttt{delay} and \texttt{medium\_integral}; \texttt{verify\_quadratures} checks monotone integral brackets.\\
+(\ref{eq:v2-EA}) &
+\texttt{check.density\_table}, \texttt{density\_at}, \texttt{ordinary\_terms} and \texttt{ordinary\_error} bound the smooth moduli and their progression charges.\\
+(\ref{eq:v2-Eel-finite})--(\ref{eq:v2-coef-slab}), finite column of Table~\ref{tab:v2-profile} &
+\texttt{lee.slab} computes the elementary loss and converts the slab budget. \texttt{check.cover} tests each coefficient and the published lower bound for their minimum. \texttt{check.budget} supplies (\ref{eq:v2-Eel-tail}) for the tails.\\
+(\ref{eq:v2-Ktail})--(\ref{eq:v2-coef-tail}), tail column &
+\texttt{check.fixed} checks the decay rates. \texttt{check.uniform\_budget}, \texttt{count\_bound} and \texttt{evaluate} compute the early gain and uniform coefficient and test both published comparisons.\\
+\bottomrule
+\end{tabular}
+\caption{Version~2 certificate map. Function names after a module name in the same group belong to that module. The analytic arguments appear in the indicated sections.}
+\label{tab:v2-map}
+\end{table}
+
+\clearpage
 \subsection{The ancillary files}\label{sec:anc}
-The directory \texttt{anc/} contains the programs, the chains, their recorded outputs, a short \texttt{README.md} and the file \texttt{SHA256SUMS}. The script \texttt{run\_all.sh} first refuses a Python that skips assertions or does not have python-flint~0.9.0. It then compares the source files and the chains with their checksums. It then runs the following six programs, one after the other. It stops with nonzero status as soon as one fails.
+The directory \texttt{anc/} contains the programs, the chains, their recorded outputs, a short \texttt{README.md} and the file \texttt{SHA256SUMS}. The script \texttt{run\_all.sh} refuses a Python that skips assertions or does not have python-flint~0.9.0. It compares the source files and chains with their checksums. It runs the six version~1 programs below in sequence, followed by the version~2 certificate. It stops with nonzero status as soon as one fails.
 \begin{itemize}
-\item \texttt{ext\_certificate.py} (certified) is the certificate for Theorem~\ref{thm:window}. It is adapted from the certificate of~\cite{YuA}. Through that program, parts of it come from the half-line scripts of~\cite{Yu}: the head recursion, the prime enumeration, the table for smooth numbers, the delay integrals and the triple integral. The program calculates every constant again.
-\item \texttt{ext\_independent\_check.py} (numerical) is a second calculation that imports nothing from the first. It is adapted from the corresponding program of~\cite{YuA}.
+\item \texttt{ext\_certificate.py} (certified) proves the version~1 numerical inequalities in Section~\ref{sec:concl}. It is adapted from the certificate of~\cite{YuA}. Through that program, parts of it come from the half-line scripts of~\cite{Yu}: the head recursion, the prime enumeration, the table for smooth numbers, the delay integrals and the triple integral. The program calculates every constant again.
+\item \texttt{ext\_independent\_check.py} (numerical) is a second calculation that imports nothing from the Arb certificate. It is adapted from the corresponding program of~\cite{YuA}.
  \begin{itemize}
  \item It computes $F$ and $f$ from Taylor series of the delay equations, $O$ from direct quadrature of $F$ and $f$, $\cH(1)$ by nested quadrature, and $\cH'(1)$ by a one-sided difference.
  \item $Z_0$ and $Z_1$ come from the integral (\ref{eq:Z1}) with its tail. It has its own table for smooth numbers, its own block integrals and its own prime sieve.
@@ -1745,11 +2197,11 @@ The tests in \texttt{ext\_tests.py} are examples. The general statements are pro
 \item \emph{Proposition~\ref{prop:comparison}} for the cutoffs $300$ and $1000$, with $28$ choices of deleted primes in total. For each cutoff, no prime is deleted in one case and exactly $3$, $5$, $7$ and $11$ are deleted in two cases. In the other eleven cases the deleted primes are random. For $\Lam$ we take the least admissible number (\ref{eq:leastLam}), up to rounding. It is $5.75811$ for $300$ and $6.93361$ for $1000$, slightly larger than the logarithms of the cutoffs. So the hypothesis (\ref{eq:hyp}) holds, and one of its inequalities is an equality. In all $2240$ cases with $T/\Lam\le3.99$, (\ref{eq:comparison}) holds, with a slack of at least $0.0152$.
 \item \emph{Lemma~\ref{lem:chen} and} (\ref{eq:transfer}), for the ratios $1.01$ and $1.3$, $x$ up to $60000.5$, and shifts up to the ends of the range (\ref{eq:hrange}). The test covers $61{,}393$ pairs of a prime $p$ and a choice of parameters with $J_z(p+h)=1$. There is no violation. In $44{,}213$ cases, (\ref{eq:chen}) is an equality.
 \item \emph{Lemma~\ref{lem:progression}} for eight shifts $h$, positive and negative and up to four odd prime factors, all odd squarefree $d$ with $3\le d<300$ and $\gcd(d,h)=1$, and three values of $x$ up to $2\cdot10^7+\frac12$, with $H=d$. The largest ratio of error to bound is $0.0164$.
-\item \emph{Lemma~\ref{lem:zerosum}} for $2\lambda=\log1.01$, $0.1$ and $0.5$, against the first $4000$ zeros of $\zeta$ above the real axis and their conjugates, and against zeros for four characters (modulo $3$, $5$, $7$ and $13$). The difference is at most $4.8\cdot10^{-5}$ for $\zeta$ and $1.3\cdot10^{-3}$ for the characters. The sum over the zeros beyond the last one used is estimated from their mean density. For the shortest tent, this part is a large share of the total, mainly for the characters. So the test is weaker there.
+\item \emph{Lemma~\ref{lem:zerosum}} for $2\lambda=\log1.01$, $0.1$ and $0.5$, against the $4000$ lowest zeros of $\zeta$ above the real axis and their conjugates, and against zeros for four characters (modulo $3$, $5$, $7$ and $13$). The difference is at most $4.8\cdot10^{-5}$ for $\zeta$ and $1.3\cdot10^{-3}$ for the characters. The sum over the zeros beyond the last one used is estimated from their mean density. For the shortest tent, this part is a large share of the total, mainly for the characters. So the test is weaker there.
 \end{itemize}
 
 \subsection{Reviews}\label{sec:reviews}
-Two AI-assisted reviews checked written notes with the statements and proofs on which this paper is based, and the programs. One was by a separate Claude agent (Anthropic), and the other by GPT-6 Pro (OpenAI). Claude was also used to write the notes, so its review may share their blind spots. Both found all the theorems valid under GRH, on the basis of the cited theorems. They found no error that affects the theorems. Claude's review noted that two lemmas (now Lemmas~\ref{lem:explicit} and~\ref{lem:progression}) lacked the condition $x\ge2$, which holds wherever they are used. Claude's review had seven minor points. GPT-6 Pro's review had one point of medium importance, on how the results are placed in the literature, and two minor ones. We checked all these points and revised the paper and the programs accordingly. In one place, our wording follows the first paper instead of the text that GPT-6 Pro suggested, because of the footnote in~\cite{GT} on Iwaniec's result (Section~\ref{sec:related}).
+For version~1, two AI-assisted reviews checked written notes with the statements and proofs and reviewed the programs. One was by a separate Claude agent (Anthropic), and the other by GPT-6 Pro (OpenAI). Claude was also used to write the notes, so its review may share their blind spots. Both found the version~1 theorems valid under GRH, on the basis of the cited theorems. They found no error that affects the theorems. Claude's review noted that two lemmas (now Lemmas~\ref{lem:explicit} and~\ref{lem:progression}) lacked the condition $x\ge2$, which holds wherever they are used. Claude's review had seven minor points. GPT-6 Pro's review had one point of medium importance, on how the results are placed in the literature, and two minor ones. We checked all these points and revised the paper and the programs accordingly. In one place, our wording follows the Bertrand-postulate paper instead of the text that GPT-6 Pro suggested, because of the footnote in~\cite{GT} on Iwaniec's result (Section~\ref{sec:related}).
 
 \emph{The review by Claude.} The reviewer went through the proofs and derived the steps again; its report did not mention Lemma~\ref{lem:heights}. It wrote its own Arb program for the constants. Its values $K=0.0210921474\ldots$ at $\log X=780$, $0.0347599704\ldots$ at $800$ and $0.0614961279\ldots$ at $1000$, and the limit $0.0619970931\ldots$, agree with ours. This was not a blind calculation, because the reviewer had seen the stated values of $K$ before it wrote the program. It used the error formulas and the smooth-number recursion from the notes after checking them, so these are not independent. Its checker of the chains accepted all $77{,}386$ pairs of the main chain and all $55{,}400$ pairs of the other chains. It wrote this checker before reading \texttt{proving.py} or the three checkers, but after reading the notes (with their description of the chains and the name of the primality test), the scripts that run the programs, and samples of the chain data. It also calculated the lists of exceptions again, for all ratios and shifts and for the sums, and they agree with ours. The program for these lists was written after the reviewer had read our checkers, but it shares no code with them. The reviewer also ran our programs. All passed, and all eight files that it regenerated were byte-identical. Its floating-point tests of the sieve with deleted primes and of Lemma~\ref{lem:majorant} found no violation. It had also seen lines of internal notes that summarize the reviews of~\cite{YuA}. One line noted the missing condition on $x$ there, so that point was not independent. Two commands scanned files of earlier reviews, but displayed only their sizes. The reviewer did not check the searches, all of the second calculation, or unused parts of~\cite{YuA}. It took the cited theorems as stated and did not compare them with the original sources. It did not check the literature or the credits.
 
@@ -1758,7 +2210,7 @@ Two AI-assisted reviews checked written notes with the statements and proofs on 
 After these reviews, we wrote the present text. We also changed the programs: there are more assertions, including all those that Claude's review requested. The test of Proposition~\ref{prop:comparison} now uses the least admissible final coordinate, and the certificate prints the data in Table~\ref{tab:heads}. Labels, comments and file locations also changed. The two initial reviews preceded these revisions. Both reviewers then checked the complete text and the revised programs, without repeating their full audits. Claude's reviewer checked them against the notes and~\cite{YuA}. It recalculated Table~\ref{tab:heads}, reproduced all eight recorded outputs byte for byte, and confirmed that the 51 chain files were unchanged. It found no error in the theorems or their proofs, one point of medium importance (an inaccurate description of the reviews in this section) and nine minor points. GPT-6 Pro compared the text with the reviewed notes, with the reused parts of~\cite{YuA} and with its earlier reading of the literature, without a new literature search. All six checking programs passed (its runner was interrupted by the service, and it ran the last four stages separately); seven of the eight outputs were byte-identical, and the eighth differed only in the printed value of the numerical second calculation mentioned above. It found five minor points and none of high or medium importance. We made the changes that both checks asked for, and both reviewers then checked these changes. Finally, we ran all the programs in their present form. The reviews are not formal verification. There has been no human peer review, and no part of the proof has been formalized in Lean.
 
 \subsection*{AI statement}
-This work used Anthropic's Claude and OpenAI's ChatGPT (GPT-6 Pro). Claude was used to find and draft the proofs, to write the programs and the text, and to review the notes, the programs and the complete text. GPT-6 Pro was used for the second review and a final check of the text; the second review included the reading of the literature described in Section~\ref{sec:reading}. This work builds on~\cite{YuA}, for which both were used, and large parts of the text of~\cite{YuA} are reused here. The numerical certificates are the ancillary programs described above. Parts of them are adapted from programs of~\cite{YuA} and, through these, from programs of~\cite{Yu}. OpenAI's Codex was also used to write programs for~\cite{Yu}. It was not used directly for the present paper. Both earlier papers contain their own AI statements.
+This work used Anthropic Claude Code (Claude Opus 5.5), OpenAI Codex (GPT-6.2 Sol / Astra), and OpenAI ChatGPT (GPT-6 Pro). Claude assisted with developing and drafting proofs, writing the programs and manuscript, and reviewing the version~1 material. Codex assisted with developing and checking the version~2 certificate and preparing the revised proofs and manuscript. ChatGPT assisted with the version~1 review, including the literature checks described in Section~\ref{sec:reading}. The ancillary files provide the numerical certificates. The earlier papers~\cite{YuA,Yu} have their own AI statements.
 
 \begin{thebibliography}{99}
 
@@ -1811,6 +2263,8 @@ This work used Anthropic's Claude and OpenAI's ChatGPT (GPT-6 Pro). Claude was u
 
 \bibitem{Community} Lean community, \emph{riemann-hypothesis}, GitHub repository \url{https://github.com/leanprover-community/riemann-hypothesis}, commit \texttt{9ddcda64e7f405eff4b09da041e7e8f4585011a8} (2026).
 
+\bibitem{Lee} E.~S.~Lee, \emph{The prime number theorem for primes in arithmetic progressions at large values}, Q.\ J.\ Math.\ \textbf{74} (2023), no.~4, 1505--1533, doi:10.1093/qmath/haad031. Results and constants are taken from the published version.
+
 \bibitem{LN} E.~S.~Lee and P.~Nosal, \emph{Sharper bounds for the error in the prime number theorem assuming the Riemann Hypothesis}, arXiv:2312.05628v4.
 
 \bibitem{Lewulis} P.~Lewulis, \emph{Chen primes in arithmetic progressions}, Acta Arith.\ \textbf{182} (2018), no.~4, 301--310, doi:10.4064/aa8417-1-2017.
@@ -1850,6 +2304,8 @@ This work used Anthropic's Claude and OpenAI's ChatGPT (GPT-6 Pro). Claude was u
 \bibitem{YuA} Y.~Yu, \emph{A Bertrand postulate for Chen primes under GRH}, Zenodo, version~1.0 (2026), \href{https://doi.org/10.5281/zenodo.24653112}{doi:10.5281/zenodo.24653112}, \url{https://github.com/yy5652-hash/chen-primes-grh}.
 
 \bibitem{OEISb} R.~Zumkeller, sequence A112022 (number of partitions of $n$ into distinct Chen primes), 2005, in \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org/A112022}.
+
+\bibitem{YuVOne} Y.~Yu, \emph{Chen primes in short intervals and for every even shift, under GRH}, Zenodo, version~1 (2026), \href{https://doi.org/10.5281/zenodo.24655336}{doi:10.5281/zenodo.24655336}.
 
 \end{thebibliography}
 

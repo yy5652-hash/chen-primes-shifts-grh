@@ -1,0 +1,15 @@
+source checksums agree
+== ext_certificate
+ALL CHECKS PASSED: certified for every real X with log X >= 780 and every nonzero even h with -X/2 <= h <= X, assuming GRH and the written proof
+== ext_independent_check
+INDEPENDENT CHECK PASSED (NUMERICAL)
+== ext_tests
+ALL NUMERICAL TESTS PASSED
+== check_chain
+ACCEPTED
+== check_pairs
+ACCEPTED: 50 chains, 55400 proved prime pairs; every even h with 0 < |h| <= 100
+== check_sums
+ACCEPTED
+VERSION 1 CHECKS PASSED
+ALL CHECKS PASSED

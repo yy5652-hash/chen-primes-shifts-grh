@@ -1,0 +1,6 @@
+source checksums agree
+using native exact-integer sweeps, with Python fallback on overflow
+== check
+ALL REQUESTED CHECKS PASSED
+VERSION 2 CHECKS PASSED
+ALL CHECKS PASSED
