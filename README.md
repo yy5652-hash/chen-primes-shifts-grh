@@ -2,6 +2,8 @@
 
 **Yi Yu**, New York University
 
+Zenodo: [doi:10.5281/zenodo.24727767](https://doi.org/10.5281/zenodo.24727767) (version 2.0; all versions: [doi:10.5281/zenodo.24655335](https://doi.org/10.5281/zenodo.24655335))
+
 **Theorem (assuming GRH).** For every real X with log X ≥ 399, the interval (X/1.01, X) contains at least (3/40000) X/(log X)² primes p such that p + 2 is a prime or a product of two distinct primes, all of whose prime factors exceed both p^(1/10) and (p + 2)^(1/10); in particular, at least that many Chen primes.
 
 📄 **PDF:** [main.pdf](main.pdf) in this repository, and the file `Yu_2026_Chen_primes_shifts_GRH.pdf` in the Zenodo record (see the DOI line below).
